@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="See when your AI coding plans run out, what each repository costs at API rates and which tools still have capacity. Free, open source and local-first.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#f5f8ff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>myBurnRate — Track AI plan limits and project costs</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://extrahigheffort-labs.github.io/myburnrate/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="myBurnRate — Know when your AI plan runs out">
+  <meta property="og:description" content="Track usage across coding agents, compare plans and see what each project costs at API rates.">
+  <meta property="og:url" content="https://extrahigheffort-labs.github.io/myburnrate/">
+  <meta property="og:image" content="https://extrahigheffort-labs.github.io/myburnrate/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="myBurnRate sample forecast showing 1 hour 10 minutes remaining on Claude Code and a suggested switch to Codex.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" href="../inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap mast">
+  <a class="brand" href="./"><img src="mark.svg" width="38" height="38" alt="">myBurnRate</a>
+  <nav aria-label="Main"><a href="#forecast">Forecast</a><a href="#install">Install</a><a href="https://github.com/ExtraHighEffort/myBurnRate#documentation">Docs</a><a href="https://github.com/ExtraHighEffort/myBurnRate">GitHub <span aria-hidden="true">↗</span></a></nav>
+</header>
+<main id="main">
+  <div class="wrap hero">
+    <div class="pitch">
+      <p class="eyebrow"><span class="led"></span> Local-first · Open source</p>
+      <h1>Know when your AI plan <em>runs out.</em></h1>
+      <p class="lede">See how long your limits will last, which coding agent can cover the gap and what each project would cost at API rates.</p>
+      <div class="actions">
+        <a class="button primary" data-download href="https://github.com/ExtraHighEffort/myBurnRate/releases/latest"><svg viewBox="0 0 20 20" aria-hidden="true" width="18" height="18"><path d="M10 2v11m-5-5 5 5 5-5M3 13v4h14v-4" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"/></svg>Download for Windows</a>
+        <a class="button secondary" href="#install">macOS &amp; Linux</a>
+      </div>
+      <p class="meta">Free · No account required · <a href="https://github.com/ExtraHighEffort/myBurnRate/releases/latest" data-version>Release notes</a></p>
+    </div>
+    <figure class="showcase">
+      <div class="frame">
+        <img src="native-desktop.png" width="1880" height="1360" fetchpriority="high" alt="Sample Overview predicts Claude Code will run out at 3:30 PM and suggests Codex until 4:34 PM.">
+      </div>
+      <figcaption>Sample data <button type="button" id="switch" hidden>Show Spend</button> <a href="native-desktop.png">View both screens</a></figcaption>
+    </figure>
+  </div>
+  <div class="toolband">
+    <div class="wrap tools"><span>Claude Code</span><span>Codex</span><span>OpenCode</span><span>Grok Build</span><span>ZCode</span><a href="https://github.com/ExtraHighEffort/myBurnRate/blob/prod/docs/providers.md">All sources ↗</a></div>
+  </div>
+  <section class="wrap split" id="forecast" aria-labelledby="try">
+    <div>
+      <p class="eyebrow">Plan forecast</p>
+      <h2 id="try">Will your plan last until reset?</h2>
+      <p>You have 70 minutes of Claude Code left at your current pace. The window resets in 134 minutes. A 64-minute gap is a good time to switch to Codex.</p>
+      <p id="prompt" hidden>Change the pace to see how the gap shifts. This example uses a fixed budget and a constant rate.</p>
+      <a href="https://github.com/ExtraHighEffort/myBurnRate/blob/prod/docs/pricing.md#methodology">How the numbers work ↗</a>
+    </div>
+    <div class="forecast">
+      <div class="between"><strong>Claude Code</strong><span>Sample · 2:20 PM</span></div>
+      <div class="timer"><output id="left" for="pace">1h 10m</output> left</div>
+      <p id="advice">Switch at 3:30 PM for 64 minutes.</p>
+      <div class="rail" aria-hidden="true"><progress max="134" value="70"></progress></div>
+      <div class="between axis"><span>Now</span><span>Reset · 4:34 PM</span></div>
+      <div id="control" hidden>
+        <div class="between"><label for="pace">Usage pace</label><strong id="factor">1×</strong></div>
+        <input type="range" id="pace" min="50" max="200" step="5" value="100" aria-describedby="prompt advice">
+        <div class="between axis"><span>Half speed</span><span>Double speed</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="quiet" aria-labelledby="monitor">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">Mini monitor</p>
+        <h2 id="monitor">Keep your editor in view.</h2>
+        <p>Pin a compact monitor to a corner of your screen. Hover to see the next reset, a backup tool and other plans running low.</p>
+        <a href="https://github.com/ExtraHighEffort/myBurnRate/blob/prod/docs/native-app.md">Explore the desktop guide ↗</a>
+      </div>
+      <img loading="lazy" class="pill" src="corner-pill.png" alt="Light and dark mini monitors showing Claude, Codex and OpenCode Go forecasts with sample data." width="1720" height="744">
+    </div>
+  </section>
+  <div class="wrap principles">
+    <section><p class="eyebrow">Cost breakdown</p><h2>What did that project use?</h2><p>Compare tools, models and repositories at published API rates. See subscription costs separately. An estimate is marked ≈ and missing data stays blank or shows a dash.</p></section>
+    <section><p class="eyebrow">Privacy</p><h2>Your work stays local.</h2><p>The desktop app reads existing usage records and keeps its database on your computer. It stores no prompts or code. Price and update checks contact GitHub. Account connections and sync are optional.</p><a href="https://github.com/ExtraHighEffort/myBurnRate/blob/prod/docs/privacy.md">What leaves your device ↗</a></section>
+  </div>
+  <section class="install" id="install" aria-labelledby="get">
+    <div class="wrap">
+      <p class="eyebrow">Get started</p>
+      <h2 id="get">Install myBurnRate</h2>
+      <div class="platforms">
+        <div>
+          <h3>Windows 10 or 11</h3>
+          <p>Choose the x64 setup file from GitHub Releases. It installs for your Windows account without an administrator prompt.</p>
+          <a class="button primary" data-download href="https://github.com/ExtraHighEffort/myBurnRate/releases/latest">Get Windows installer</a>
+          <p class="meta">Windows may show an unknown publisher. <a href="https://github.com/ExtraHighEffort/myBurnRate#install">Verify the download</a> before running it.</p>
+        </div>
+        <div>
+          <h3>macOS &amp; Linux</h3>
+          <p>Download the Python wheel. Use Python 3.12 in a virtual environment, then launch the desktop with <code>burnrate desktop</code>.</p>
+          <a class="button secondary" href="https://github.com/ExtraHighEffort/myBurnRate#install">Python setup guide ↗</a>
+          <p class="meta">Already have Python 3.12? <a data-wheel href="https://github.com/ExtraHighEffort/myBurnRate/releases/latest">Get the wheel</a></p>
+        </div>
+      </div>
+      <p class="next">Already installed? <a href="https://github.com/ExtraHighEffort/myBurnRate/blob/prod/docs/providers.md#connecting-sources">Connect your first tool</a> or <a href="https://github.com/ExtraHighEffort/myBurnRate/blob/prod/docs/troubleshooting.md">diagnose missing usage</a>.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap">
+  <a class="brand small" href="../"><img src="../labs.svg" width="25" height="25" alt="">ExtraHighEffort Labs</a>
+  <nav aria-label="More"><a href="https://github.com/ExtraHighEffort/myBurnRate">Source</a><a href="https://github.com/ExtraHighEffort/myBurnRate/releases">Releases</a><a href="https://github.com/ExtraHighEffort/myBurnRate/blob/prod/LICENSE">Apache 2.0</a></nav>
+</footer>
+</body>
+</html>
