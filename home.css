@@ -26,3 +26,35 @@ h3 {font-size:clamp(1.25rem,2.1vw,2.25rem); letter-spacing:-.05em; line-height:1
   .shelf,#about {grid-template-columns:1fr; gap:1rem}
   .terminal {font-size:2.28vw}
 }
+
+/* All three projects share a baseline. A wide third card fills tablet rows. */
+.z-preview {background:#99ceff}
+.z-buddy {width:43%}
+.z-preview + .details .version {background:#99ceff}
+.receipt {width:46%;padding:.6em .75em;background:var(--paper);border:var(--line);border-radius:.6em;box-shadow:.24em .24em;transform:rotate(5deg);font-size:clamp(.7rem,1.1vw,1.4rem);letter-spacing:-.04em}
+.receipt strong {display:block;font-size:2em;line-height:1.25;letter-spacing:-.07em}
+.receipt > div {display:flex;gap:.23em;margin:.25em 0}
+.receipt i {border-radius:.2em;height:.54em;flex:1;background:#895cfa}
+.receipt i:nth-last-child(-n+2) {background:#dbd5e6;margin:0}
+@media(min-width:62rem) {
+  .shelf {grid-template-columns:repeat(3,minmax(0,1fr))}
+  .preview {aspect-ratio:2.22}
+  .terminal {font-size:clamp(.56rem,.85vw,1.4rem)}
+  .prompt {padding:.9em}
+  h3 {font-size:clamp(1.15rem,1.85vw,2.1rem)}
+  .buddy {width:34%}
+  .monitor,.terminal {width:57%}
+}
+@media(min-width:43.01rem) and (max-width:61.99rem) {
+  .project:last-child {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr}
+  .z-preview {aspect-ratio:auto;border-right:var(--line);border-bottom:0}
+}
+@media(max-width:61.99rem) {
+  .z-buddy {width:37%}
+  .receipt {font-size:clamp(.7rem,1.45vw,1rem)}
+}
+@media(max-width:43rem) {
+  .z-preview {aspect-ratio:2.55}
+  .receipt {font-size:3.25vw}
+}
+.burn + .details small > span:first-child {flex:1 1 10rem; text-wrap:balance}

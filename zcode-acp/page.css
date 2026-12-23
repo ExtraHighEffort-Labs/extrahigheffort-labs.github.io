@@ -1,0 +1,27 @@
+.zcode {--accent:#99ceff; --band:#ffda42; --wash:#d1c4ff}
+.zcode .copy {background:var(--wash)}
+.zcode .copy .meta {max-width:52ch}
+.zcode .button:hover {background:var(--accent)}
+.zcode .panel {display:grid;gap:.75rem}
+.zcode .panel .choices {gap:.5rem}
+.zcode .panel .choices button:last-child {margin-left:auto}
+.zcode #explanation {min-height:3em;color:var(--accent)}
+.zcode .step p+p {margin-top:.6rem}
+.zcode .step > div,.zcode .text,.zcode .panel {min-width:0}
+.zcode .setup .button {box-shadow:4px 4px var(--paper),5px 5px var(--ink)}
+.zcode .setup .button:hover {background:var(--paper)}
+.zcode .setup details {margin-top:.65rem}
+.zcode pre {white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);border:var(--line);border-radius:.55rem;padding:.8rem}
+.zcode .compat {align-items:start}
+.zcode .shot {display:block;width:100%;max-width:34rem;margin-inline:auto;height:auto;border:var(--line);border-radius:.85rem;box-shadow:5px 5px var(--ink)}
+.zcode .name svg {width:1.6em}
+.zcode .sources {font-size:clamp(.85rem,1.2vw,1.1rem)}
+.zcode .sources a {justify-content:flex-start}
+@media(max-width:43rem) {
+  .zcode .intro {background:var(--wash)}
+  .zcode h1 {font-size:7.6vw}
+  .zcode .art > svg {width:118%;height:115%;right:-8%}
+  .zcode .sources {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .zcode .panel .choices button:last-child {margin-left:0}
+}
+@media(max-width:43rem) { .zcode .art {min-height:24vw} }

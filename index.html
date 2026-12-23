@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Open-source software by Kamol Nazarov. Track coding plan limits with myBurnRate and use DeepSeek Harness in your editor.">
+  <meta name="description" content="Developer tools by Kamol Nazarov. Track plan limits with myBurnRate or bring DeepSeek Harness and ZCode into T3 Code.">
   <meta name="referrer" content="no-referrer">
   <title>ExtraHighEffort Labs</title>
   <link rel="icon" type="image/svg+xml" href="effort.svg">
@@ -12,6 +12,8 @@
   <link rel="stylesheet" href="home.css">
   <script src="effort.js" defer></script>
   <script src="myburnrate/release.js" defer></script>
+  <link rel="stylesheet" href="zcode-acp/connector.css">
+  <script src="zcode-acp/release.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#projects">Skip to projects</a>
@@ -27,13 +29,13 @@
     <section class="intro" aria-label="Introduction">
       <div class="copy">
         <h1>Small tools.<br>Big <em>effort.</em></h1>
-        <p>Open-source fixes for the little things that bug me when I code with AI.</p>
+        <p>Fixes for the little things that bug me when I code with AI.</p>
         <a class="button" href="#projects">Browse projects <span aria-hidden="true">↓</span></a>
       </div>
       <div class="art">
         <svg class="effort" viewBox="-80 0 720 470" role="img" aria-label="Effort, a smiling computer in yellow sneakers, gives a thumbs-up" stroke-width="5">
           <defs>
-            <!-- All three poses use the same case and face. Only the gaze and costume change. -->
+            <!-- All poses use the same case and face. Only the gaze and costume change. -->
             <image id="effort-case" x="120" y="60" width="285" height="250" href="effort-case.svg"/>
             <g id="effort-eyes" stroke="none" fill="#fff9e9">
               <ellipse cx="268" cy="173" rx="11" ry="27"/><ellipse cx="322" cy="173" rx="11" ry="27"/>
@@ -104,7 +106,7 @@
       </div>
     </section>
     <section id="projects">
-      <h2>Projects <sup>02</sup></h2>
+      <h2>Projects <sup>03</sup></h2>
       <div class="shelf">
         <a class="project" href="myburnrate/">
           <div class="preview burn">
@@ -140,7 +142,7 @@
           <div class="details">
             <h3>myBurnRate <span aria-hidden="true">↗</span></h3>
             <p>See when your coding plan will run out and which agent still has room to finish the job.</p>
-            <small>Windows · basic window on macOS and Linux <span class="version" data-burnrate-version>v0.6.42</span></small>
+            <small><span>Windows · basic window on macOS and Linux</span> <span class="version" data-burnrate-version>v0.6.42</span></small>
           </div>
         </a>
         <a class="project" href="deepseek-harness-acp/">
@@ -181,6 +183,57 @@
             <h3>DeepSeek Harness ACP <span aria-hidden="true">↗</span></h3>
             <p>Bring DeepSeek Harness into your editor. Review plans, share tasks and pick up where you left off.</p>
             <small>T3 Code · ACP clients <span class="version">v0.0.102</span></small>
+          </div>
+        </a>
+        <a class="project" href="zcode-acp/">
+          <div class="preview z-preview">
+            <svg class="effort z-buddy" viewBox="-18 -40 562 495" stroke-width="5" aria-hidden="true"><defs><g id="cuff">
+ <rect x="112" y="324" width="31" height="53" rx="10" transform="rotate(5 128 350)"/>
+ <path d="M137 331Q144 311 174 310L194 314Q207 319 203 332Q218 336 211 351Q219 365 205 372Q206 387 188 388L154 384Q137 381 136 366Z"/>
+ <path d="M202 332L181 329M210 351L185 348M205 372L183 369" fill="none"/>
+ <path d="M143 341Q177 320 181 329Q186 340 167 352" fill="#fff9e9"/>
+</g></defs><g class="connector">
+ <path d="M128 205C23 235 49 348 128 348M395 209C508 220 477 348 400 348" fill="none" stroke-width="24"/>
+ <g class="cap-nod"><g transform="rotate(-4 261 185)">
+  <use href="#effort-case"/>
+  <g class="gaze"><use class="eyes" href="#effort-eyes"/></g>
+  <circle class="pulse" cx="206" cy="278" r="7" fill="#62dba1"/>
+  <g transform="rotate(-8 251 89)">
+ <path fill="#895cfa" d="M159 78Q168 -12 258 -6Q332 -6 345 81L194 99Z"/>
+ <path fill="#6846cd" d="M159 78Q167 -7 249 -6Q200 8 207 86L196 96Z"/>
+ <path d="M223 18Q209 43 213 72M176 64Q181 40 194 31" fill="none" stroke="#c3acff" stroke-width="4"/>
+ <ellipse cx="249" cy="-6" rx="13" ry="6" fill="#ffda42"/>
+ <path d="M255 20H308L304 32L271 55H300L297 68H241L244 55L277 33H252Z" stroke-width="3"/>
+ <path d="M156 73L209 81Q325 62 395 84Q415 92 404 102Q392 112 206 99L157 91Z" fill="#b9abff"/>
+ <path d="M208 99Q290 82 404 102Q393 112 208 99" fill="#151412" stroke-width="3"/>
+</g>
+ </g></g>
+ <g class="plug-a">
+  <path d="M169 348C211 458 62 438 38 387C24 356 66 350 74 386" fill="none" stroke-width="14"/>
+  <rect x="239" y="337" width="49" height="29" rx="3" fill="#fff9e9"/>
+  <path d="M169 337H204V367H169Z" fill="#ffa9d6"/>
+  <rect x="188" y="325" width="76" height="53" rx="9" fill="#ff81bf"/>
+  <rect x="248" y="320" width="16" height="63" rx="5" fill="#ffb5d9"/>
+  <path d="M224 339V363M236 339V363" fill="none" stroke-width="4"/>
+  <use href="#cuff"/>
+ </g>
+ <g class="plug-b"><g transform="translate(528 0) scale(-1 1)">
+  <path d="M169 348C211 458 62 438 38 387C24 356 66 350 74 386" fill="none" stroke-width="14"/>
+  <path d="M169 337H204V367H169Z" fill="#64d8aa"/>
+  <rect x="188" y="325" width="76" height="53" rx="9" fill="#64d8aa"/>
+  <rect x="248" y="320" width="16" height="63" rx="5" fill="#b5f6d2"/>
+  <path d="M224 339V363M236 339V363" fill="none" stroke-width="4"/>
+  <use href="#cuff"/>
+ </g></g>
+ <g class="spark"><path d="M264 282Q267 308 294 314Q267 318 264 343Q259 318 234 314Q260 309 264 282Z" fill="#ffda42" stroke-width="4"/>
+ <path d="M228 303l-12-8M298 303l13-8" fill="none"/></g>
+</g></svg>
+            <div class="receipt" aria-hidden="true"><b>Request budget</b><strong>3 / 5</strong><div><i></i><i></i><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="details">
+            <h3>ZCode ACP <span aria-hidden="true">↗</span></h3>
+            <p>Connect ZCode Desktop to T3 Code. Set a request budget for each thread on your Z.ai Individual Coding Plan.</p>
+            <small>Windows x64 · T3 Code <span class="version" data-z-version>v0.1.3</span></small>
           </div>
         </a>
       </div>

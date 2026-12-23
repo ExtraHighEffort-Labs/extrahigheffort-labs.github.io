@@ -1,0 +1,16 @@
+/* The mating edges travel 36 units each, then rest together. */
+.connector .spark {transform-origin:264px 314px}
+.connector .cap-nod {transform-origin:262px 265px}
+.connector .pulse {transform-origin:206px 278px}
+@media (prefers-reduced-motion:no-preference) {
+  :is(.art,.project:hover,.project:focus-visible,.perform) .connector .plug-a {animation:join-a 1.7s cubic-bezier(.45,0,.16,1) both}
+  :is(.art,.project:hover,.project:focus-visible,.perform) .connector .plug-b {animation:join-b 1.7s cubic-bezier(.45,0,.16,1) both}
+  :is(.art,.project:hover,.project:focus-visible,.perform) .connector .spark {animation:click-z 1.7s both}
+  :is(.art,.project:hover,.project:focus-visible,.perform) .connector .pulse {animation:lamp 1.7s both}
+  :is(.art,.project:hover,.project:focus-visible,.perform) .connector .cap-nod {animation:plug-nod 1.7s both}
+}
+@keyframes join-a {0%,15%{transform:translate(-36px,6px)} 47%{transform:translate(0,0)}}
+@keyframes join-b {0%,15%{transform:translate(36px,6px)} 47%{transform:translate(0,0)}}
+@keyframes click-z {0%,44%{transform:scale(0)} 55%{transform:scale(1.4) rotate(10deg)} 74%,100%{transform:scale(1)}}
+@keyframes lamp {0%,44%{fill:#827c72} 56%{fill:#bcff95;transform:scale(1.5)} 80%,100%{fill:#62dba1}}
+@keyframes plug-nod {0%,48%{transform:rotate(0)} 63%{transform:translateY(6px) rotate(4deg)} 86%,100%{transform:rotate(0)}}
