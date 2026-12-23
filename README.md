@@ -13,7 +13,7 @@ The DeepSeek review example runs entirely in the page. The buttons simulate deci
 - Check Effort’s shared case, keyboard focus and reduced motion on all three pages.
 - Keep the default links usable with scripts disabled. Test direct downloads, an unavailable API and an unexpected asset name.
 - Check the narrow layout, keyboard navigation and the forecast at both ends of the slider.
-- Use only synthetic data in product images. The myBurnRate mark, social preview and screenshots come from its [documentation assets](https://github.com/ExtraHighEffort/myBurnRate/tree/prod/docs/images).
+- Use only synthetic data in product images. The myBurnRate mark, social preview and mini monitor come from its [documentation assets](https://github.com/ExtraHighEffort/myBurnRate/tree/prod/docs/images). `native-desktop.png` is made for this site: `products.css` crops two 880 × 1280 windows at (40, 40) and (960, 40).
 - Keep links to the existing myBurnRate release location until the migration is complete.
 
 Website code is licensed under [Apache 2.0](LICENSE). See [notices](NOTICE) and the [Inter license](OFL.txt).

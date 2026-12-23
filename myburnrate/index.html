@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/myburnrate/social-preview.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
-  <meta property="og:image:alt" content="myBurnRate sample forecast showing 1 hour 10 minutes remaining on Claude Code and a suggested switch to Codex.">
+  <meta property="og:image:alt" content="Effort, a smiling computer with a sweatband and a stopwatch, next to the words: Know when your AI plan runs out.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" as="font" href="../inter.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../site.css">
@@ -45,9 +45,9 @@
         <p>Track your coding limits, find a backup agent and see what each project would cost at API rates.</p>
         <div class="actions">
           <a class="button" data-download href="https://github.com/ExtraHighEffort/myBurnRate/releases/latest">Windows installer <span aria-hidden="true">↓</span></a>
-          <a href="#install">macOS &amp; Linux</a>
+          <a href="#install">macOS &amp; Linux (basic)</a>
         </div>
-        <p class="meta">Free · No account required · <a href="https://github.com/ExtraHighEffort/myBurnRate/releases/latest" data-version>Release notes</a></p>
+        <p class="meta">Free · Open source · No account needed · <a href="https://github.com/ExtraHighEffort/myBurnRate/releases/latest" data-version>Release notes</a></p>
       </div>
       <div class="art">
         <svg class="effort" viewBox="-80 0 720 470" aria-hidden="true" stroke-width="5">
@@ -121,7 +121,7 @@
         <h2 id="try">Will you make it to reset?</h2>
         <p>At 2:20 PM, you have 70 minutes of Claude Code left at your usual pace. The window resets at 4:34 PM.</p>
         <p id="prompt" hidden>Change your pace to see if you’ll need Codex to cover the gap.</p>
-        <a href="https://github.com/ExtraHighEffort/myBurnRate/blob/prod/docs/pricing.md#methodology">How the forecast works ↗</a>
+        <a href="https://github.com/ExtraHighEffort/myBurnRate/blob/prod/docs/native-app.md#pace-forecasts--desktop-notifications">How the forecast works ↗</a>
       </div>
       <div class="panel forecast">
         <div class="between"><strong>Claude Code</strong><span>Sample · 2:20 PM</span></div>
@@ -152,13 +152,13 @@
         <img class="mini" loading="lazy" src="corner-pill.png" alt="Light and dark mini monitors with sample Claude, Codex and OpenCode Go forecasts." width="1720" height="744">
         <a href="https://github.com/ExtraHighEffort/myBurnRate/blob/prod/docs/native-app.md">Desktop guide ↗</a>
         <h3>What would the tokens cost?</h3>
-        <p>Spend compares projects, tools and models at API rates. Fees stay separate. An ≈ marks an estimate. A blank or dash means missing data.</p>
+        <p>Spend compares projects, tools and models at API rates. Fees stay separate. An ≈ marks an estimate. A dash means the price isn’t known.</p>
       </div>
     </section>
     <section class="pair privacy" aria-labelledby="private">
       <h2 id="private">Your work stays local.</h2>
       <div class="text">
-        <p>Usage records stay on your computer. The app stores no prompts or code. Price and update checks contact GitHub. Account connections and sync are optional.</p>
+        <p>Usage records stay on your computer, and the app stores no prompts or code. It gets prices and updates from GitHub. If Z.AI, OpenCode or Muse Code saved a sign-in here, it uses that to ask for your limits, unless you turn that off. If the Antigravity or Traycer command is installed, it runs that too. Sync is optional.</p>
         <a href="https://github.com/ExtraHighEffort/myBurnRate/blob/prod/docs/privacy.md">What leaves your device ↗</a>
       </div>
     </section>
@@ -169,11 +169,11 @@
           <h3>Windows 10 or 11</h3>
           <p>The x64 installer runs under your Windows account without an administrator prompt.</p>
           <a class="button" data-download href="https://github.com/ExtraHighEffort/myBurnRate/releases/latest">Get Windows installer <span aria-hidden="true">↓</span></a>
-          <p class="meta">Windows may show an unknown publisher. <a href="https://github.com/ExtraHighEffort/myBurnRate/blob/prod/docs/install.md#verify-a-download">Verify the download</a> before running it.</p>
+          <p class="meta">It isn’t code-signed yet, so Windows may warn you. <a href="https://github.com/ExtraHighEffort/myBurnRate/blob/prod/docs/install.md#verify-a-download">Check the download</a> first. If Smart App Control is on, <a href="https://github.com/ExtraHighEffort/myBurnRate/blob/prod/docs/install.md">Windows blocks it</a>.</p>
         </div>
         <div class="text">
           <h3>macOS &amp; Linux</h3>
-          <p>Install the wheel in a Python 3.12 virtual environment, then run <code>burnrate desktop</code>.</p>
+          <p>For now you get a basic window with tokens and API value. Forecasts, backups, Plans and the mini monitor need Windows. It runs in Python 3.12.</p>
           <a class="button" href="https://github.com/ExtraHighEffort/myBurnRate/blob/prod/docs/install.md#macos-and-linux">Python setup guide <span aria-hidden="true">↗</span></a>
           <p class="meta">Already set up Python 3.12? <a data-wheel href="https://github.com/ExtraHighEffort/myBurnRate/releases/latest">Get the wheel</a></p>
         </div>
