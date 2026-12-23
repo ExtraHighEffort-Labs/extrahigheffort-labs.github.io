@@ -30,14 +30,14 @@
   <main id="main">
     <section class="intro" aria-labelledby="title">
       <div class="copy">
-        <div class="name"><img src="../adapter.svg" width="32" height="32" alt="">DeepSeek Harness ACP <span class="version">v0.0.102</span></div>
+        <div class="name"><img src="../adapter.svg" width="32" height="32" alt="">DeepSeek Harness ACP <span class="version">v0.0.103</span></div>
         <h1 id="title">DeepSeek in<br><em>your editor.</em></h1>
         <p>Connect DeepSeek Harness to T3 Code or another ACP client. Review plans, diffs and commands in one place.</p>
         <div class="actions">
           <a class="button" href="#install">Set up the adapter <span aria-hidden="true">↓</span></a>
           <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md">User guide ↗</a>
         </div>
-        <p class="meta">Community adapter · MIT · <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.102">Release notes</a></p>
+        <p class="meta">Community adapter · MIT · <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.103">Release notes</a></p>
       </div>
       <div class="art">
         <svg class="effort" viewBox="-80 0 720 470" aria-hidden="true" stroke-width="5">
@@ -146,23 +146,23 @@
       <div class="step">
         <h3>Install both tools</h3>
         <div class="text">
-          <p>Use npm with <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/setup.md#compatibility">Node.js 24.22.3 through 24.x or 26.13.1+</a>. This installs Harness and the adapter.</p>
+          <p>Use npm with <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/setup.md#compatibility">Node.js 24.22.3 through 24.x or 26.13.1+</a>. Windows and Linux passed verification. macOS is unverified.</p>
+          <p>Download the <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.103/deepseek-harness-acp-0.0.103.tgz">adapter archive</a> and <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.103/deepseek-harness-acp-0.0.103.tgz.sha256">SHA-256 checksum</a>. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/setup.md#verify-the-download">Verify the archive</a>, then run this command in the download folder.</p>
           <div class="choices" role="group" aria-label="Operating system" hidden>
             <button type="button" aria-controls="windows" aria-pressed="true">Windows</button>
-            <button type="button" aria-controls="unix" aria-pressed="false">macOS &amp; Linux</button>
+            <button type="button" aria-controls="unix" aria-pressed="false">Linux &amp; macOS</button>
           </div>
           <div class="command" id="windows">
             <strong>PowerShell</strong>
-            <code>npm.cmd install -g @deepseek-ai/dsh@0.3.0-rc.4 https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.102/deepseek-harness-acp-0.0.102-repack.2.tgz</code>
+            <code>npm.cmd install -g @deepseek-ai/dsh@0.3.0-rc.4 ./deepseek-harness-acp-0.0.103.tgz</code>
             <button type="button" hidden>Copy command</button>
           </div>
           <div class="command" id="unix">
-            <strong>macOS &amp; Linux</strong>
-            <code>npm install -g @deepseek-ai/dsh@0.3.0-rc.4 https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.102/deepseek-harness-acp-0.0.102-repack.2.tgz</code>
+            <strong>Linux &amp; macOS</strong>
+            <code>npm install -g @deepseek-ai/dsh@0.3.0-rc.4 ./deepseek-harness-acp-0.0.103.tgz</code>
             <button type="button" hidden>Copy command</button>
           </div>
           <span role="status" id="copy-status"></span>
-          <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/setup.md#verify-the-download">Verify the download ↗</a>
         </div>
       </div>
       <div class="step">
