@@ -3,40 +3,193 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Open-source tools for coding with AI. Track usage with myBurnRate and connect DeepSeek Harness to your editor.">
+  <meta name="description" content="Open-source software by Kamol Nazarov. Track coding plan limits with myBurnRate and use DeepSeek Harness in your editor.">
   <meta name="referrer" content="no-referrer">
-  <title>ExtraHighEffort Labs — Open-source tools for coding with AI</title>
-  <link rel="icon" type="image/svg+xml" href="labs.svg">
+  <title>ExtraHighEffort Labs</title>
+  <link rel="icon" type="image/svg+xml" href="effort.svg">
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="home.css">
+  <script src="effort.js" defer></script>
+  <script src="myburnrate/release.js" defer></script>
 </head>
-<body class="labs">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="wrap mast">
-    <a class="brand" href="./"><img src="labs.svg" width="38" height="38" alt="">ExtraHighEffort Labs</a>
-    <nav aria-label="Main"><a href="https://github.com/ExtraHighEffort-Labs">GitHub ↗</a></nav>
+<body>
+  <a class="skip" href="#projects">Skip to projects</a>
+  <header>
+    <a class="brand" href="./"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path id="labs-star" fill="none" stroke="#151412" stroke-linecap="butt" stroke-width="6" d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"/></svg>ExtraHighEffort Labs</a>
+    <nav aria-label="Main">
+      <a href="#projects">Projects</a>
+      <a href="#about">About</a>
+      <a class="github" href="https://github.com/ExtraHighEffort-Labs">GitHub ↗</a>
+    </nav>
   </header>
-  <main class="wrap" id="main">
-    <p class="eyebrow">Open-source software</p>
-    <h1>Tools for people who <em>code with AI.</em></h1>
-    <div class="projects">
-      <article>
-        <img src="myburnrate/mark.svg" width="56" height="56" alt="">
-        <h2>myBurnRate</h2>
-        <p>See which plan will run out first, what each repository costs at API rates and which tools still have room. Runs on your desktop.</p>
-        <a href="myburnrate/">Explore myBurnRate →</a>
-      </article>
-      <article>
-        <img src="adapter.svg" width="56" height="56" alt="">
-        <h2>DeepSeek Harness ACP</h2>
-        <p>Use DeepSeek Harness in T3 Code and other Agent Client Protocol clients. Review plans, share a task board and resume work across sessions.</p>
-        <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp">Get the adapter on GitHub ↗</a>
-      </article>
-    </div>
+  <main>
+    <section class="intro" aria-label="Introduction">
+      <div class="copy">
+        <h1>Small tools.<br>Big <em>effort.</em></h1>
+        <p>Open-source fixes for the little things that bug me when I code with AI.</p>
+        <a class="button" href="#projects">Browse projects <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="art">
+        <svg class="effort" viewBox="-80 0 720 470" role="img" aria-label="Effort, a smiling computer in yellow sneakers, gives a thumbs-up" stroke-width="5">
+          <defs>
+            <!-- All three poses use the same case and face. Only the gaze and costume change. -->
+            <image id="effort-case" x="120" y="60" width="285" height="250" href="effort-case.svg"/>
+            <g id="effort-eyes" stroke="none" fill="#fff9e9">
+              <ellipse cx="268" cy="173" rx="11" ry="27"/><ellipse cx="322" cy="173" rx="11" ry="27"/>
+            </g>
+            <g id="high-top">
+              <path d="M-24-10Q-21-27-8-24L12-21Q25-53 56-51Q96-48 91 20L-22 23Q-31 16-24-10Z" fill="#ffda42"/>
+              <path d="M43 19Q43-41 67-48Q97-40 91 20Z"/>
+              <rect x="-30" y="15" width="125" height="16" rx="7"/>
+              <path d="M-27-19Q-10-35 8-23L4 6Q-16 10-28 1Z"/>
+              <path d="M19-25l13 9m-4-19 12 8"/>
+            </g>
+            <!-- The tilt reveals the reeded edge underneath the stamped face. -->
+            <g id="effort-coin" stroke-width="4">
+              <path d="M-36-6V6a36 36 0 0 0 72 0V-6Z" fill="#f59a32"/>
+              <path d="M-29 14v12m10-2v11m12-7v12m14-12v12m12-16v11m10-21v12" stroke-width="2.75"/>
+              <ellipse cy="-6" rx="36" ry="31" fill="#ffda42"/>
+              <ellipse cy="-6" rx="27" ry="23" stroke="#d4851b" stroke-width="2.5" fill="none"/>
+              <path d="M-28-15Q-22-29-5-31M3-31l4 1" stroke="#fff9e9" fill="none" stroke-width="4"/>
+              <use href="#labs-star" transform="translate(0 -6) scale(.84 .73) translate(-20 -20)"/>
+            </g>
+            <path id="glint" d="M0-34Q3-3 25 0Q3 3 0 34Q-4 3-25 0Q-3-3 0-34Z"/>
+          </defs>
+          <g aria-hidden="true">
+            <g transform="translate(40 72)">
+              <g class="coin far"><use href="#effort-coin" transform="rotate(-32) scale(.82 .73)"/></g>
+            </g>
+            <g transform="translate(-6 363)">
+              <g class="coin near"><use href="#effort-coin" transform="rotate(34) scale(.95 .78)"/></g>
+            </g>
+            <g transform="translate(556 250)">
+              <g class="coin bright"><use href="#effort-coin" transform="rotate(-24) scale(1.15 1.12)"/></g>
+            </g>
+          </g>
+          <ellipse class="shadow" cx="275" cy="429" rx="184" ry="13" fill="#151412"/>
+          <use href="#glint" transform="translate(87 154) scale(.7)" fill="#ffda42"/>
+          <use href="#glint" transform="translate(423 54) scale(.85)"/>
+          <use href="#glint" transform="translate(483 323) scale(.65)" fill="#ffda42"/>
+          <path d="M91 192l-49 8m39 10-67 10M207 61l-20-30m42 24-5-37m-33 59-32-16" fill="none"/>
+          <g class="hop">
+            <!-- Rubber hose legs and high tops -->
+            <path d="M237 282Q222 370 151 338M299 279Q308 367 376 372" fill="none" stroke-width="27"/>
+            <g transform="translate(141 338) rotate(76) scale(.78)">
+              <use class="back-shoe" href="#high-top"/>
+            </g>
+            <g transform="translate(374 368) rotate(-16)">
+              <use class="front-shoe" href="#high-top"/>
+            </g>
+            <g transform="rotate(-9 270 190)">
+              <use href="#effort-case"/>
+              <g class="gaze"><use class="eyes" href="#effort-eyes"/></g>
+            </g>
+            <!-- Gloves -->
+            <path d="M136 222Q26 248 76 286M398 215Q469 222 458 171" fill="none" stroke-width="23"/>
+            <g transform="translate(76 286) rotate(-22)">
+              <rect x="-22" y="-20" width="44" height="18" rx="8"/>
+              <path d="M-21-3Q-41 7-32 33Q-25 44-15 39Q-4 49 5 40Q28 44 23 18Q44 28 38 10Q35-4 19-4Z"/>
+              <path d="M-15 39l-3-13M5 40V27"/>
+            </g>
+            <g class="thumb">
+              <g transform="translate(457 167) rotate(12)">
+                <rect x="-25" y="-7" width="53" height="19" rx="8"/>
+                <path d="M-19-7Q-42-33-19-52Q-8-63-10-87Q-7-104 7-93Q22-82 12-56H34Q52-54 43-39Q52-30 41-22Q45-7 25-7Z"/>
+                <path d="M43-39H26m15 17H27M12-56Q4-45 1-32" fill="none"/>
+              </g>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <section id="projects">
+      <h2>Projects <sup>02</sup></h2>
+      <div class="shelf">
+        <a class="project" href="myburnrate/">
+          <div class="preview burn">
+            <img class="monitor" src="myburnrate/corner-pill.png" width="1720" height="744" alt="Light and dark mini monitors showing sample usage forecasts">
+            <svg class="effort buddy" aria-hidden="true" viewBox="0 0 240 240" stroke-width="4.25">
+              <g class="head">
+                <g transform="translate(120 114) rotate(9) scale(.65) translate(-261 -185)" stroke-width="6">
+                  <use href="#effort-case"/>
+                  <g transform="translate(-12 5)"><use class="eyes" href="#effort-eyes"/></g>
+                  <!-- The band wraps over the upper bezel, leaving the screen clear. -->
+                  <path d="M121 88Q195 49 332 57L399 78Q405 81 404 115L177 115L121 101Z" fill="#ff7d99"/>
+                  <path d="M125 91L177 101H400" stroke="#fff9e9" fill="none" stroke-width="8"/>
+                  <path d="M282 67l-17 24h16l-6 17 27-31h-17l7-10Z" stroke-width="3"/>
+                  <path class="drop" d="M110 144Q78 178 101 186Q126 191 110 144Z" fill="#98e4ff"/>
+                </g>
+              </g>
+              <path class="rays" d="M199 37l12-18m1 32 17-6M179 29l-1-16"/>
+              <path d="M199 151Q248 221 168 218L116 214" fill="none" stroke-width="15"/>
+              <g class="watch">
+                <g transform="translate(58 175) rotate(-16)">
+                  <rect x="-10" y="-57" width="20" height="16" rx="4"/>
+                  <circle r="43" fill="#b9abff"/><circle r="33"/>
+                  <path d="M0-27v4M27 0h-4M0 27v-4M-27 0h4" stroke-width="3"/>
+                  <path class="needle" d="M0-21V4" stroke="#e54253"/>
+                  <circle r="4" fill="#151412"/>
+                </g>
+                <path d="M108 231Q80 235 76 221Q65 213 73 203Q68 191 80 189Q81 176 95 181Q111 185 116 201L120 222Z"/>
+                <path d="M80 189l11 5m-18 9 12 4m-9 14 9-1" fill="none"/>
+                <rect x="111" y="197" width="15" height="34" rx="6" fill="#ff7d99" transform="rotate(-10 118 214)"/>
+              </g>
+            </svg>
+          </div>
+          <div class="details">
+            <h3>myBurnRate <span aria-hidden="true">↗</span></h3>
+            <p>See when your coding plan will run out and which agent still has room to finish the job.</p>
+            <small>Windows · macOS · Linux <span class="version" data-burnrate-version>v0.6.42</span></small>
+          </div>
+        </a>
+        <a class="project" href="deepseek-harness-acp/">
+          <div class="preview deep" aria-hidden="true">
+            <svg class="effort buddy" aria-hidden="true" viewBox="0 0 240 240" stroke-width="4.25">
+              <defs>
+                <g id="typing-glove">
+                  <rect x="40" y="166" width="19" height="32" rx="7" transform="rotate(-25 49 182)"/>
+                  <path d="M55 195Q44 175 67 169Q90 156 104 183Q114 201 96 200Q90 209 79 203Q65 211 55 195Z"/>
+                  <path d="M79 203l-4-11m21 8-5-11"/>
+                </g>
+              </defs>
+              <path d="M43 138Q-6 152 53 184M198 136Q243 154 187 184" fill="none" stroke-width="15"/>
+              <g class="head">
+                <g transform="translate(120 111) rotate(-6) scale(.65) translate(-261 -185)" stroke-width="6">
+                  <use href="#effort-case"/>
+                  <g transform="translate(-3 5)"><use class="eyes" href="#effort-eyes"/></g>
+                  <path d="M126 197V141C126-2 402-1 402 150V195" fill="none" stroke-width="22"/>
+                  <path d="M148 81C192 21 309 17 365 67" stroke="#b9abff" fill="none" stroke-width="8"/>
+                  <rect x="387" y="149" width="44" height="80" rx="19" fill="#b9abff"/>
+                  <rect x="99" y="143" width="63" height="88" rx="25" fill="#b9abff"/>
+                  <path d="M121 164v45m15-45v36m2 16q4 58 97 54" fill="none" stroke-width="7"/>
+                  <rect x="224" y="260" width="36" height="19" rx="9" fill="#b9abff"/>
+                </g>
+              </g>
+              <path class="rays" d="M207 37l10-16m-3 28 16-6"/>
+              <path d="M23 222l13-29h168l13 29v10H23Z" fill="#ffda42"/>
+              <path d="M24 222h192M43 214l4-9m146 0 4 9m-103-1h52m-33-12h14M61 213h7m104 0h7"/>
+              <use class="left-hand" href="#typing-glove"/>
+              <g transform="translate(240 0) scale(-1 1)"><use class="right-hand" href="#typing-glove"/></g>
+            </svg>
+            <div class="terminal">
+              <div class="bar"><i></i><i></i><i></i>deepseek-harness-acp</div>
+              <div class="prompt"><b>❯</b> deepseek-harness-acp<br><b>✓</b> Connected to T3 Code<br><b>❯</b> <span>▮</span></div>
+            </div>
+          </div>
+          <div class="details">
+            <h3>DeepSeek Harness ACP <span aria-hidden="true">↗</span></h3>
+            <p>Bring DeepSeek Harness into your editor. Review plans, share tasks and pick up where you left off.</p>
+            <small>T3 Code · ACP clients <span class="version">v0.0.102</span></small>
+          </div>
+        </a>
+      </div>
+    </section>
+    <section id="about">
+      <h2>About the lab</h2>
+      <p>Hi, I’m <a href="https://github.com/ExtraHighEffort">Kamol</a>. This is where I share the tools I build for my own setup. If one breaks in yours, <a href="https://github.com/ExtraHighEffort-Labs">find the project on GitHub</a> and tell me what happened.</p>
+    </section>
   </main>
-  <footer class="wrap">
-    <a class="brand small" href="https://github.com/ExtraHighEffort-Labs"><img src="labs.svg" width="25" height="25" alt="">ExtraHighEffort Labs</a>
-    <nav aria-label="More"><a href="https://github.com/ExtraHighEffort-Labs/extrahigheffort-labs.github.io">Site source</a></nav>
-  </footer>
+  <footer><strong>ExtraHighEffort Labs</strong><a href="https://github.com/ExtraHighEffort-Labs/extrahigheffort-labs.github.io">Site source ↗</a></footer>
 </body>
 </html>

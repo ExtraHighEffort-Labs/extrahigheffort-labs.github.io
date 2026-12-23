@@ -1,123 +1,132 @@
 @font-face {
   font-family: Inter;
-  font-style: normal;
   font-weight: 100 900;
   font-display: swap;
   src: url("inter.woff2") format("woff2");
 }
+* {box-sizing:border-box}
 :root {
-  --ink: #101d36;
-  --body: #415372;
-  --blue: #164bd8;
-  --line: #ced9ed;
-  --paper: #f2f6ff;
-  font: 100%/1.6 Inter, system-ui, sans-serif;
-  color: var(--ink);
-  background: #fff;
+  --ink:#151412;
+  --paper:#fffaf0;
+  --line:2px solid var(--ink);
+  --pad:clamp(1rem,3.6vw,5rem);
+  font:100%/1.5 Inter,system-ui,sans-serif;
+  color:var(--ink);
+  background:var(--paper);
 }
-* {box-sizing: border-box}
-body, h1, h2, h3, p, figure {margin: 0}
-body {background: radial-gradient(ellipse 52% 44rem at 78% 7rem,#e1ecff,transparent),linear-gradient(#f9fbff,#fff 46rem)}
-.wrap {width: min(90%,74rem); margin-inline: auto}
-img {display: block; max-width: 100%; height: auto}
-a {color: var(--blue); font-weight: 600; text-underline-offset: .22em; text-decoration-thickness: .07em}
-a:hover {text-decoration-thickness: .13em}
-:focus-visible {outline: 3px solid #a24605; outline-offset: 5px}
-.skip {position: fixed; left: 1rem; top: -6rem; background: white; padding: .8em 1.3em; z-index: 2}
-.skip:focus {top: 1rem}
-.mast, footer, nav, .brand, .between, .actions, .tools, figcaption, .button {display: flex; align-items: center}
-.mast, footer, .between, .tools {justify-content: space-between}
-.mast, footer {min-height: 5.8rem; gap: 1rem; flex-wrap: wrap}
-.brand {gap: .65rem; color: var(--ink); font-size: 1.4rem; font-weight: 760; letter-spacing: -.045em; text-decoration: none}
-.small {font-size: 1rem; letter-spacing: -.025em}
-nav {gap: clamp(.95rem, 3vw, 2.4rem); flex-wrap: wrap}
-nav a {font-weight: 550; color: #2b4062; text-decoration: none; font-size: .93rem; padding-block: .65rem}
-nav a:hover, .brand:hover {color: var(--blue); text-decoration: underline}
-.hero, .split, .principles, .platforms {display: grid; align-items: center; grid-template-columns: 1fr 1fr; gap: clamp(2rem,6vw,6.25rem)}
-.hero {grid-template-columns: 1.08fr 1fr; padding-block: clamp(2rem,4.7vw,4.2rem) 3.75rem}
-.eyebrow {font-size: .78rem; font-weight: 730; letter-spacing: .12em; text-transform: uppercase; color: #284ca4; margin-bottom: 1.25rem}
-.led {display: inline-block; inline-size: .58rem; block-size: .58rem; border-radius: 50%; margin-right: .48rem; background: #008763; box-shadow: 0 0 0 .22rem #d7f8eb}
-h1,h2,h3 {text-wrap: balance}
-h1 {font-size: clamp(2.6rem,1.1rem + 4.3vw,5.1rem); line-height: 1.04; font-weight: 760; letter-spacing: -.052em}
-h1 em {color: var(--blue); font-style: normal}
-h2 {font-size: clamp(2rem,1rem + 2.4vw,3.4rem); letter-spacing: -.045em; line-height: 1.09; font-weight: 720}
-h3 {font-size: 1.38rem; line-height: 1.3; letter-spacing: -.035em}
-p {font-size: 1.07rem; margin-block: 1.2em; color: var(--body); text-wrap: pretty}
-.lede {font-size: clamp(1.1rem,.8rem + .7vw,1.34rem); letter-spacing: -.012em; max-width: 31rem; line-height: 1.53}
-.actions {flex-wrap: wrap; gap: .75rem; margin-top: 2rem}
-.button {display: inline-flex; justify-content: center; padding: .87rem 1.2rem; gap: .6rem; border-radius: .74rem; border: 1px solid transparent; font-size: .98rem; font-weight: 650; letter-spacing: -.016em; text-decoration: none; min-height: 3rem}
-.primary {color: white; background: var(--blue); box-shadow: 0 3px 7px #1558e124}
-.primary:hover {background: #0a36a2}
-.secondary {background: white; border-color: #c1cee5; color: var(--ink)}
-.secondary:hover {background: #e9f1ff; border-color: var(--blue)}
-.meta, figcaption {font-size: .875rem; color: #50607c}
-.meta {margin: 1rem 0 0}
-.showcase {min-width: 0; position: relative; isolation: isolate; padding-block: .5rem}
-.showcase::before {content:""; position:absolute; inset: 1% 0 8%; z-index:-1; border-radius: 2rem; background: linear-gradient(150deg,#dce8fc,#b5cdfd); transform: rotate(5deg) scale(.94)}
-.frame {width: min(85%,25rem); margin:auto; aspect-ratio: 880 / 1280; border-radius: 4.6% / 3.2%; box-shadow: 0 24px 50px #24468924,0 2px 5px #19356520; overflow:hidden; position:relative; background:#fff}
-.frame img {max-width:none; width:213.6364%; position:absolute; left:-4.54545%; top:-3.125%}
-.frame.spend img {left:-109.0909%}
-figcaption {margin-top: 2rem; gap: 1rem; justify-content: center; flex-wrap:wrap}
-figcaption button {color:var(--blue); font:inherit; font-weight:600; cursor:pointer; background:white; padding:.46rem .8rem; border:1px solid var(--line); border-radius:.6rem}
-figcaption button:hover {border-color:var(--blue)}
-.toolband {border-block: 1px solid var(--line)}
-.tools {padding-block: 1.85rem; flex-wrap: wrap; gap: 1.5rem; color:#425571; font-size: 1.12rem; font-weight: 670; letter-spacing: -.035em}
-.tools a {font-size: .96rem; letter-spacing: -.01em}
-.split,.principles,.install {padding-block:clamp(3.6rem,7vw,6.75rem)}
-.forecast {color: white; background: #101d36; border-radius: 1.65rem; padding: clamp(1.35rem,4vw,2.65rem); font-variant-numeric: tabular-nums; box-shadow:0 20px 45px #172f651a}
-.between {flex-wrap:wrap; gap:.3rem .65rem}
-.between span {font-size:.86rem; color:#c9d8f6}
-.timer {margin-top: 1.6rem; font-size:1.15rem; color:#c9d8f6}
-output {font-weight:680; color:white; font-size:clamp(2.15rem,1.3rem + 2.6vw,3.85rem); line-height:1.08; letter-spacing:-.055em}
-#advice {margin: .55rem 0 1.6rem; color:#9ff6d4}
-.rail,progress {height:.65rem; border-radius:1rem}
-.rail {overflow:hidden; background:#425679}
-progress {display:block; width:100%; border:none; appearance:none; background:transparent; color:#7fafff}
-progress::-webkit-progress-bar {background:#425679}
-progress::-webkit-progress-value {background:#7fafff}
-progress::-moz-progress-bar {background:#7fafff}
-.axis {margin-top:.5rem}
-#control {border-top:1px solid #364968; margin-top:1.5rem; padding-top:1.2rem}
-#pace {display:block; margin:.15rem 0; width:100%; height:2rem; accent-color:#9ff6d4; cursor:pointer}
-#pace:focus-visible {outline-color:#9ff6d4}
-.quiet,.install {background:var(--paper)}
-.quiet .split {grid-template-columns: .78fr 1.22fr}
-.pill {border-radius:1.35rem}
-.principles, .platforms {align-items:start}
-.principles h2 {font-size:clamp(1.85rem,1.4rem + 1vw,2.3rem)}
-.platforms {margin-top: 2.75rem; border-top:1px solid var(--line); padding-top:2.2rem}
-.next {margin: 2.4rem 0 0; font-size:.98rem}
-code {font-size: .93em}
-.labs main {padding-block:clamp(3rem,8vw,7rem)}
-.labs h1 {max-width:14em}
-.projects {display:grid; grid-template-columns:1fr 1fr;gap:1.4rem; margin-top:4rem}
-.projects article {border-top:1px solid #b3c5e7; padding:2rem 1.25rem 1rem 0}
-.projects h2 {font-size:clamp(1.75rem,1.5rem + 1vw,2.3rem)}
-.projects img {margin-bottom:1.5rem}
-.labs footer {border-top:1px solid var(--line)}
-@media (max-width:60rem) {
-  .hero,.split,.quiet .split,.platforms,.principles,.projects {grid-template-columns:minmax(0,1fr)}
-  .wrap {max-width:42rem}
-  .pitch {text-align:center}
-  .pitch p,h1 {margin-inline:auto}
-  .hero h1 {max-width:13ch; font-size:clamp(2.75rem,1.5rem + 5.7vw,4.65rem)}
-  .actions,.tools {justify-content:center}
-  .frame {width:min(80%,23rem)}
-  .showcase {width:min(100%,30rem); margin:auto}
-  .tools {gap:1rem 1.6rem}
+body,h1,h2,h3,p {margin:0}
+a {color:inherit; text-underline-offset:.2em}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible {outline:4px solid #3434cc; outline-offset:4px}
+.skip {position:absolute; left:1rem; top:-10rem; padding:1rem; background:white}
+.skip:focus {top:1rem}
+header,footer,nav,.brand,.button,.project h3 {display:flex; align-items:center; justify-content:space-between}
+header,footer {padding:.5rem var(--pad)}
+header {border-bottom:var(--line)}
+header a,.button,.project {text-decoration:none}
+.brand {gap:.5rem; font-weight:810; font-size:clamp(1.1rem,2vw,1.65rem); letter-spacing:-.05em}
+nav {gap:clamp(1rem,3vw,3.5rem); font-weight:560}
+nav a,footer a {display:grid; align-items:center; min-height:44px}
+nav a:hover {text-decoration:underline}
+.github {padding:0 1.3rem; border:var(--line); border-radius:99px}
+.github:hover {background:#ffda42; text-decoration:none}
+.version {display:inline-block; border:1.5px solid var(--ink); border-radius:2rem; padding:.15rem .48rem; background:var(--paper); font:600 .8125rem/1.25 Consolas,monospace; letter-spacing:0; white-space:nowrap}
+.intro {display:grid; grid-template-columns:52% 48%; border-bottom:var(--line)}
+.copy {background:#ffa9d6; padding:clamp(1.6rem,2.75vw,3.5rem) var(--pad)}
+h1 {font-size:min(6.8vw,6.75rem); line-height:1.04; font-weight:690; letter-spacing:-.065em; word-spacing:.065em}
+em {font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:1.13em; letter-spacing:-.055em}
+.copy p {max-width:34ch; margin:1rem 0 1.25rem; font-size:clamp(1rem,1.4vw,1.3rem); line-height:1.4; letter-spacing:-.035em}
+.button {width:fit-content; gap:2rem; padding:.6rem 1rem; background:var(--ink); color:white; border:var(--line); border-radius:8px; font-weight:600; box-shadow:4px 4px #ffda42,5px 5px var(--ink)}
+.button span {font-size:1.5rem; line-height:1}
+.button:hover {color:var(--ink); background:#ffda42; box-shadow:5px 5px var(--ink)}
+.art {display:grid; place-items:center; border-left:var(--line); background:#b9abff; position:relative}
+.art > svg {position:absolute; width:100%; height:97%}
+.effort {fill:#fff9e9; stroke:var(--ink); stroke-linejoin:round; stroke-linecap:round}
+h2 {font-size:clamp(2rem,3vw,3rem); font-weight:640; line-height:1; letter-spacing:-.055em}
+footer {font-size:.9rem}
+@media(max-width:43rem) {
+  header {flex-wrap:wrap; gap:.5rem; padding-block:.75rem}
+  .brand svg {width:27px}
+  nav {font-size:.875rem}
+  .github {padding:0 .85rem}
+  .intro {grid-template-columns:1fr; gap:0; position:relative; background:#ffa9d6}
+  h1 {font-size:10.2vw}
+  .copy {padding-block:1.25rem}
+  .copy p {max-width:100%; margin:.85rem 0}
+  .art {position:absolute; top:.65rem; right:1%; width:43%; height:27vw; border:0; background:none}
 }
-@media (max-width:40rem) {
-  .mast,footer {justify-content:center; flex-direction:column; gap:.4rem; padding-block:1rem}
-  nav {justify-content:center; gap:1rem}
-  nav a {font-size:.88rem}
-  .hero {padding-block:1.65rem 2.25rem}
-  .eyebrow {font-size:.72rem}
-  figcaption {gap:.5rem .8rem; font-size:.8rem}
-  .actions .button {width:100%}
-  .frame {width:87%}
-  .showcase::before {inset:1% 0 14%}
-  .tools {font-size:.99rem}
+@media(max-width:33rem) {
+  header nav a:not(.github) {display:none}
+  .github {padding:0 .6rem}
+  footer {font-size:.8rem}
 }
-@media (forced-colors:active) {
-  .button, .forecast {border:1px solid ButtonText}
+@media(max-width:22rem) {
+  .brand {font-size:1rem}
+  .brand svg {width:20px}
+  .github {font-size:.8rem}
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {scroll-behavior:smooth}
+
+  .art .hop {animation:hop .6s ease-in-out 2}
+  .art .back-shoe {animation:kick .6s ease-in-out 2}
+  .art .front-shoe {animation:step-forward .6s ease-in-out 2}
+  .art .shadow {transform-origin:275px 429px; animation:shadow .6s ease-in-out 2}
+  .art .thumb {transform-origin:457px 167px; animation:wave .45s 1.3s 2}
+  .effort .eyes {transform-origin:295px 173px}
+  .art .eyes {animation:blink .2s 1.25s, blink .2s 3.25s}
+  .art .gaze {
+    transform:translate(calc(8px * var(--x,0)), calc(4px * var(--y,0)));
+    transition:transform .18s ease-out;
+  }
+  /* Coins are centered at their local origin so their stamps turn with the rim. */
+  .coin {transition:transform .45s ease-out}
+  .far {
+    transform:translate(calc(-27px * var(--x,0)), calc(-21px * var(--y,0))) rotate(calc(-38deg * var(--x,0)));
+    transition-duration:.62s;
+  }
+  .near {
+    transform:translate(calc(21px * var(--x,0)), calc(28px * var(--y,0))) rotate(calc(46deg * var(--x,0)));
+  }
+  .bright {
+    transform:translate(calc(20px * var(--x,0)), calc(-31px * var(--y,0))) rotate(calc(42deg * var(--y,0) - 24deg * var(--x,0)));
+    transition-duration:.3s;
+  }
+  .coin use {animation:toss .8s ease-out backwards}
+  .near use {animation-delay:.15s}
+  .bright use {animation-delay:.3s}
+
+  :is(.project:hover,.project:focus-visible,.product .art) .head {
+    transform-origin:120px 180px;
+    animation:nod .5s ease-in-out 2;
+  }
+  .project:is(:hover, :focus-visible) .eyes {
+    animation:blink .22s .4s;
+  }
+  :is(.project:hover,.project:focus-visible,.product .art) .watch {
+    transform-origin:118px 214px;
+    animation:check-time 1.6s;
+  }
+  :is(.project:hover,.project:focus-visible,.product .art) .needle {
+    transform-origin:0 0;
+    animation:tick 1.5s steps(12);
+  }
+  :is(.project:hover,.project:focus-visible,.product .art) .drop {animation:sweat 1.4s}
+  :is(.project:hover,.project:focus-visible,.product .art) .rays {animation:flash .45s 3}
+  :is(.project:hover,.project:focus-visible,.product .art) .left-hand {animation:type .32s 5}
+  :is(.project:hover,.project:focus-visible,.product .art) .right-hand {animation:type .32s .16s 5}
+  .project:is(:hover, :focus-visible) .prompt span {animation:flash .6s steps(2) 3}
+}
+@keyframes hop {50% {transform:translateY(-14px)}}
+@keyframes kick {50% {transform:rotate(11deg)}}
+@keyframes step-forward {50% {transform:rotate(-7deg)}}
+@keyframes shadow {50% {transform:scale(.86,.8)}}
+@keyframes wave {50% {transform:rotate(13deg)}}
+@keyframes toss {from {translate:0 10px; rotate:-24deg} 55% {translate:0 -12px; rotate:6deg}}
+@keyframes nod {50% {transform:rotate(-3deg) translateY(4px)}}
+@keyframes blink {50% {transform:scaleY(.06)}}
+@keyframes check-time {25%,70% {transform:rotate(12deg)}}
+@keyframes tick {to {transform:rotate(360deg)}}
+@keyframes sweat {65% {transform:translateY(12px); opacity:0} 66% {transform:translateY(-5px); opacity:0}}
+@keyframes flash {50% {opacity:0}}
+@keyframes type {50% {transform:translateY(-10px)}}

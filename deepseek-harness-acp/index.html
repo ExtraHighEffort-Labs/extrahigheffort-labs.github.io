@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Connect DeepSeek Harness to T3 Code and other ACP clients. Review plans, check diffs and approve commands in your editor.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#b9abff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>DeepSeek Harness ACP — ExtraHighEffort Labs</title>
+  <link rel="icon" href="../adapter.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://extrahigheffort-labs.github.io/deepseek-harness-acp/">
+  <link rel="preload" as="font" href="../inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../products.css">
+  <script src="../effort.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="product deep">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path id="labs-star" fill="none" stroke="#151412" stroke-linecap="butt" stroke-width="6" d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"/></svg>ExtraHighEffort Labs</a>
+    <nav aria-label="Main">
+      <a href="#demo">Try it</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/README.md">Docs</a>
+      <a class="github" href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp">GitHub ↗</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <div class="copy">
+        <div class="name"><img src="../adapter.svg" width="32" height="32" alt="">DeepSeek Harness ACP <span class="version">v0.0.102</span></div>
+        <h1 id="title">DeepSeek in<br><em>your editor.</em></h1>
+        <p>Connect DeepSeek Harness to T3 Code or another ACP client. Review plans, diffs and commands in one place.</p>
+        <div class="actions">
+          <a class="button" href="#install">Set up the adapter <span aria-hidden="true">↓</span></a>
+          <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md">User guide ↗</a>
+        </div>
+        <p class="meta">Community adapter · MIT · <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.102">Release notes</a></p>
+      </div>
+      <div class="art">
+        <svg class="effort" viewBox="-80 0 720 470" aria-hidden="true" stroke-width="5">
+          <defs>
+            <image id="effort-case" x="120" y="60" width="285" height="250" href="../effort-case.svg"/>
+            <g id="effort-eyes" stroke="none" fill="#fff9e9">
+              <ellipse cx="268" cy="173" rx="11" ry="27"/><ellipse cx="322" cy="173" rx="11" ry="27"/>
+            </g>
+            <!-- The tilt reveals the reeded edge underneath the stamped face. -->
+            <g id="effort-coin" stroke-width="4">
+              <path d="M-36-6V6a36 36 0 0 0 72 0V-6Z" fill="#f59a32"/>
+              <path d="M-29 14v12m10-2v11m12-7v12m14-12v12m12-16v11m10-21v12" stroke-width="2.75"/>
+              <ellipse cy="-6" rx="36" ry="31" fill="#ffda42"/>
+              <ellipse cy="-6" rx="27" ry="23" stroke="#d4851b" stroke-width="2.5" fill="none"/>
+              <path d="M-28-15Q-22-29-5-31M3-31l4 1" stroke="#fff9e9" fill="none" stroke-width="4"/>
+              <use href="#labs-star" transform="translate(0 -6) scale(.84 .73) translate(-20 -20)"/>
+            </g>
+            <path id="glint" d="M0-34Q3-3 25 0Q3 3 0 34Q-4 3-25 0Q-3-3 0-34Z"/>
+          </defs>
+          <g aria-hidden="true">
+            <g transform="translate(16 92)">
+              <g class="coin far"><use href="#effort-coin" transform="rotate(-32) scale(.82 .73)"/></g>
+            </g>
+            <g transform="translate(23 364)">
+              <g class="coin near"><use href="#effort-coin" transform="rotate(34) scale(.95 .78)"/></g>
+            </g>
+            <g transform="translate(554 176)">
+              <g class="coin bright"><use href="#effort-coin" transform="rotate(-24) scale(1.15 1.12)"/></g>
+            </g>
+          </g>
+          <use href="#glint" transform="translate(32 225) scale(.76)" fill="#fff9e9"/>
+          <use href="#glint" transform="translate(367 44) scale(.6)" fill="#ffda42"/>
+          <use href="#glint" transform="translate(506 340) scale(.92)"/>
+          <ellipse cx="280" cy="429" rx="176" ry="12" fill="#151412"/>
+          <g transform="translate(76 26) scale(1.7)" stroke-width="3.6">
+            <defs>
+              <g id="typing-glove">
+                <rect x="40" y="166" width="19" height="32" rx="7" transform="rotate(-25 49 182)"/>
+                <path d="M55 195Q44 175 67 169Q90 156 104 183Q114 201 96 200Q90 209 79 203Q65 211 55 195Z"/>
+                <path d="M79 203l-4-11m21 8-5-11"/>
+              </g>
+            </defs>
+            <path d="M43 138Q-6 152 53 184M198 136Q243 154 187 184" fill="none" stroke-width="15"/>
+            <g class="head">
+              <g transform="translate(120 111) rotate(-6) scale(.65) translate(-261 -185)" stroke-width="6">
+                <use href="#effort-case"/>
+                <g transform="translate(-2 3)"><g class="gaze"><use class="eyes" href="#effort-eyes"/></g></g>
+                <path d="M126 197V141C126-2 402-1 402 150V195" fill="none" stroke-width="22"/>
+                <path d="M148 81C192 21 309 17 365 67" stroke="#b9abff" fill="none" stroke-width="8"/>
+                <rect x="387" y="149" width="44" height="80" rx="19" fill="#b9abff"/>
+                <rect x="99" y="143" width="63" height="88" rx="25" fill="#b9abff"/>
+                <path d="M121 164v45m15-45v36m2 16q4 58 97 54" fill="none" stroke-width="7"/>
+                <rect x="224" y="260" width="36" height="19" rx="9" fill="#b9abff"/>
+              </g>
+            </g>
+            <path class="rays" d="M207 37l10-16m-3 28 16-6"/>
+            <path d="M23 222l13-29h168l13 29v10H23Z" fill="#ffda42"/>
+            <path d="M24 222h192M43 214l4-9m146 0 4 9m-103-1h52m-33-12h14M61 213h7m104 0h7"/>
+            <use class="left-hand" href="#typing-glove"/>
+            <g transform="translate(240 0) scale(-1 1)"><use class="right-hand" href="#typing-glove"/></g>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <section class="pair demo" id="demo" aria-labelledby="review">
+      <div class="text">
+        <h2 id="review">Try a code review.</h2>
+        <p>A timer counts past zero. Check the proposed fix, then decide whether to let Harness run the tests.</p>
+        <p class="meta">This demo runs no commands and sends nothing to DeepSeek.</p>
+        <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#plan-mode--interactive-questions">How plan review works ↗</a>
+      </div>
+      <div class="panel example">
+        <div class="choices" role="group" aria-label="Review step" hidden>
+          <button type="button" aria-pressed="true" aria-controls="plan">Plan</button>
+          <button type="button" aria-pressed="false" aria-controls="diff">Diff</button>
+          <button type="button" aria-pressed="false" aria-controls="approval">Approval</button>
+        </div>
+        <div id="plan" class="scene">
+          <h3>Stop the timer at zero</h3>
+          <ol>
+            <li>Find the countdown function.</li>
+            <li>Set a lower bound of zero.</li>
+            <li>Test the final tick.</li>
+          </ol>
+        </div>
+        <div id="diff" class="scene">
+          <h3>timer.js</h3>
+          <pre><code>function tick(seconds) {
+<del>- return seconds - 1;</del>
+<ins>+ return Math.max(0, seconds - 1);</ins>
+}</code></pre>
+        </div>
+        <div id="approval" class="scene">
+          <h3>Allow this test command?</h3>
+          <pre><code>npm test -- timer.test.js</code></pre>
+          <div id="decision" hidden>
+            <button type="button" data-answer="allow">Allow once</button>
+            <button type="button" data-answer="deny">Decline</button>
+          </div>
+          <p role="status" id="result"></p>
+        </div>
+      </div>
+    </section>
+    <section class="setup" id="install" aria-labelledby="get">
+      <h2 id="get">Connect to T3 Code</h2>
+      <div class="step">
+        <h3>Install both tools</h3>
+        <div class="text">
+          <p>Use npm with <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/setup.md#compatibility">Node.js 24.22.3 through 24.x or 26.13.1+</a>. This installs Harness and the adapter.</p>
+          <div class="choices" role="group" aria-label="Operating system" hidden>
+            <button type="button" aria-controls="windows" aria-pressed="true">Windows</button>
+            <button type="button" aria-controls="unix" aria-pressed="false">macOS &amp; Linux</button>
+          </div>
+          <div class="command" id="windows">
+            <strong>PowerShell</strong>
+            <code>npm.cmd install -g @deepseek-ai/dsh@0.3.0-rc.4 https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.102/deepseek-harness-acp-0.0.102-repack.2.tgz</code>
+            <button type="button" hidden>Copy command</button>
+          </div>
+          <div class="command" id="unix">
+            <strong>macOS &amp; Linux</strong>
+            <code>npm install -g @deepseek-ai/dsh@0.3.0-rc.4 https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.102/deepseek-harness-acp-0.0.102-repack.2.tgz</code>
+            <button type="button" hidden>Copy command</button>
+          </div>
+          <span role="status" id="copy-status"></span>
+          <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/setup.md#verify-the-download">Verify the download ↗</a>
+        </div>
+      </div>
+      <div class="step">
+        <h3>Check and sign in</h3>
+        <div class="text">
+          <p>Run <code>deepseek-harness-acp --print-config</code>. Check that Node runtime and Harness CLI both say <strong>OK</strong>. Save the paths.</p>
+          <p>Use the sign-in command shown, usually <code>dsh web</code>. Sign in, then stop the server with <kbd>Ctrl+C</kbd>.</p>
+          <p>The adapter runs locally. Model requests go to DeepSeek. Check your <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#account--billing-safeguards">billing settings</a> before you start, especially with a saved API key.</p>
+        </div>
+      </div>
+      <div class="step">
+        <h3>Add the provider</h3>
+        <div class="text">
+          <p>In T3 Code, go to <strong>Settings → Providers → Add provider → Show more → Local ACP command</strong>.</p>
+          <p>Name it <strong>DeepSeek Harness</strong>. Put the Node.js path in Executable and the entire script path in one Arguments row. Never paste credentials here.</p>
+          <p>Save, refresh Providers and open a thread. Start with Read-only in Harness and Supervised in T3 Code.</p>
+          <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/setup.md#other-acp-clients">Connect a different ACP client ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="pair faq" aria-labelledby="help">
+      <h2 id="help">Need a hand?</h2>
+      <div>
+        <details>
+          <summary>What if the provider doesn’t appear?</summary>
+          <p>Run <code>deepseek-harness-acp --doctor</code> to check the setup without sending a model request. If PowerShell blocks scripts, use the <code>.cmd</code> executable. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/troubleshooting.md#run-doctor">Diagnostics ↗</a></p>
+        </details>
+        <details>
+          <summary>Can I resume a session?</summary>
+          <p>Yes. You can return to a previous session to review changes and continue the same task. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#session-titles--deletion">Session guide ↗</a></p>
+        </details>
+        <details>
+          <summary>How do teammates work?</summary>
+          <p>Enable agent teamwork to coordinate work through a shared task board. Teammates use the same checkout and can consume additional tokens. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#agent-teamwork">Teamwork guide ↗</a></p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="../#projects">← All projects</a>
+    <nav aria-label="Project links">
+      <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp">Source</a>
+      <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases">Releases</a>
+      <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/LICENSE">MIT</a>
+    </nav>
+  </footer>
+</body>
+</html>

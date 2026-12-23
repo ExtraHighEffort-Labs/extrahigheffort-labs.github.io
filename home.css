@@ -1,0 +1,28 @@
+#projects,#about {padding:clamp(1.25rem,2vw,2rem) var(--pad)}
+sup {display:inline-block; vertical-align:top; margin-top:.35em; padding:.3em .55em; font:600 1rem monospace; letter-spacing:0; border:var(--line); border-radius:2rem}
+.shelf {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.6vw; margin-top:1rem}
+.project {display:flex; flex-direction:column; border:var(--line); border-radius:16px; overflow:hidden; background:#fff}
+.project:hover,.project:focus-visible {box-shadow:5px 5px var(--ink)}
+.preview {aspect-ratio:2.85; display:flex; align-items:center; justify-content:space-evenly; overflow:hidden; border-bottom:var(--line)}
+.burn {background:#ffda42}
+.buddy {width:32%; align-self:center}
+.monitor {width:61%; height:auto; transform:rotate(-4deg)}
+.deep {background:#88ddb7}
+.terminal {width:60%; color:white; background:var(--ink); font:clamp(.53rem,1.12vw,1.6rem)/1.65 Consolas,monospace; border:var(--line); border-radius:.6em; overflow:hidden; transform:rotate(3deg); box-shadow:.25em .25em var(--ink)}
+.bar {background:var(--paper); color:var(--ink); display:flex; align-items:center; padding:.5em 1em; font-size:.8em; gap:.4em}
+i {display:block; width:.75em; height:.75em; background:var(--ink); border-radius:50%}
+i:last-child {margin-right:.8em}
+.prompt {padding:1.25em}
+.prompt b {color:#88ddb7}
+.prompt span {color:#ffa9d6}
+.details {display:flex; flex:1; flex-direction:column; gap:.55rem; padding:clamp(.9rem,1.4vw,1.5rem)}
+h3 {font-size:clamp(1.25rem,2.1vw,2.25rem); letter-spacing:-.05em; line-height:1.15; gap:.5rem}
+.details p,#about p {max-width:46ch; font-size:clamp(1rem,1.18vw,1.2rem); letter-spacing:-.02em}
+.details small {display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:.35rem; margin-top:auto; font-weight:600}
+.burn + .details .version {background:#ffda42}
+.deep + .details .version {background:#88ddb7}
+#about {display:grid; grid-template-columns:1fr 1fr; gap:3vw; background:#ffda42; border-block:var(--line)}
+@media(max-width:43rem) {
+  .shelf,#about {grid-template-columns:1fr; gap:1rem}
+  .terminal {font-size:2.28vw}
+}

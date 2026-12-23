@@ -1,0 +1,165 @@
+/* Project pages share the Labs header, type, controls and Effort artwork. */
+.product {
+  --accent:#ffda42;
+  --band:#88ddb7;
+  --wash:#b9abff;
+  --space:clamp(1.5rem,2.6vw,3.5rem);
+}
+.deep {--accent:#88ddb7; --band:#ffa9d6; --wash:#b9abff}
+[hidden] {display:none !important}
+.product .copy {padding-block:clamp(1.25rem,2vw,2.5rem)}
+.deep .copy {background:var(--wash)}
+.product .art {background:var(--accent)}
+.name,.actions,.between,.choices,.sources,figcaption {display:flex; align-items:center; flex-wrap:wrap}
+.name {gap:.6rem; font-weight:720; font-size:clamp(1rem,1.6vw,1.45rem); letter-spacing:-.045em}
+.name img {width:1.55em; height:auto}
+h1 {font-size:clamp(3rem,5.8vw,6.3rem); margin-top:.18em}
+h2 {line-height:1.08; text-wrap:balance}
+h3 {font-size:clamp(1.3rem,1.9vw,2rem); line-height:1.2; letter-spacing:-.045em}
+.copy p {max-width:42ch; margin:.85rem 0 1.1rem}
+.actions {gap:.65rem 1.35rem; font-weight:600}
+.actions a {display:inline-flex; align-items:center; min-height:44px}
+.button {gap:1rem; text-align:center; justify-content:center}
+.copy .meta,.text .meta {font-size:.88rem; margin:.95rem 0 0; letter-spacing:-.01em}
+.sources {justify-content:space-between; gap:.4rem 1rem; padding:.5rem var(--pad); border-bottom:var(--line); font-weight:650; letter-spacing:-.03em}
+.sources span {display:flex; align-items:center; gap:1rem}
+.sources span::before {content:"✳"; font-size:1.38rem; line-height:1}
+.sources a,.text > a:not(.button),figcaption a {display:inline-flex; align-items:center; min-height:44px}
+a:hover {text-decoration-thickness:2px}
+.pair {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4vw; align-items:center}
+main > .pair,.setup {padding:var(--space) var(--pad); border-bottom:var(--line)}
+.text p {max-width:56ch; font-size:clamp(1rem,1.18vw,1.2rem); letter-spacing:-.02em; text-wrap:pretty}
+.text > * + * {margin-top:.8rem}
+.text > a:not(.button) {font-weight:600; margin-top:.35rem}
+.demo .text p {max-width:43ch}
+.panel {
+  padding:clamp(1rem,1.8vw,2rem);
+  color:var(--paper);
+  background:var(--ink);
+  border:var(--line);
+  border-radius:16px;
+  box-shadow:5px 5px 0 var(--accent),6px 6px 0 var(--ink);
+}
+.panel :focus-visible {outline-color:var(--accent)}
+button {font:inherit; font-weight:600; font-size:.94rem; cursor:pointer; min-height:44px; background:var(--paper); color:var(--ink); padding:.4rem .9rem; border:var(--line); border-radius:8px}
+button:hover,button[aria-pressed="true"] {background:var(--accent)}
+.between {justify-content:space-between; gap:.3rem}
+.forecast {font-variant-numeric:tabular-nums}
+.between span,.axis {font-size:.84rem}
+.timer {margin-top:.55rem; font-size:1.125rem}
+output {font-size:clamp(2.3rem,4vw,4rem); letter-spacing:-.065em; line-height:1; font-weight:650}
+#advice {margin:.3rem 0 .75rem; color:var(--accent)}
+progress {display:block; width:100%; height:.75rem; appearance:none; background:#514e48; color:var(--accent); border:none; border-radius:1rem; overflow:hidden}
+progress::-webkit-progress-bar {background:#514e48}
+progress::-webkit-progress-value {background:var(--accent)}
+progress::-moz-progress-bar {background:var(--accent)}
+.axis {margin-top:.25rem}
+#control {margin-top:.85rem; border-top:1px solid #6e6b66; padding-top:.75rem}
+#pace {display:block; width:100%; height:44px; margin:0; accent-color:#ffa9d6; cursor:pointer}
+#control .axis {margin-top:-.25rem}
+.tour {background:var(--wash)}
+figure {margin:0; min-width:0}
+.frame {width:min(100%,22rem); margin-inline:auto; aspect-ratio:880 / 1280; overflow:hidden; position:relative; background:white; border:var(--line); border-radius:14px; box-shadow:4px 4px var(--ink)}
+.frame img {width:213.6364%; height:auto; position:absolute; left:-4.54545%; top:-3.125%}
+.frame.spend img {left:-109.0909%}
+figcaption {justify-content:center; gap:.5rem 1rem; margin-top:1rem; font-size:.9rem}
+.mini {display:block; width:min(100%,36rem); height:auto; border-radius:12px; border:var(--line)}
+.tour h3 {margin-top:1.2rem}
+.privacy {background:var(--band)}
+.setup {background:var(--accent)}
+.setup > h2 {padding-bottom:1.25rem; border-bottom:var(--line)}
+.platforms {align-items:start; padding-block:1.25rem}
+.platforms .button {box-shadow:4px 4px var(--paper),5px 5px var(--ink)}
+.platforms .button:hover {background:var(--paper)}
+.next {border-top:var(--line); padding-top:1rem}
+code,kbd {font: .94em/1.5 Consolas,monospace; overflow-wrap:anywhere}
+footer {gap:.5rem 1rem; flex-wrap:wrap}
+footer nav a {text-decoration:underline}
+
+/* The DeepSeek example and installation choices also work as plain text. */
+.choices {gap:.4rem}
+.panel button {border:1px solid #827d76; color:var(--paper); background:transparent}
+.panel button:hover,.panel button[aria-pressed="true"] {color:var(--ink); background:var(--accent); border-color:var(--accent)}
+.scene {padding-top:1rem; margin-top:1rem; border-top:1px solid #6e6b66; min-height:10rem}
+.scene h3 {font-size:1.3rem; letter-spacing:-.035em}
+.scene ol {padding-left:1.45rem; margin:.8rem 0 0}
+.scene li+li {margin-top:.4rem}
+.scene li::marker {color:var(--accent); font-weight:700}
+pre {white-space:pre-wrap; margin:.8rem 0; font-size:1rem}
+ins,del {text-decoration:none}
+ins {color:var(--accent)}
+del {color:#ffa9d6}
+#result {font-size:.9rem; color:var(--accent); margin-top:.6rem}
+.step {display:grid; grid-template-columns:minmax(14rem,1fr) minmax(0,2fr); gap:2vw; padding-block:1.35rem; border-bottom:var(--line)}
+.step:last-child {border:0; padding-bottom:0}
+.step h3 {display:flex; align-items:baseline; gap:.65rem}
+.setup {counter-reset:step}
+.step h3::before {counter-increment:step; content:counter(step,decimal-leading-zero); font:600 .95rem monospace; border:var(--line); border-radius:2rem; padding:.25em .55em}
+.step .choices button[aria-pressed="true"] {background:var(--ink); color:var(--paper)}
+.command {display:grid; grid-template-columns:1fr auto; align-items:center; gap:.7rem; border:var(--line); background:var(--paper); border-radius:12px; padding:.8rem 1rem}
+.command code {grid-column:1/-1; font-size:.95rem; user-select:all}
+.command button {grid-area:1/2; font-size:.86rem}
+#copy-status:not(:empty) {display:block}
+.faq {align-items:start}
+summary {cursor:pointer; padding-block:.8rem; font-weight:620}
+details+details {border-top:1px solid var(--ink)}
+details p {padding-bottom:.9rem}
+
+@media(max-width:60rem) {
+  .actions,.sources {font-size:.91rem}
+  .sources span {gap:.45rem}
+  .sources {gap:.25rem .6rem}
+  .actions {gap:.45rem .85rem}
+  .actions .button {gap:.5rem; padding-inline:.8rem}
+  header nav {gap:.9rem; font-size:.9rem}
+  .name {font-size:1rem}
+  .actions a {font-size:.875rem}
+  .panel button {padding-inline:.65rem}
+}
+@media(min-width:43.01rem) and (max-width:52rem) {
+  .product {--space:1.15rem}
+  .text p,.copy p:not(.meta) {font-size:.96rem}
+  .step,.platforms {padding-block:1rem}
+  .setup > h2 {padding-bottom:1rem}
+  .step h3 {font-size:1.2rem}
+  .text > * + * {margin-top:.65rem}
+  .text > a:not(.button) {margin-top:.25rem}
+  .frame {max-width:18rem}
+}
+@media(max-width:43rem) {
+  .pair,.step {grid-template-columns:minmax(0,1fr); gap:1.25rem}
+  .product .intro {grid-template-columns:62% 38%; padding:1.15rem var(--pad); row-gap:.75rem}
+  .deep .intro {background:var(--wash)}
+  .product .copy {display:contents}
+  .name,.actions,.copy p {grid-column:1/-1}
+  .product .art {grid-area:2/2; position:relative; inset:auto; width:auto; height:auto; background:none}
+  h1 {grid-area:2/1; font-size:8.1vw; margin:0}
+  .copy p,.copy .meta {margin:0; max-width:55ch}
+  .actions {column-gap:.8rem}
+  .sources {display:grid; grid-template-columns:repeat(3,1fr); gap:.45rem; font-size:.83rem; padding-block:.8rem}
+  .sources span::before {display:none}
+  .sources a {min-height:24px}
+  .tour figure {order:1}
+  .step {gap:.75rem}
+  .scene {min-height:0}
+  .demo {gap:.75rem}
+  .command {padding:.75rem}
+  .command button {padding-inline:.5rem}
+}
+@media(max-width:38rem) {
+  header nav a:not(.github) {display:none}
+}
+@media(max-width:24rem) {
+  .name {gap:.35rem; font-size:.9rem}
+  .name .version {font-size:.75rem; padding-inline:.35rem}
+  .sources {grid-template-columns:repeat(2,1fr)}
+  footer nav {width:100%; justify-content:space-between}
+  .command {grid-template-columns:1fr}
+  .command button {grid-area:auto}
+  .choices {gap:.25rem}
+  .panel button {font-size:.85rem; padding-inline:.5rem}
+}
+@media(forced-colors:active) {
+  progress,#pace {appearance:auto}
+  button[aria-pressed="true"] {outline:2px solid Highlight; outline-offset:-5px}
+}

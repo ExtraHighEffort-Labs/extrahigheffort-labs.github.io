@@ -1,11 +1,16 @@
 # ExtraHighEffort Labs website
 
-The [Labs home page](https://extrahigheffort-labs.github.io/) and [myBurnRate product page](https://extrahigheffort-labs.github.io/myburnrate/) are static HTML and CSS. GitHub Pages publishes the root of `main`. There is no build step.
+The [Labs home page](https://extrahigheffort-labs.github.io/), [myBurnRate](myburnrate/) and [DeepSeek Harness ACP](deepseek-harness-acp/) share static HTML, CSS and a small amount of JavaScript. GitHub Pages publishes the root of `main`. There is no build step.
 
-The product page links to [GitHub Releases](https://github.com/ExtraHighEffort/myBurnRate/releases/latest) by default. When the GitHub API confirms a stable release with the expected filenames and signatures, the links point straight to the installer and wheel. The page does not run downloads. The forecast uses sample data and runs locally.
+The home page and myBurnRate page check GitHub for the latest stable myBurnRate version. The myBurnRate page links to [GitHub Releases](https://github.com/ExtraHighEffort/myBurnRate/releases/latest) by default. When the GitHub API confirms a stable release with the expected filenames and signatures, the links point straight to the installer and wheel. The page does not run downloads. The forecast uses sample data and runs locally.
+
+The DeepSeek review example runs entirely in the page. The buttons simulate decisions and never start a process. The setup page copies commands only on request.
 
 ## Updating the site
 
+- Keep the version labels on both project cards and product pages in sync for offline visitors. The DeepSeek label and release notes link follow the version in the install commands.
+- When updating the adapter, compare both install commands with the [published quick start](https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp#quick-start). Check the package name, tag and exact archive filename.
+- Check Effort’s shared case, keyboard focus and reduced motion on all three pages.
 - Keep the default links usable with scripts disabled. Test direct downloads, an unavailable API and an unexpected asset name.
 - Check the narrow layout, keyboard navigation and the forecast at both ends of the slider.
 - Use only synthetic data in product images. The myBurnRate mark, social preview and screenshots come from its [documentation assets](https://github.com/ExtraHighEffort/myBurnRate/tree/prod/docs/images).
