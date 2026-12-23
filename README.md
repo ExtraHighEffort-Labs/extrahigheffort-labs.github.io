@@ -2,7 +2,7 @@
 
 The [Labs home page](https://extrahigheffort-labs.github.io/), [myBurnRate](myburnrate/), [DeepSeek Harness ACP](deepseek-harness-acp/) and [ZCode ACP](zcode-acp/) share static HTML, CSS and a small amount of JavaScript. GitHub Pages publishes the root of `main`. There is no build step.
 
-The home page and myBurnRate page check GitHub for the latest stable myBurnRate version. The myBurnRate page links to [GitHub Releases](https://github.com/ExtraHighEffort/myBurnRate/releases/latest) by default. When the GitHub API confirms a stable release with the expected filenames and signatures, the links point straight to the installer and wheel. The page does not run downloads. The forecast uses sample data and runs locally.
+The home page and myBurnRate page check GitHub for the latest stable myBurnRate version. The myBurnRate page links to [GitHub Releases](https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest) by default. When the GitHub API confirms a stable release with the expected filenames and signatures, the links point straight to the installer and wheel. The page does not run downloads. The forecast uses sample data and runs locally.
 
 The DeepSeek review example runs entirely in the page. The buttons simulate decisions and never start a process. The setup page copies commands only on request.
 
@@ -13,7 +13,7 @@ The DeepSeek review example runs entirely in the page. The buttons simulate deci
 - Check Effort’s shared case, keyboard focus and reduced motion on all four pages.
 - Keep the default links usable with scripts disabled. Test direct downloads, an unavailable API and an unexpected asset name.
 - Check the narrow layout, keyboard navigation and the forecast at both ends of the slider.
-- Use only synthetic data in product images. The myBurnRate mark, social preview and mini monitor come from its [documentation assets](https://github.com/ExtraHighEffort/myBurnRate/tree/prod/docs/images). `native-desktop.png` is made for this site: `products.css` crops two 880 × 1280 windows at (40, 40) and (960, 40).
+- Use only synthetic data in product images. The myBurnRate mark, social preview and mini monitor come from its [documentation assets](https://github.com/ExtraHighEffort-Labs/myBurnRate/tree/prod/docs/images). `native-desktop.png` is made for this site: `products.css` crops two 880 × 1280 windows at (40, 40) and (960, 40).
 - Keep links to the existing myBurnRate release location until the migration is complete.
 
 Website code is licensed under [Apache 2.0](LICENSE). See [notices](NOTICE) and the [Inter license](OFL.txt).

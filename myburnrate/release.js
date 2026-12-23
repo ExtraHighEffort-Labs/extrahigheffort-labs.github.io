@@ -3,7 +3,7 @@
 // Keep usable release links if the API is offline or rate-limited. Never navigate
 // to a URL from the response. Build destinations from the pinned project and tag.
 async function releaseLinks() {
-  const project = 'ExtraHighEffort/myBurnRate';
+  const project = 'ExtraHighEffort-Labs/myBurnRate';
   const releases = 'https://github.com/' + project + '/releases';
   const response = await fetch('https://api.github.com/repos/' + project + '/releases/latest', {
     credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error', priority: 'low'
