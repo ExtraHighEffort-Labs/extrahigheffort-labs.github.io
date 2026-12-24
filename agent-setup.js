@@ -1,0 +1,110 @@
+// Prepare plain text only. Nothing runs on this page except the copy action.
+(() => {
+  'use strict';
+
+  const host = document.querySelector('[data-agent-setup]');
+  if (!host) return;
+
+  const mode = host.dataset.agentSetup;
+  const tools = {
+    burn: ['myBurnRate', 'myBurnRate'],
+    wire: ['CostWire', 'costwire'],
+    deep: ['DeepSeek Harness ACP', 'deepseek-harness-acp'],
+    z: ['ZCode ACP', 'zcode-acp'],
+  };
+  const origin = 'https://github.com/ExtraHighEffort-Labs/';
+  const kit = mode === 'kit';
+  const list = ids => ids.map(id => tools[id][0]).join(', ');
+
+  function buildPrompt(ids) {
+    const all = mode === 'home';
+    const first = all
+      ? 'Help me set up EffortKit. Ask which tools I want (' + list(ids) + ') and install only those.'
+      : 'Set up ' + list(ids) + ' on this computer.';
+    const sources = ids.map(id => origin + tools[id][1]).join('\n');
+    return first + '\n' + sources + '\n\n' +
+      'Check my OS and follow each official README. Use the latest stable GitHub release and verify its checksum. ' +
+      'Keep my settings. Leave sign-in and API keys to me. Verify locally without paid requests, then show me how to start.';
+  }
+
+  const copy = document.createElement('button');
+  copy.type = 'button';
+  copy.className = 'button agent-copy';
+  copy.textContent = 'Copy setup prompt';
+  const icon = document.createElement('span');
+  icon.setAttribute('aria-hidden', 'true');
+  copy.append(icon);
+
+  const info = document.createElement('div');
+  info.className = 'agent-info';
+  const status = document.createElement('span');
+  status.setAttribute('role', 'status');
+  const preview = document.createElement('button');
+  preview.type = 'button';
+  preview.className = 'agent-view';
+  const text = document.createElement('textarea');
+  text.id = 'agent-text';
+  text.readOnly = true;
+  text.rows = 6;
+  text.hidden = true;
+  text.setAttribute('aria-label', 'Setup prompt for your coding agent');
+  preview.setAttribute('aria-controls', text.id);
+  info.append(status, preview);
+
+  // Leave the existing links and their release metadata intact.
+  host.querySelector('.button')?.classList.remove('button');
+  host.prepend(copy);
+  host.after(info, text);
+
+  let timeout;
+  let revision = 0;
+  function expand(open) {
+    text.hidden = !open;
+    preview.setAttribute('aria-expanded', String(open));
+    preview.textContent = open ? 'Hide prompt' : 'View prompt';
+  }
+
+  function reset() {
+    clearTimeout(timeout);
+    copy.removeAttribute('data-copied');
+    status.textContent = 'Paste into your coding agent.';
+  }
+
+  function update() {
+    const ids = kit ? [...document.querySelectorAll('.options input:checked')].map(el => el.value)
+      : mode === 'home' ? Object.keys(tools) : [mode];
+    revision++;
+    reset();
+    host.hidden = info.hidden = !ids.length;
+    text.value = ids.length ? buildPrompt(ids) : '';
+    if (!ids.length) expand(false);
+  }
+
+  preview.addEventListener('click', () => expand(text.hidden));
+  copy.addEventListener('click', async () => {
+    const request = ++revision;
+    clearTimeout(timeout);
+    try {
+      await navigator.clipboard.writeText(text.value);
+      if (request !== revision) return;
+      copy.setAttribute('data-copied', '');
+      status.textContent = 'Copied! Paste into your coding agent.';
+      timeout = setTimeout(reset, 4000);
+    } catch {
+      if (request !== revision) return;
+      copy.removeAttribute('data-copied');
+      expand(true);
+      text.focus();
+      text.select();
+      status.textContent = 'Copy the selected text manually.';
+    }
+  });
+
+  if (kit) {
+    document.querySelector('.options').addEventListener('change', update);
+    document.querySelector('#toggle').addEventListener('click', update);
+    window.addEventListener('pageshow', update);
+  }
+  expand(false);
+  update();
+})();

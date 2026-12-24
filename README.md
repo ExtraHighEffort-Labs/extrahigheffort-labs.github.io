@@ -27,3 +27,5 @@ Verify the six-page layout at phone, tablet and wide desktop widths. Test Tab fo
 ## CostWire and EffortKit
 
 CostWire links to GitHub releases only. Refresh the synthetic demo from the matching public tag with the demo-site script in the CostWire repository. Check the output in an empty folder before replacing the demo. Keep personal data and the private dashboard out of the site. EffortKit links to each project’s setup instructions. Its selection stays in the current page and never starts a download.
+
+The primary setup action copies a plain-text request for a coding agent. The home prompt asks which tools to install. Each project limits it to its own repository. On EffortKit, check that the prompt follows the selected tools, clears on deselection and supports manual copying when clipboard access is blocked. With scripts disabled the installation links remain available.
