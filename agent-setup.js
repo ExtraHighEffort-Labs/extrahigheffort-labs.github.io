@@ -24,6 +24,8 @@
     const sources = ids.map(id => origin + tools[id][1] + (id === 'deep' ? '/releases/latest' : '')).join('\n');
     return first + '\n' + sources + '\n\n' +
       'Check my OS and follow each official README. Use the latest stable GitHub release and verify its checksum. ' +
+      (ids.includes('burn') ? 'If I use a myBurnRate hub, remind me to update it first. ' : '') +
+      (ids.includes('wire') ? 'Before upgrading CostWire, ask me first and verify a backup. Older versions cannot read a converted database. ' : '') +
       'Keep my settings. Leave sign-in and API keys to me. Verify locally without paid requests, then show me how to start.';
   }
 

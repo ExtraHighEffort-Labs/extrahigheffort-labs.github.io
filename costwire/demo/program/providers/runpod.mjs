@@ -15,13 +15,17 @@ const QUARTERLY = { ...MONTHLY, every: 3 }; // a report has no pages, and lists 
 const PER_PAGE = 100; // Runpod refuses an answer that gets too large, and every Pod comes with all its settings
 const MAX_PAGES = 50;
 const CENT = 10_000_000n;
+const HOUR = 3_600_000; // Runpod gives the time that was billed in milliseconds
 
 // One report per kind of resource: the field with its id, the parts of its cost, and where its name
-// is listed. Runpod does not say which public endpoint a cost was for.
+// is listed. `timed` are the parts that the billed time of a record is about, and `grows` a size that
+// cannot get smaller. The workers of a Serverless endpoint can have GPUs with different prices, and the
+// record does not say which, so its time is not used. Nor does Runpod say which public endpoint a cost
+// was for.
 const REPORTS = [
-  { path: 'pods', kind: 'pod', id: 'podId', item: 'Pod', parts: { gpuAmount: 'Pod GPU', cpuAmount: 'Pod CPU', diskAmount: 'Pod disk' }, list: 'pods', called: 'Pods', scope: 'pods:read' },
+  { path: 'pods', kind: 'pod', id: 'podId', item: 'Pod', parts: { gpuAmount: 'Pod GPU', cpuAmount: 'Pod CPU', diskAmount: 'Pod disk' }, timed: ['gpuAmount', 'cpuAmount'], list: 'pods', called: 'Pods', scope: 'pods:read' },
   { path: 'serverless', kind: 'endpoint', id: 'serverlessId', item: 'Serverless', parts: { gpuAmount: 'Serverless GPU', cpuAmount: 'Serverless CPU', diskAmount: 'Serverless disk' }, list: 'endpoints', called: 'Serverless endpoints', scope: 'serverless:read' },
-  { path: 'network-volumes', kind: 'volume', id: 'networkVolumeId', item: 'Network volume', parts: { standardAmount: 'Network volume', highPerformanceAmount: 'High-performance network volume' }, list: 'networkVolumes', called: 'network volumes', scope: 'volumes:read' },
+  { path: 'network-volumes', kind: 'volume', id: 'networkVolumeId', item: 'Network volume', parts: { standardAmount: 'Network volume', highPerformanceAmount: 'High-performance network volume' }, timed: ['standardAmount', 'highPerformanceAmount'], grows: 'diskSpaceBilledGb', list: 'networkVolumes', called: 'network volumes', scope: 'volumes:read' },
   { path: 'clusters', kind: 'cluster', id: 'clusterId', item: 'Cluster', parts: { gpuAmount: 'Cluster GPU', diskAmount: 'Cluster disk', networkingAmount: 'Cluster networking' }, list: 'clusters', called: 'clusters', scope: 'clusters:read' },
   { path: 'endpoints', item: 'Public endpoints', parts: {} },
 ];
@@ -54,11 +58,13 @@ async function readReport(ctx, path, { from, to }) {
 
 /** All reports, for the days that every one of them answered for. */
 async function readReports(ctx, days) {
-  const answers = await mapLimit([null, ...REPORTS.map((r) => r.path)], 4, (path) => readReport(ctx, path, days));
+  // Of what can grow, one more day: how large it was the day before. That day is not covered by this.
+  const answers = await mapLimit([{ path: null }, ...REPORTS], 4, ({ path, grows }) => readReport(ctx, path, grows ? { ...days, from: addDays(days.from, -1) } : days));
   const from = answers.map((a) => a.from).reduce(maxDay);
   const to = answers.map((a) => a.to).reduce(minDay);
+  const sizes = new Map(REPORTS.flatMap(({ id, grows }, i) => (grows ? answers[i + 1].records.map((r) => [`${r[id]}\n${r.day}`, r[grows]]) : [])));
   const [totals, ...reports] = answers.map((a) => a.records.filter(({ day }) => !(isDay(day) && (day < from || day > to))));
-  return { from, to, totals, listed: reports.flatMap((records, i) => records.flatMap((record) => lines(record, REPORTS[i]))) };
+  return { from, to, totals, listed: reports.flatMap((records, i) => records.flatMap((record) => lines(record, REPORTS[i], sizes))) };
 }
 
 const readable = (value) => {
@@ -69,9 +75,26 @@ const readable = (value) => {
   }
 };
 
+/**
+ * What a part of a record was billed for. The time is one number for the whole record, so it is only
+ * that of a part when no other one it could be about cost anything. For a volume it says little
+ * without the size, and Runpod gives the largest of the day. A volume never gets smaller, so one that
+ * was as large the day before had that size all day. Of any other day it is not known.
+ */
+function usedBy(record, field, { id, timed = [], grows }, sizes) {
+  if (!timed.includes(field) || timed.some((other) => other !== field && readable(record[other]) !== 0n)) return {};
+  const hours = Number.isSafeInteger(record.timeBilledMs) ? record.timeBilledMs / HOUR : null;
+  if (hours === null) return {};
+  if (!grows) return { quantity: hours, measure: 'hours' };
+  const size = record[grows];
+  const before = isDay(record.day) ? sizes.get(`${record[id]}\n${addDays(record.day, -1)}`) : null;
+  return Number.isSafeInteger(size) && size === before && Number.isInteger(hours) ? { quantity: size * hours, measure: 'GB hours' } : {};
+}
+
 /** A record as one line per part. If the parts are not the whole total, the total is the line. */
-function lines(record, { kind, id, item, parts }) {
-  const split = Object.entries(parts).map(([field, name]) => ({ item: name, amount: record[field] }));
+function lines(record, report, sizes) {
+  const { kind, id, item, parts } = report;
+  const split = Object.entries(parts).map(([field, name]) => ({ item: name, amount: record[field], ...usedBy(record, field, report, sizes) }));
   const [total, ...amounts] = [record.totalAmount, ...split.map((l) => l.amount)].map(readable);
   const whole = amounts.length > 0 && total !== null && !amounts.includes(null) && abs(sum(amounts) - total) < 1000n; // a millionth of a dollar
   return (whole ? split : [{ item, amount: record.totalAmount }])
@@ -147,7 +170,7 @@ export default defineProvider({
     power: 'read-only',
     warning: 'It cannot start, stop or change anything. With the scopes for names, anyone who has it can also read the logs and environment variables of your Pods, endpoints and clusters, which often hold other keys.',
   },
-  can: { spend: 'reported', splitBy: ['Pod, endpoint, volume or cluster', 'GPU, CPU or disk'], balance: true, quota: true, historyDays: HISTORY, identity: true },
+  can: { spend: 'reported', splitBy: ['Pod, endpoint, volume or cluster', 'GPU, CPU or disk'], counts: ['hours', 'GB hours'], balance: true, quota: true, historyDays: HISTORY, identity: true },
   limits: [
     'Pods and volumes you deleted before CostWire first saw them are shown by id: Runpod no longer lists their names.',
     'Public endpoints show as one line. Runpod does not say which model a cost was for.',
@@ -163,6 +186,8 @@ export default defineProvider({
   docs: [
     'https://docs.runpod.io/api-reference-v2/billing/get-aggregated-billing-history',
     'https://docs.runpod.io/api-reference-v2/billing/get-pod-billing-history',
+    'https://docs.runpod.io/api-reference-v2/billing/get-serverless-billing-history',
+    'https://docs.runpod.io/api-reference-v2/billing/get-network-volume-billing-history',
     'https://docs.runpod.io/api-reference-v2/billing/get-the-account-balance',
     'https://docs.runpod.io/api-reference-v2/account/get-your-account',
     'https://docs.runpod.io/api-reference-v2/account/get-account-limits',
@@ -173,6 +198,7 @@ export default defineProvider({
     'https://docs.runpod.io/teams/roles-and-permissions',
     'https://docs.runpod.io/accounts-billing/cost-centers',
     'https://docs.runpod.io/get-started/credentials',
+    'https://docs.runpod.io/storage/network-volumes',
   ],
 
   async check(ctx) {

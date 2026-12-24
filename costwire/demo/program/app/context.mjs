@@ -5,6 +5,7 @@ import { existsSync, mkdirSync, readdirSync, rmSync } from '../../node/fs.js';
 import path from '../../node/path.js';
 import { copyStore, copyStoreNow, isDamage, openStore, StoreError, unlessDamaged } from '../store/db.mjs';
 import { bookShelf } from '../store/book.mjs';
+import { countFilesAgain } from '../store/ledger.mjs';
 import { openSecrets } from '../secrets/index.mjs';
 
 // How many backups stay. The weekly ones are counted apart, so that they never push out one that
@@ -38,13 +39,20 @@ export function openApp({ dataDir, env = {}, readOnly = false, demo = false, now
     migrations,
     onUpgrade(db, from) {
       mkdirSync(folder, { recursive: true, mode: 0o700 });
-      copyStoreNow(db, nameFor(`before-format-${from + 1}`));
+      for (;;) {
+        try {
+          return void copyStoreNow(db, nameFor(`before-format-${from + 1}`));
+        } catch (err) {
+          if (err.code !== 'EEXIST') throw err; // another CostWire that started just now took that name
+        }
+      }
     },
     // Such as after a power cut. Taken for a new one, it would look as if nothing had ever been there.
     onEmpty() {
       if (hasBackups(dataDir)) throw new StoreError(`${file} is empty, although there are backups of it. Restore a backup with "costwire restore latest", or delete this file to start from nothing.`, 'damaged');
     },
   });
+  if (!store.readOnly && unlessDamaged(() => store.meta('count_files'), null)) countFilesAgain(store, now());
   const whichData = () => unlessDamaged(() => store.meta('restored') ?? '', '');
   let harmed = null;
   const stop = new AbortController();

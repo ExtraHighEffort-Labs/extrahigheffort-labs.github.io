@@ -149,7 +149,7 @@ export function Head({ title, windowTitle, back, lead, children, tabs }) {
   }, [path]);
   return html`<header class=${cx('head', tabs && 'has-tabs')}>
     <div class="head-row">
-      ${back && html`<a class="back" href=${href(back[1])}><${Icon} name="back" size=${14} /><span>${back[0]}</span></a>`}
+      ${back && html`<a class="back" href=${href(back[1], back[2])}><${Icon} name="back" size=${14} /><span>${back[0]}</span></a>`}
       ${lead}<h1 ref=${box} tabindex="-1">${title}</h1>
       ${children && html`<div class="head-end">${children}</div>`}
     </div>${tabs}

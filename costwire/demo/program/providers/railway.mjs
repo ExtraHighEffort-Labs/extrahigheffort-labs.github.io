@@ -18,11 +18,11 @@ const MAX_PAGES = 10;
 // Prices per minute come from a month of 30 days: 43,200 minutes.
 const METERS = {
   __proto__: null,
-  CPU_USAGE: { item: 'CPU', price: [20, 43_200] }, // $20 for a vCPU, per month
-  MEMORY_USAGE_GB: { item: 'Memory', price: [10, 43_200] }, // $10 for a GB, per month
-  DISK_USAGE_GB: { item: 'Volume storage', price: [15, 4_320_000] }, // $0.15 for a GB, per month
-  BACKUP_USAGE_GB: { item: 'Volume backups', price: [15, 4_320_000] }, // the same as volumes
-  NETWORK_TX_GB: { item: 'Network egress', price: [5, 100] }, // $0.05 for a GB
+  CPU_USAGE: { item: 'CPU', price: [20, 43_200], measure: 'vCPU minutes' }, // $20 for a vCPU, per month
+  MEMORY_USAGE_GB: { item: 'Memory', price: [10, 43_200], measure: 'GB minutes' }, // $10 for a GB, per month
+  DISK_USAGE_GB: { item: 'Volume storage', price: [15, 4_320_000], measure: 'GB minutes' }, // $0.15 for a GB, per month
+  BACKUP_USAGE_GB: { item: 'Volume backups', price: [15, 4_320_000], measure: 'GB minutes' }, // the same as volumes
+  NETWORK_TX_GB: { item: 'Network egress', price: [5, 100], measure: 'GB' }, // $0.05 for a GB
 };
 const INCLUDED = { __proto__: null, FREE: 5, HOBBY: 5, PRO: 20 }; // dollars of usage covered by the plan, per billing period
 const TRIAL = 5; // dollars, once, for the first 30 days
@@ -166,7 +166,7 @@ export default defineProvider({
     placeholder: 'Name or id',
     help: 'Only needed when the token can see more than one workspace.',
   }],
-  can: { spend: 'estimated', splitBy: ['project', 'environment', 'resource'], balance: false, quota: true, historyDays: HISTORY, identity: true },
+  can: { spend: 'estimated', splitBy: ['project', 'environment', 'resource'], balance: false, quota: true, historyDays: HISTORY, identity: true, counts: ['vCPU minutes', 'GB minutes', 'GB'] },
   limits: [
     'Railway reports usage, not cost. CostWire multiplies it by the published prices, so prices agreed with Railway are not taken into account.',
     'Your plan fee is not included. It covers the first $5 (Hobby) or $20 (Pro) of usage, so in a quiet month you pay the fee and not the smaller amount shown here. On the Free plan and in the trial you pay nothing. With committed spend you pay at least the amount of your tier.',
@@ -221,7 +221,7 @@ export default defineProvider({
       return { kind: 'project', id: environment ? `${projectId}:${environment}` : projectId, name: names?.projects.get(projectId), environment };
     };
     const entries = parts.flatMap((part) => part.answer).flatMap(({ day, usage }) => usage.map((u) => ({
-      day, source: sourceOf(u.tags), item: METERS[u.measurement].item, amount: priced(u), unit: 'USD', class: 'estimated',
+      day, source: sourceOf(u.tags), item: METERS[u.measurement].item, amount: priced(u), unit: 'USD', class: 'estimated', quantity: u.value, measure: METERS[u.measurement].measure,
     })));
 
     const extra = extras(gaps, (err) => (err.kind === 'permission' ? 'Railway does not let this token read them.' : null));

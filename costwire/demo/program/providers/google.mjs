@@ -87,7 +87,15 @@ const AI = "'AEFD-7695-64FA', 'C7E2-9256-1C43'";
 
 // Days are Pacific, as on Google's own reports. A row holds its cost and a list of credits, so each
 // row is unfolded into one line per amount. An empty amount stays apart: SUM would skip it unseen.
-const query = (name, byLoadDay) => `SELECT
+// A quantity is only given when all rows of the line have one, for the same SKU and in the same unit.
+const USED = 'SAFE_CAST(t.usage.amount_in_pricing_units AS NUMERIC)';
+const COUNTED = `,
+  IF(COUNT(DISTINCT t.sku.id) = 1 AND COUNT(DISTINCT t.usage.pricing_unit) = 1 AND COUNT(t.usage.pricing_unit) = COUNT(*) AND COUNT(${USED}) = COUNT(*), SUM(${USED}), NULL) AS quantity,
+  MAX(t.usage.pricing_unit) AS pricing_unit,
+  IF(COUNT(DISTINCT t.sku.id) = 1, MAX(t.sku.id), NULL) AS sku_id`;
+// Google writes them in the singular. Any other unit stays as it is.
+const PLURAL = { __proto__: null, count: 'units', hour: 'hours' };
+const query = (name, byLoadDay, counted) => `SELECT
   DATE(t.usage_start_time, 'US/Pacific') AS day,
   t.project.id AS project_id,
   MAX_BY(t.project.name, t.usage_start_time) AS project_name,
@@ -95,7 +103,7 @@ const query = (name, byLoadDay) => `SELECT
   IF(t.service.id IN (${AI}), t.sku.description, NULL) AS sku_name,
   t.currency AS unit,
   line.kind AS line_kind,
-  SUM(CAST(line.amount AS NUMERIC)) AS total
+  SUM(CAST(line.amount AS NUMERIC)) AS total${counted ? COUNTED : ''}
 FROM \`${name}\` AS t, UNNEST(ARRAY_CONCAT(
   [STRUCT(t.cost_type AS kind, t.cost AS amount)],
   ARRAY(SELECT AS STRUCT CONCAT('credit:', IFNULL(c.type, '')) AS kind, c.amount AS amount FROM UNNEST(t.credits) AS c)
@@ -105,16 +113,20 @@ WHERE DATE(t.usage_start_time, 'US/Pacific') BETWEEN @from AND @to${byLoadDay ? 
 GROUP BY day, project_id, service_name, sku_name, unit, line_kind, line.amount IS NULL
 ORDER BY day DESC`;
 
-function ask({ http, range }, headers, { name, project }, table, settings) {
+function ask({ http, range }, headers, { name, project, maxBytes }, table, settings) {
   const day = (parameter, value) => ({ name: parameter, parameterType: { type: 'DATE' }, parameterValue: { value } });
   // A table split by the day its rows were written can skip the days before the range, which costs
   // less. By month it cannot: a row of the 20th would be in a part that is dated the 1st.
   const { type, field } = table?.timePartitioning ?? {};
   const byLoadDay = type === 'DAY' && !field;
+  // More columns are more to read. They must not be what takes a sync over its limit, so they are only
+  // asked for when both queries of a sync could read the whole table.
+  const size = Number(table?.numBytes) + Number(table?.streamingBuffer?.estimatedBytes ?? 0);
+  const counted = 2 * size <= maxBytes;
   return http.json(`${BIGQUERY}/${project}/queries`, {
     method: 'POST',
     headers,
-    body: { query: query(name, byLoadDay), useLegacySql: false, parameterMode: 'NAMED', queryParameters: [day('from', range.from), day('to', range.to)], ...settings },
+    body: { query: query(name, byLoadDay, counted), useLegacySql: false, parameterMode: 'NAMED', queryParameters: [day('from', range.from), day('to', range.to)], ...settings },
     again,
     label: LABEL,
   });
@@ -161,7 +173,7 @@ export default defineProvider({
     { name: 'table', label: 'Billing export table', env: 'GOOGLE_BILLING_TABLE', required: true, placeholder: EXAMPLE, help: 'project.dataset.table, as BigQuery shows it. The standard and the detailed export both work.' },
     { name: 'maxGb', label: 'Most a sync may read, in GB', env: 'GOOGLE_BILLING_MAX_GB', placeholder: String(LIMIT_GB), help: 'BigQuery refuses a larger query and charges nothing for it.' },
   ],
-  can: { spend: 'reported', splitBy: ['project', 'service', 'model'], balance: false, quota: false, historyDays: FIRST_DAYS, identity: true },
+  can: { spend: 'reported', splitBy: ['project', 'service', 'model'], counts: ['units the provider names'], balance: false, quota: false, historyDays: FIRST_DAYS, identity: true },
   limits: [
     'The export only holds costs from the day you turn it on. With a US or EU dataset, Google adds the current and the previous month.',
     'Costs usually arrive within a day, sometimes later, and Google does not promise when.',
@@ -287,10 +299,20 @@ export default defineProvider({
     });
 
     const names = new Map();
-    const entries = parts.toReversed().flatMap(({ answer }) => answer.rows).map(({ f }) => {
-      const [day, project, name, service, sku, unit, line, amount] = f.map((cell) => cell.v);
+    const found = parts.toReversed().flatMap(({ answer }) => answer.rows);
+    // Two SKUs can have one description and two prices, also on different days. Days of another sync are not seen here.
+    const skus = new Map();
+    for (const { f } of found) {
+      const [, , , service, sku, , , , , , id] = f.map((cell) => cell.v);
+      if (id) skus.set(`${service}, ${sku}`, (skus.get(`${service}, ${sku}`) ?? new Set()).add(id));
+    }
+    const entries = found.map(({ f }) => {
+      const [day, project, name, service, sku, unit, line, amount, quantity, measure] = f.map((cell) => cell.v);
       if (project && !names.has(project)) names.set(project, name); // newest first, so this is the current name
-      return { day, source: project ? { kind: 'project', id: project } : null, item: sku ? `${service}, ${sku}` : service, unit, amount, kind: kindOf(line) };
+      const kind = kindOf(line);
+      // A service without its SKUs is many things at many prices, so what was used says nothing about them.
+      const used = sku && kind === 'usage' && skus.get(`${service}, ${sku}`)?.size === 1 ? { quantity, measure: PLURAL[measure] ?? measure } : {};
+      return { day, source: project ? { kind: 'project', id: project } : null, item: sku ? `${service}, ${sku}` : service, unit, amount, kind, ...used };
     });
     const result = { identity: { id: at.account }, sources: [...names].map(([id, name]) => ({ kind: 'project', id, name })), entries };
 

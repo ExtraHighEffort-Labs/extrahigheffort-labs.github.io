@@ -33,6 +33,7 @@ export function Spend() {
   const csv = lines && !['source', 'expense', 'kind', 'unit', 'item'].some((k) => query[k]) && fileAddress('/reports/records/file', { ...question, format: 'csv' });
   return html`<${Head} title="Spend" tabs=${html`<${Tabs} label="Split by" now=${lines ? 'lines' : cut} tabs=${tabs} />`}>
       ${csv && html`<a class="icon-button" href=${csv} download aria-label="Save as CSV" data-tip="Save as CSV"><${Icon} name="download" /></a>`}
+      ${!state.empty && !lines && html`<a class="button edge" href=${href('/spend/changes', question)}>What changed</a>`}
       <${PeriodPicker} period=${data?.period} /></${Head}>
     <div class="page">
       ${!state.empty && html`<${Filters} />`}
@@ -48,7 +49,7 @@ function Cut({ s, old, question }) {
   const { unit } = main;
   const credited = !isZero(main.total.credits);
   return html`<section class="now" aria-label="Together">
-      <div class="now-main"><${Total} of=${main} /><p class="now-words">${s.period.through < s.period.from ? `${range(s.period.from, s.period.to, { today })}, which has not begun` : credited ? 'after credits' : range(s.period.from, s.period.through, { today })} <${Compared} compare=${main.compare} unit=${unit} /></p></div>
+      <div class="now-main"><${Total} of=${main} /><p class="now-words">${s.period.through < s.period.from ? `${range(s.period.from, s.period.to, { today })}, which has not begun` : credited ? 'after credits' : range(s.period.from, s.period.through, { today })} <${Compared} compare=${main.compare} unit=${unit} question=${question} /></p></div>
       <${Facts} list=${[
         main.forecast && s.period.daysLeft > 0 && [`Expected by ${shortDay(s.period.to)}`, rough(main.forecast.net, unit)],
         credited && ['Before credits', money(main.total.gross, unit)], credited && ['Credits', money(main.total.credits, unit)],

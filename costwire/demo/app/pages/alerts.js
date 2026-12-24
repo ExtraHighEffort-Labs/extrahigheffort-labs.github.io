@@ -6,6 +6,7 @@ import { useAction, useData } from '../lib/hooks.js';
 import { html } from '../lib/html.js';
 import { go, href, useRoute } from '../lib/router.js';
 import { leadsTo, Snooze, useAside } from '../ui/alert.js';
+import { Cause, hasCause } from '../ui/cause.js';
 import { Icon } from '../ui/icon.js';
 import { Dialog, say } from '../ui/overlay.js';
 import { Empty, Pending, Problem, rowTo, Tabs, Tone } from '../ui/parts.js';
@@ -135,6 +136,7 @@ function Sheet({ id, a, onClose }) {
     <section><p>${a.detail}</p>${past && html`<p class="soft">${a.watched ? `This was over on ${nearDay(a.changedAt.slice(0, 10), today)}.` : 'CostWire does not look for this any more, so it cannot say if it is over.'}</p>`}
       ${a.state === 'snoozed' && html`<p class="soft">Snoozed until ${moment(a.snoozedUntil)}.</p>`}${a.state === 'dismissed' && html`<p class="soft">Dismissed. It comes back if it gets worse.</p>`}</section>
     <${Problem} error=${error ?? stopping.error} />
+    ${hasCause(a) && html`<${Cause} id=${a.id} />`}
     ${!past && html`<section><h2>What to do</h2><p class="soft">${a.action.text}${(!can || !open) && html` <a href=${to}>${words}</a>`}</p></section>`}
     ${a.evidence.length > 0 && html`<section><h2>What this is based on</h2><dl class="sum">${a.evidence.map((e, i) => html`<dt key=${i}>${e.label}</dt><dd>${fact(e)}</dd>`)}</dl></section>`}
     ${steps.length > 0 && html`<section><h2>What happened</h2><ul class="log">${steps.map((h, i) => html`<li key=${i}><span class="quiet num">${moment(h.at)}</span><span>${happened(h, steps[i - 1])}${h.title !== a.title && html`<small>${h.title}</small>`}</span></li>`)}</ul>

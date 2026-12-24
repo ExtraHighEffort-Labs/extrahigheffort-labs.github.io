@@ -13,6 +13,7 @@ const MAX_DAYS = 92; // a day can take a request of its own, and Vast.ai allows 
 const MAX_PAGES = 20; // of one list
 const ITEMS = { __proto__: null, gpu: 'GPU', disk: 'Storage', bwd: 'Download', bwu: 'Upload', instance: 'Instance', volume: 'Volume' };
 const ROUNDING = parseAmount('0.0005'); // Vast.ai rounds amounts to three decimals
+const ONE = parseAmount(1);
 const NICKEL = parseAmount('0.05');
 const NOT_TOP_UPS = ['transfer', 'instance_prepay', 'paypal_manual', 'wise_manual']; // the last two are payouts to hosts
 
@@ -89,19 +90,36 @@ function daysOf(start, end, now) {
   return eachDay(day(first), day(last - 1)).map((d) => ({ day: d, seconds: Math.min(last, endOf(d) / 1000) - Math.max(first, startOf(d) / 1000) }));
 }
 
+const HOURS = /^(\d+(?:\.\d+)?) hours at \$(\d+(?:\.\d+)?)\/hour$/;
+
+/**
+ * The hours the GPU of an instance was charged for, which Vast.ai only writes into the text of the
+ * charge. They count when they come to the amount, as far as three decimals can say: the text may be
+ * about the whole rental and the amount about one day of it. When rounding can be more than half a
+ * percent of the amount, it would look like another price.
+ */
+function hoursOf({ type, amount, description }) {
+  const [, hours, price] = (type === 'gpu' && HOURS.exec(description)) || [];
+  const [h, p, total] = [hours, price, amount].map(exact);
+  if (h === null || p === null || total === null) return {};
+  const rounding = ROUNDING * (ONE + h + p);
+  return abs(h * p - total * ONE) <= rounding && rounding * 200n <= total * ONE ? { quantity: hours, measure: 'hours' } : {};
+}
+
 function linesOf(charge, now) {
   const source = sourceOf(charge);
+  const timed = source?.kind === 'instance'; // the workers of an endpoint share its line and have different prices
   return partsOf(charge)
     .filter((part) => part.amount !== 0)
     .map(({ type, amount, description, start = charge.start, end = charge.end }) => ({
-      source, item: ITEMS[type] ?? type, amount, description, days: daysOf(start, end, now),
+      source, item: ITEMS[type] ?? type, amount, description, used: timed ? hoursOf({ type, amount, description }) : {}, days: daysOf(start, end, now),
     }));
 }
 
 /** One entry per day. An amount for several days is divided by the time on each. */
-function entriesOf({ source, item, amount, description, days }) {
+function entriesOf({ source, item, amount, description, used, days }) {
   const entry = { source, item, unit: 'USD' };
-  if (days.length < 2) return [{ ...entry, day: days[0]?.day, amount }];
+  if (days.length < 2) return [{ ...entry, day: days[0]?.day, amount, ...used }];
   const seconds = days.map((d) => d.seconds);
   const total = exact(amount);
   const parts = total === null ? days.map(() => amount) : split(total, seconds);
@@ -128,7 +146,7 @@ const on = (days, { lines, complete }) => ({ days, complete, entries: lines.flat
 const onlyOn = (day, { lines, complete }) => ({
   days: [day],
   complete,
-  entries: lines.filter((l) => !l.days.length || l.days.some((d) => d.day === day)).map(({ source, item, amount, days }) => ({ source, item, unit: 'USD', day: days[0] && day, amount })),
+  entries: lines.filter((l) => !l.days.length || l.days.some((d) => d.day === day)).map(({ source, item, amount, used, days }) => ({ source, item, unit: 'USD', day: days[0] && day, amount, ...used })),
 });
 
 const near = (found, total) => abs(found - total) * 4n <= abs(total) || abs(found - total) < NICKEL;
@@ -257,7 +275,7 @@ export default defineProvider({
     power: 'limited',
     warning: 'With these permissions the key cannot rent machines or spend credit. Anyone who has it can read your account and your instances, including logs, login tokens and the environment variables of an instance, which often hold other keys. With access to User, the answer may also contain an API key of your account. CostWire drops it, but someone else would not.',
   },
-  can: { spend: 'reported', splitBy: ['instance', 'resource'], balance: true, quota: false, historyDays: MAX_DAYS, identity: true },
+  can: { spend: 'reported', splitBy: ['instance', 'resource'], counts: ['hours'], balance: true, quota: false, historyDays: MAX_DAYS, identity: true },
   limits: [
     'Every rental has its own number, so renting again for the same app starts a new line. A label on the instance helps to tell them apart.',
     'Serverless endpoints are shown by number. A key that can read their names can also delete them.',

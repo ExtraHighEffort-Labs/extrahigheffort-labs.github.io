@@ -25,8 +25,8 @@ export function Big({ value, unit, about }) {
 /** What a period came to, as the big number. */
 export const Total = ({ of: u }) => (isUnknown(u) ? html`<p class="big">Unknown</p>` : html`<${Big} value=${u.total.net} unit=${u.unit} />`);
 
-/** "20% more than Nov 1 to 17 without AWS", with the numbers behind it. */
-export function Compared({ compare, unit }) {
+/** "20% more than Nov 1 to 17 without AWS", with the numbers behind it, and a way to what is behind those. */
+export function Compared({ compare, unit, question = null }) {
   if (!compare || !change(compare)) return null;
   const { without, late } = compare;
   const days = (from, to) => range(from, to, { today: compare.until });
@@ -35,6 +35,7 @@ export function Compared({ compare, unit }) {
     <div class="hint">
       <dl class="pairs"><dt>${days(compare.since, compare.until)}</dt><dd>${money(compare.now, unit)}</dd><dt>${days(compare.from, compare.to)}</dt><dd>${money(compare.before, unit)}</dd></dl>
       <p class="quiet">Finished days on both sides. Today is left out because it is not over.${without.length ? ` ${listed(without)} ${without.length === 1 ? 'is' : 'are'} left out too: a day is not fully known, or an amount has no exchange rate.` : ''}${late.length ? ` ${listed(late)} ${late.length === 1 ? 'reports' : 'report'} a day or two late, so the last days there are left out on both sides.` : ''}</p>
+      ${question && html`<p><a href=${href('/spend/changes', question)}>What changed</a></p>`}
     </div></${Menu}>${others && html` <span class="quiet">without ${others}</span>`}</span>`;
 }
 

@@ -16,6 +16,7 @@ import { Connect, ConnectProvider } from './pages/connect.js';
 import { Costs } from './pages/costs.js';
 import { Import } from './pages/import.js';
 import { Revenue } from './pages/revenue.js';
+import { Changes as WhatChanged } from './pages/changes.js';
 import { Budgets } from './pages/budgets.js';
 import { Alerts } from './pages/alerts.js';
 import { Reports } from './pages/reports.js';
@@ -28,6 +29,7 @@ import { Spend } from './pages/spend.js';
 const ROUTES = [
   ['/', Overview],
   ['/spend', Spend],
+  ['/spend/changes', WhatChanged],
   ['/projects', Projects],
   ['/projects/assign', Assign],
   ['/projects/changes', Changes],

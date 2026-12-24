@@ -128,6 +128,8 @@ const between = (from, to) => ({ ChargePeriodStart }) => {
   return !isDay(day) || (day >= from && day <= to);
 };
 
+// Without a quantity: Cloudflare does not say whether PricingQuantity has the free allowance in it,
+// which BilledCost leaves out, and gives it in whole numbers. A price worked out from it could be wrong.
 const usageLine = (row) => ({
   day: dayIn(row.ChargePeriodStart),
   // The domain when Cloudflare names one, otherwise the product family: Workers, R2.

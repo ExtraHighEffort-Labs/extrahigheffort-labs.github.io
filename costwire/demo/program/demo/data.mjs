@@ -25,6 +25,7 @@ const EVEN = [1, 1, 1, 1, 1, 1, 1];
  * @param {string} [more.kind]
  * @param {{ day: number, amount: number }} [more.once]  what one day came to, whatever is usual
  * @param {{ day: number, seen: number, amount: number }} [more.late]  a charge that turned up days later
+ * @param {[number, string]} [more.at]     what a million of it cost, and what is counted, where the provider says how much was used
  */
 const line = (source, item, perDay, week, more = {}) => ({ source, item, perDay, week, ...more });
 
@@ -38,18 +39,18 @@ export const ACCOUNTS = [
       first: ['project', 'proj_demo_default', 'Default project'],
     },
     lines: [
-      line('inkwren', 'gpt-transcribe, input_tokens', 2.3, WORK),
-      line('inkwren', 'gpt-transcribe, output_tokens', 0.6, WORK),
-      line('inkwren', 'gpt-5.5, input_tokens', 1.9, WORK, { until: 93 }),
-      line('inkwren', 'gpt-5.5, output_tokens', 2.8, WORK, { until: 93 }),
-      line('inkwren', 'gpt-6.3-astra, input_tokens', 1.5, WORK, { from: 92 }),
-      line('inkwren', 'gpt-6.3-astra, output_tokens', 2.4, WORK, { from: 92 }),
-      line('clayframe', 'gpt-image-1, output_tokens', 2.7, WORK, { from: 330, until: 211 }),
-      line('clayframe', 'gpt-image-2, input_tokens', 0.6, WORK, { from: 210, once: { day: 3, amount: 5.4 } }),
-      line('clayframe', 'gpt-image-2, output_tokens', 3.3, WORK, { from: 210, once: { day: 3, amount: 57.8 } }),
-      line('quiz', 'gpt-5-mini, output_tokens', 1.6, HOME, { from: 385, until: 341 }),
-      line('first', 'gpt-6-luna, input_tokens', 0.3, HOME, { from: 140 }),
-      line('first', 'gpt-6-luna, output_tokens', 0.42, HOME, { from: 140 }),
+      line('inkwren', 'gpt-transcribe, input_tokens', 2.3, WORK, { at: [2.5, 'tokens'] }),
+      line('inkwren', 'gpt-transcribe, output_tokens', 0.6, WORK, { at: [10, 'tokens'] }),
+      line('inkwren', 'gpt-5.5, input_tokens', 1.9, WORK, { until: 93, at: [2, 'tokens'] }),
+      line('inkwren', 'gpt-5.5, output_tokens', 2.8, WORK, { until: 93, at: [12, 'tokens'] }),
+      line('inkwren', 'gpt-6.3-astra, input_tokens', 1.5, WORK, { from: 92, at: [2, 'tokens'] }),
+      line('inkwren', 'gpt-6.3-astra, output_tokens', 2.4, WORK, { from: 92, at: [12, 'tokens'] }),
+      line('clayframe', 'gpt-image-1, output_tokens', 2.7, WORK, { from: 330, until: 211, at: [40, 'tokens'] }),
+      line('clayframe', 'gpt-image-2, input_tokens', 0.6, WORK, { from: 210, once: { day: 3, amount: 5.4 }, at: [8, 'tokens'] }),
+      line('clayframe', 'gpt-image-2, output_tokens', 3.3, WORK, { from: 210, once: { day: 3, amount: 57.8 }, at: [30, 'tokens'] }),
+      line('quiz', 'gpt-5-mini, output_tokens', 1.6, HOME, { from: 385, until: 341, at: [2, 'tokens'] }),
+      line('first', 'gpt-6-luna, input_tokens', 0.3, HOME, { from: 140, at: [0.5, 'tokens'] }),
+      line('first', 'gpt-6-luna, output_tokens', 0.42, HOME, { from: 140, at: [3, 'tokens'] }),
     ],
     limit: { id: 'spend_limit', label: 'Monthly spend limit', limit: 600, unit: 'USD', period: 'month', spend: true, after: 'stops' },
   },
@@ -57,8 +58,8 @@ export const ACCOUNTS = [
     key: 'personal', provider: 'openai', name: 'OpenAI Personal', identity: 'org-demo-personal', label: 'Personal', since: 250,
     sources: { recipes: ['project', 'proj_demo_recipes', 'Recipe box'] },
     lines: [
-      line('recipes', 'gpt-6-luna, input_tokens', 0.07, HOME),
-      line('recipes', 'gpt-6-luna, output_tokens', 0.14, HOME),
+      line('recipes', 'gpt-6-luna, input_tokens', 0.07, HOME, { at: [0.5, 'tokens'] }),
+      line('recipes', 'gpt-6-luna, output_tokens', 0.14, HOME, { at: [3, 'tokens'] }),
     ],
   },
   {

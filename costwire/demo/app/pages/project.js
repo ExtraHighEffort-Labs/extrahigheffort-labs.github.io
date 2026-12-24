@@ -64,7 +64,7 @@ function Board({ d, question, old }) {
       ${(p.description || p.status !== 'active') && html`<p class="soft lede">${p.status !== 'active' && html`<strong>Archived. </strong>`}${p.description}</p>`}
       <${Suggestions} list=${d.suggestions} />
       ${main ? html`<section class="now" aria-label=${period.name}>
-          <div class="now-main"><${Total} of=${main} /><p class="now-words">${period.id === 'month' ? 'this month' : range(period.from, period.through, { today })}${isZero(main.total.credits) ? '' : ', after credits'} <${Compared} compare=${main.compare} unit=${main.unit} /></p></div>
+          <div class="now-main"><${Total} of=${main} /><p class="now-words">${period.id === 'month' ? 'this month' : range(period.from, period.through, { today })}${isZero(main.total.credits) ? '' : ', after credits'} <${Compared} compare=${main.compare} unit=${main.unit} question=${{ ...question, project: p.key }} /></p></div>
           <${Facts} list=${facts} />
           <div class="now-foot"><${Sureness} figures=${main.total} unit=${main.unit} question=${{ ...question, project: p.key }} coverage=${d.coverage} /><${Belonging} d=${d} unit=${main.unit} /><${Others} units=${d.units} main=${main} words="Also:" /></div>
           <${Unconverted} rows=${d.unconverted} ahead=${d.unconvertedAhead} currency=${d.main} /></section>

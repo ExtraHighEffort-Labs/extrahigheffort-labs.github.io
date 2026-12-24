@@ -56,20 +56,43 @@ const readable = (value) => {
   }
 };
 
+// The units OpenAI lists, in words. One it adds later is left out until it is known.
+const MEASURES = {
+  __proto__: null,
+  tokens: 'tokens',
+  '1000_tokens': 'thousand tokens',
+  duration_seconds: 'seconds',
+  duration_minutes: 'minutes',
+  duration_hours: 'hours',
+  gibibyte_hours: 'GiB hours',
+  images: 'images',
+  characters: 'characters',
+};
+
+/**
+ * What a line item was charged for. Without a list price the amount may be after a discount, and
+ * next to later days that would look like a higher price. A purchase of Scale Tier, which has no
+ * project, counts capacity and not use. One line item can hold several prices, so what comes out is
+ * the average price of a unit.
+ */
+const usedBy = ({ project_id: project, quantity, quantity_unit: unit }, price) => (project && price !== null ? { quantity, measure: MEASURES[unit] } : {});
+
 /**
  * One result as ledger lines: the charge, or the list price and the discount when OpenAI gives
  * both (since December 17, 2026). An unreadable amount goes on as it is: the contract rejects it.
  */
-function lines({ amount, list_amount: list }) {
+function lines(result) {
+  const { amount, list_amount: list } = result;
   const charge = { amount: amount?.value, unit: amount?.currency };
   const paid = readable(charge.amount);
   if (paid === null) return [charge];
   const price = list?.currency === charge.unit ? readable(list?.value) : null;
+  const used = usedBy(result, price);
   if (paid >= 0n && price !== null && price > paid) {
-    return [{ ...charge, amount: list.value }, { ...charge, amount: paid - price, kind: 'discount' }];
+    return [{ ...charge, ...used, amount: list.value }, { ...charge, amount: paid - price, kind: 'discount' }];
   }
   if (paid === 0n) return [];
-  return [paid < 0n ? { ...charge, kind: 'adjustment' } : charge];
+  return [paid < 0n ? { ...charge, kind: 'adjustment' } : { ...charge, ...used }];
 }
 
 async function projectNames(ctx) {
@@ -135,10 +158,11 @@ export default defineProvider({
     looksLike: (text) => /^sk-(admin|proj|svcacct)-[\w-]{16,}$/.test(text),
     problem: ({ key }) => (/^sk-(proj|svcacct)-/.test(key ?? '') ? 'This is a project key. Costs need an Admin key, which starts with sk-admin-.' : null),
   },
-  can: { spend: 'reported', splitBy: ['project', 'line item'], balance: false, quota: true, historyDays: HISTORY, identity: true },
+  can: { spend: 'reported', splitBy: ['project', 'line item'], counts: Object.values(MEASURES), balance: false, quota: true, historyDays: HISTORY, identity: true },
   limits: [
     'CostWire splits costs by OpenAI project, not by the API keys inside one. Give each app its own project.',
     'Costs that OpenAI records for the whole organization, such as a Scale Tier purchase, have no project.',
+    'One line item can hold requests of several prices, such as standard and batch, and corrections, so its price per unit is an average.',
     'OpenAI has no API for your prepaid balance or free credits. Costs can be higher than what you paid when free credits cover part of them, such as the monthly API credits of a ChatGPT Pro or Business plan. Add those as a credit.',
     'CostWire shows the hard limit you set for the whole organization. OpenAI also has a monthly usage limit for your tier, and projects and keys can have limits of their own. Those are not shown.',
     'OpenAI does not say how late costs arrive, so CostWire treats the last two days as not final.',
@@ -156,6 +180,7 @@ export default defineProvider({
     'https://help.openai.com/en/articles/9687866-admin-and-audit-logs-api-for-the-api-platform',
     'https://developers.openai.com/api/docs/guides/spend-limits',
     'https://developers.openai.com/api/docs/guides/chatgpt-api-credits',
+    'https://github.com/openai/openai-openapi', // says what quantity and quantity_unit are
   ],
 
   async check(ctx) {

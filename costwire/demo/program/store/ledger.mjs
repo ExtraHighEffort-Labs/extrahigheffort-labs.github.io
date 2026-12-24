@@ -9,6 +9,7 @@ import { fromParts, partsSql } from '../engine/money.mjs';
 import { dayOf, eachDay, minDay, startOf } from '../engine/days.mjs';
 import { dailySpend, fates, LONG_GAP_MS, reach } from '../engine/balance.mjs';
 import { dayState, isSolid } from '../engine/coverage.mjs';
+import { addUsed, storable } from '../providers/contract.mjs';
 import { timing } from '../providers/index.mjs';
 
 /** The source for spend a provider does not tie to anything. */
@@ -47,6 +48,7 @@ export function sourceIds(store, account, sources, now) {
   return ids;
 }
 
+const usedOf = ({ quantity, measure }) => (quantity ? { quantity, measure } : null);
 const lineKey = (e) => [e.day, e.source_id, e.kind, e.class, e.unit, e.item].join('\n');
 
 /** One line per key. Two names in an answer can turn out to be the same source. */
@@ -55,7 +57,7 @@ function merged(entries) {
   for (const e of entries) {
     const key = lineKey(e);
     const twin = lines.get(key);
-    lines.set(key, twin ? { ...twin, amount: twin.amount + e.amount, raw: null } : e);
+    lines.set(key, twin ? { ...twin, amount: twin.amount + e.amount, raw: null, ...storable(addUsed(usedOf(twin), usedOf(e))) } : e);
   }
   return lines;
 }
@@ -109,11 +111,11 @@ function replaceLines(store, account, { from, to, days: accepted, origins, wante
   const stored = new Map();
   const extra = [];
   const rows = store.all(
-    `SELECT id, day, source_id, item, unit, kind, class, origin, raw, basis, ${partsSql('amount')}
+    `SELECT id, day, source_id, item, unit, kind, class, origin, raw, basis, measure, quantity IS NULL AS uncounted, ${partsSql('quantity', 'q')}, ${partsSql('amount')}
      FROM entries WHERE account_id = ? AND day BETWEEN ? AND ? AND origin IN (${origins.map(() => '?').join(', ')})`,
     account, from, to, ...origins,
   ).filter((row) => !stays(row));
-  for (const row of rows) row.amount = fromParts(row.whole, row.part);
+  for (const row of rows) Object.assign(row, { amount: fromParts(row.whole, row.part), quantity: row.uncounted ? null : fromParts(row.qwhole, row.qpart) });
   const better = nobody === null ? new Set() : saidBetter(rows, wanted, nobody);
   const days = (day) => accepted(day) && !(better.has(day) && finished(day));
   for (const row of rows) {
@@ -132,13 +134,13 @@ function replaceLines(store, account, { from, to, days: accepted, origins, wante
     const known = stored.get(key);
     const basis = e.basis ? JSON.stringify(e.basis) : null;
     if (!known) {
-      store.insert('entries', { account_id: account, source_id: e.source_id, day: e.day, item: e.item, unit: e.unit, amount: e.amount, kind: e.kind, class: e.class, origin, raw: e.raw ?? null, basis, sync_id: syncId });
+      store.insert('entries', { account_id: account, source_id: e.source_id, day: e.day, item: e.item, unit: e.unit, amount: e.amount, kind: e.kind, class: e.class, origin, raw: e.raw ?? null, basis, quantity: e.quantity ?? null, measure: e.measure ?? null, sync_id: syncId });
       added++;
       continue;
     }
     stored.delete(key);
-    if (known.amount !== e.amount || known.origin !== origin || known.raw !== (e.raw ?? null) || known.basis !== basis) {
-      store.update('entries', known.id, { amount: e.amount, origin, raw: e.raw ?? null, basis, sync_id: syncId });
+    if (known.amount !== e.amount || known.origin !== origin || known.raw !== (e.raw ?? null) || known.basis !== basis || known.quantity !== (e.quantity ?? null) || known.measure !== (e.measure ?? null)) {
+      store.update('entries', known.id, { amount: e.amount, origin, raw: e.raw ?? null, basis, quantity: e.quantity ?? null, measure: e.measure ?? null, sync_id: syncId });
       if (known.amount !== e.amount) changed++;
     }
   }
@@ -429,6 +431,17 @@ export function knownWithoutFiles(store, account, from, to) {
   const billed = new Set(store.all("SELECT DISTINCT day FROM entries WHERE account_id = ? AND day BETWEEN ? AND ? AND origin IN ('api', 'legacy')", account, from, to).map((r) => r.day));
   const measured = new Set(days.filter((day) => day >= dayOf(new Date(first)) && !billed.has(day)));
   return { stated: new Set(days.filter((day) => !measured.has(day))), measured, measures: true };
+}
+
+/** Once after an update that found out that a provider had not answered for some days: what files say about them counts now. */
+export function countFilesAgain(store, now) {
+  store.write(() => {
+    const provider = store.meta('count_files'); // asked in here, because another CostWire may have done it
+    if (!provider) return;
+    const files = store.all("SELECT i.account_id AS account, MIN(i.from_day) AS first, MAX(i.to_day) AS last FROM imports i JOIN accounts a ON a.id = i.account_id WHERE a.provider = ? AND i.kind = 'charges' AND i.undone_at IS NULL GROUP BY i.account_id", provider);
+    for (const { account, first, last } of files) countFiles(store, account, first, last, now);
+    store.run("DELETE FROM meta WHERE key = 'count_files'");
+  });
 }
 
 /**

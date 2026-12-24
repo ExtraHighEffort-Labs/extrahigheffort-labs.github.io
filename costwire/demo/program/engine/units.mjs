@@ -2,7 +2,7 @@
 // emails, characters) is a lower-case word. The two never mix in one total, and nothing but
 // money is ever converted.
 
-import { toDecimal, toFixed } from './money.mjs';
+import { toDecimal, toFixed, toNumber } from './money.mjs';
 
 // Asked for every charge, so without a regular expression.
 const isCapital = (code) => code > 64 && code < 91;
@@ -65,6 +65,14 @@ export function formatAmount(amount, unit, { places } = {}) {
   const text = places === undefined ? toFixed(amount, amount % 1_000_000_000n === 0n ? 0 : 1) : toFixed(amount, places);
   const { sign, body } = group(text);
   return `${sign}${body}${unit ? ` ${unit}` : ''}`;
+}
+
+/** 1,930,000 tokens → '1.93 million tokens'. */
+export function counted(quantity, measure) {
+  const n = toNumber(quantity);
+  const [by, word] = [[1e9, ' billion'], [1e6, ' million']].find(([from]) => n >= from) ?? [1, ''];
+  const digits = word || (n >= 1 && n < 100) ? { maximumFractionDigits: 2 } : n >= 100 ? { maximumFractionDigits: 0 } : { maximumSignificantDigits: 3 };
+  return `${(n / by).toLocaleString('en-US', digits)}${word}${measure ? ` ${measure}` : ''}`;
 }
 
 export { toDecimal };

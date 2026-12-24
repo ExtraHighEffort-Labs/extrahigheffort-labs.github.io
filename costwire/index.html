@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Track AI and cloud bills, subscriptions, revenue and margins by app. CostWire is free, open source and runs on your computer. No code changes required.">
+  <meta name="description" content="Track AI and cloud bills, subscriptions, revenue and margins by app. See why spending changed. Free, open source and local, with no code changes required.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ffda42">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/costwire/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="CostWire — Know what every app costs to run">
-  <meta property="og:description" content="Track AI and cloud bills, subscriptions, revenue and margins by app. CostWire is free, open source and runs on your computer. No code changes required.">
+  <meta property="og:description" content="Track AI and cloud bills, subscriptions, revenue and margins by app. See why spending changed. Free, open source and local, with no code changes required.">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/costwire/">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/costwire/social-preview.png">
   <meta property="og:image:width" content="1280">
@@ -41,14 +41,14 @@
   <main id="main">
     <section class="intro" aria-labelledby="title">
       <div class="copy">
-        <div class="name"><img src="icon.svg" width="32" height="32" alt="">CostWire <span class="version">v0.1.107</span></div>
+        <div class="name"><img src="icon.svg" width="32" height="32" alt="">CostWire <span class="version">v0.1.110</span></div>
         <h1 id="title">Know what every <br>app costs <em>to run.</em></h1>
-        <p>Track AI usage, cloud bills, subscriptions and revenue in one dashboard. See what each app earns, where the money goes and how much is left.</p>
+        <p>Bring AI bills, cloud costs, subscriptions and revenue together. See what each app earns, what’s left and why this month costs more.</p>
         <div class="actions" data-agent-setup="wire">
           <a class="button" href="#demo">Try the demo <span aria-hidden="true">↓</span></a>
           <a href="#install">Install</a>
         </div>
-        <p class="meta">Free · Open source · Runs locally · <span>No code changes required</span> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/tag/v0.1.107">Release notes</a></p>
+        <p class="meta">Free · Open source · Runs locally · <span>No code changes required</span> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/tag/v0.1.110">Release notes</a></p>
       </div>
       <div class="art">
         <svg class="effort" viewBox="-80 0 720 470" aria-hidden="true" stroke-width="5">
@@ -153,7 +153,7 @@
       <div class="pair">
         <h2 id="look">Which apps <em>pay for themselves?</em></h2>
         <div class="text">
-          <p>Explore the dashboard with sample data or <a href="demo/revenue/">open the Revenue view</a> to compare sales and costs by app. Changes stay in this tab and disappear when you close it.</p>
+          <p><a href="demo/revenue/">Compare margins by app</a> or <a href="demo/spend/changes/?from=2026-12-15&amp;to=2026-12-15&amp;against=2026-12-14">see what changed between two days</a>. The demo uses sample data. Changes disappear when you close the tab.</p>
         </div>
       </div>
       <div class="window">
@@ -171,8 +171,8 @@
     </section>
     <section class="pair demo" aria-label="Examples">
       <div class="text">
-        <h2 id="which">Which app was it?</h2>
-        <p>December 15 cost $81 instead of the usual $22. Pick a day to see which app spent the money.</p>
+        <h2 id="which">Why did the bill jump?</h2>
+        <p>These apps usually cost $22 a day to run. On December 15 they cost $81. Pick a day, or <a href="demo/alerts/8/">open the Clayframe alert</a> to see what drove the spike.</p>
         <div class="panel">
           <div class="between"><strong id="day">Tuesday, December 15</strong><span>Sample</span></div>
           <div class="days" role="group" aria-label="Day in December">
@@ -191,7 +191,7 @@
             <li data-app="No app yet">No app yet <progress aria-hidden="true" max="66" value=".84"></progress> <span>$0.84</span></li>
             <li data-app="Recipe box">Recipe box <progress aria-hidden="true" max="66" value=".16"></progress> <span>$0.16</span></li>
           </ol>
-          <p id="who" role="status">Clayframe usually costs $7 a day. This time, $63.20 went to OpenAI.</p>
+          <p id="who" role="status">Clayframe used 1.93 million image output tokens. The price stayed at $30 per million.</p>
         </div>
       </div>
       <div class="text">
@@ -269,8 +269,9 @@
       <div class="step">
         <h3>Download CostWire</h3>
         <div class="text">
-          <p>Pick your Windows, macOS or Linux archive on GitHub. Each includes Node.js. Compare the file with <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.107/SHA256SUMS">SHA256SUMS</a> before opening it.</p>
-          <a class="button" href="https://github.com/ExtraHighEffort-Labs/costwire/releases/tag/v0.1.107">Get v0.1.107 ↗</a>
+          <p><strong>Upgrading?</strong> Keep the backup CostWire makes before it converts your database. You’ll need it to <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/v0.1.110/docs/installation.md#go-back-to-an-older-version">go back to an earlier version</a>.</p>
+          <p>Pick your Windows, macOS or Linux archive on GitHub. Each includes Node.js. Compare the file with <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/SHA256SUMS">SHA256SUMS</a> before opening it.</p>
+          <a class="button" href="https://github.com/ExtraHighEffort-Labs/costwire/releases/tag/v0.1.110">Get v0.1.110 ↗</a>
           <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/installation.md">Choose a build and verify it ↗</a>
         </div>
       </div>
@@ -303,6 +304,11 @@
         <details>
           <summary>Can it change anything in my accounts?</summary>
           <p>It only asks for billing and usage. Some services have no key that can only read, though. CostWire tells you what a key could do before you connect it. <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/privacy.md#your-keys">Which key to use ↗</a></p>
+        </details>
+        <details>
+          <summary>Did usage go up, or did the price change?</summary>
+          <p>Open <a href="demo/spend/changes/?from=2026-12-15&amp;to=2026-12-15&amp;against=2026-12-14">Spend → What changed</a> and choose two periods. Follow the difference to a project, account, model or key. When the provider reports quantities, CostWire separates usage from unit price. It flags missing data and shows which accounts it could compare.</p>
+          <p>Prefer a terminal? Try <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/v0.1.110/docs/commands.md#why"><code>costwire why --demo</code></a> with sample data.</p>
         </details>
         <details>
           <summary>What does it cost?</summary>

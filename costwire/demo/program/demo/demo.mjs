@@ -84,7 +84,7 @@ class Story {
         let amount = this.costOn(l, day) * (l.on ? 1 : part);
         if (l.late && day === this.dayAgo(l.late.day) && seen <= l.late.seen) amount += l.late.amount;
         amount = account.unit ? Math.round(amount) : amount.toFixed(6);
-        if (Number(amount)) yield { day, source: l.source, item: l.item, kind: l.kind, unit: account.unit ?? 'USD', amount };
+        if (Number(amount)) yield { day, source: l.source, item: l.item, kind: l.kind, unit: account.unit ?? 'USD', amount, ...(l.at ? { quantity: String(Math.round((Number(amount) / l.at[0]) * 1e6)), measure: l.at[1] } : {}) };
       }
     }
   }

@@ -4,9 +4,9 @@
 // group, sorted by another key. Nothing is looked up twice or worked out differently on the way
 // down.
 
-import { abs, fromParts, max, partsSql, split, toNumber } from '../engine/money.mjs';
+import { abs, divRound, fromParts, max, partsSql, split, toNumber } from '../engine/money.mjs';
 import { addDays, bucketEnd, bucketOf, countDays, diffDays, eachDay, maxDay, minDay } from '../engine/days.mjs';
-import { coverageOf, dayState, unknownMs } from '../engine/coverage.mjs';
+import { coverageOf, dayState, isSolid, unknownMs } from '../engine/coverage.mjs';
 import { at, groupBy, total, Totals } from '../engine/figures.mjs';
 import { isMoney } from '../engine/units.mjs';
 import { sharesOn } from '../engine/attribution.mjs';
@@ -170,15 +170,7 @@ export function unknownIn(forecast, accounts, today, keyOf = () => APART) {
 function compare(q, keyOf = () => APART) {
   const { period, book } = q;
   if (!period.compare || !q.earlier) return { total: () => null, of: () => null };
-  const whole = [period.compare.to, period.before.to];
-  const lastDays = lastDaysOf(q, whole);
-  const isCompared = (c, side) => c.day <= (lastDays(c.account) ?? whole)[side];
-  // Who has an amount without an exchange rate: accounts by number, fixed costs one by one.
-  const costOf = (c) => `cost ${c.expense}`;
-  const loose = [book, q.earlier].map((side, i) => side.unconverted.filter((c) => q.matches(c) && isCompared(c, i)));
-  const unpriced = new Set(loose.flat().map((c) => c.account ?? costOf(c)));
-  const payerOf = (c) => (c.account === null && unpriced.has(costOf(c)) ? costOf(c) : c.account);
-  const isKept = (id) => !unpriced.has(id) && Boolean(lastDays(id));
+  const { whole, lastDays, isCompared, loose, payerOf, isKept, nameOf } = comparedOf(q);
   // What each account comes to, per group and unit: [now, before].
   const groups = new Map();
   const accountsAt = (key, unit) => at(at(groups, key, aMap), unit, aMap);
@@ -204,7 +196,7 @@ function compare(q, keyOf = () => APART) {
       }
     });
   }
-  const named = (ids) => ids.map((id) => book.accounts.get(id)?.name ?? book.expenses.find((e) => costOf({ expense: e.id }) === id).name).sort();
+  const named = (ids) => ids.map(nameOf).sort();
   const pair = (accounts = new Map()) => {
     const left = [...accounts.keys()].filter((id) => !isKept(id));
     const kept = [...accounts.keys()].filter(isKept);
@@ -227,6 +219,25 @@ function compare(q, keyOf = () => APART) {
 }
 
 /**
+ * Who and which days are compared: the same for every page, and for two periods somebody chose. An
+ * account counts up to its `lastDays` on each side, and whoever is not kept is in neither of them.
+ */
+export function comparedOf(q) {
+  const { period, book } = q;
+  const whole = [period.compare.to, period.before.to];
+  const lastDays = lastDaysOf(q, whole);
+  const isCompared = (c, side) => c.day <= (lastDays(c.account) ?? whole)[side];
+  // Who has an amount without an exchange rate: accounts by number, fixed costs one by one.
+  const costOf = (c) => `cost ${c.expense}`;
+  const loose = [book, q.earlier].map((side, i) => side.unconverted.filter((c) => q.matches(c) && isCompared(c, i)));
+  const unpriced = new Set(loose.flat().map((c) => c.account ?? costOf(c)));
+  const payerOf = (c) => (c.account === null && unpriced.has(costOf(c)) ? costOf(c) : c.account);
+  const isKept = (id) => !unpriced.has(id) && Boolean(lastDays(id));
+  const nameOf = (id) => book.accounts.get(id)?.name ?? book.expenses.find((e) => costOf({ expense: e.id }) === id).name;
+  return { whole, lastDays, isCompared, loose, unpriced, payerOf, isKept, nameOf };
+}
+
+/**
  * The last day an account counts on each side of a comparison, or null when it was not read on
  * every day that is compared.
  *
@@ -236,6 +247,9 @@ function compare(q, keyOf = () => APART) {
  * One that took over from another goes on where that one stopped, so both were read or neither.
  * One that was disconnected, with none in its place, may still cost something: the days since are
  * unknown, not free.
+ *
+ * Two periods somebody chose (`period.own`) can have any length and any order, so either of them may
+ * end with such days. As long as they are equally long, as many are left out of both.
  */
 function lastDaysOf({ book, earlier, period }, whole) {
   const { today } = period;
@@ -245,14 +259,26 @@ function lastDaysOf({ book, earlier, period }, whole) {
     return !coverageOf(records, maxDay(from, a.begins), isOver ? minDay(to, a.until) : to, contextOf(period, a)).gaps.length;
   };
   const families = new Map(); // account → everyone in a row of accounts that took over from each other
+  const ends = new Map(); // the last day of such a row whose newest account nobody could read yet
   for (const a of book.accounts.values()) {
     const family = families.get(a.replaces) ?? [];
     if (a.since) family.push(a);
+    else if (a.live && family.length) ends.set(family, book.accounts.get(a.replaces).until);
     families.set(a.id, family);
   }
   const lastOf = (family) => {
+    if (ends.has(family) && maxDay(whole[0], whole[1]) > ends.get(family)) return null;
     if (!family.length || !family.every((a) => isKnown(a, earlier.accounts.get(a.id).records, period.before) && isKnown(a, a.records, period.compare))) return null;
-    const isToldInPart = (day) => family.some((a) => a.live && unknownMs(a.records.get(day), day, contextOf(period, a)) > 0);
+    // Of one that is not read any more, what was not final on its last days stays that way.
+    const isToldInPart = (day) => family.some((a) => (a.live ? unknownMs(a.records.get(day), day, contextOf(period, a)) > 0 : a.status !== 'file' && a.records.has(day) && !isSolid(dayState(a.records.get(day), day, contextOf(period, a)).state)));
+    if (period.own) {
+      const ranges = [period.compare, period.before];
+      const cuts = ranges.map(({ from, to }) => { let n = 0; while (addDays(to, -n) >= from && isToldInPart(addDays(to, -n))) n += 1; return n; });
+      const isEven = countDays(ranges[0].from, ranges[0].to) === countDays(ranges[1].from, ranges[1].to);
+      const lasts = ranges.map(({ to }, side) => addDays(to, -(isEven ? Math.max(...cuts) : cuts[side])));
+      if (lasts.some((day, side) => day < ranges[side].from)) return null;
+      return lasts.every((day, side) => day === whole[side]) ? whole : lasts;
+    }
     let last = period.compare.to;
     while (isToldInPart(last)) {
       if (last === period.compare.from) return null; // nothing is left to compare
@@ -351,10 +377,11 @@ const steps = (totals) => totals.map((now, i) => now - (i ? totals[i - 1] : 0n))
  * the parts that several projects have of a line add up to that line. Only the days and sources
  * of the cells are read.
  *
- * @param {(cell: object, line: { id: number|null, item: string }, amount: bigint, covered: bigint, original: bigint) => void} visit
+ * @param {(cell: object, line: { id: number|null, item: string, used?: { quantity: bigint, measure: string }|null }, amount: bigint, covered: bigint, original: bigint) => void} visit
  *   `original` is the amount in the currency it was charged in
+ * @param {{ used?: boolean }} [options]  used: also say how much was used, where the provider does
  */
-export function eachLine(q, cells, visit) {
+export function eachLine(q, cells, visit, { used: isAsked = false } = {}) {
   const wanted = new Map();
   const sources = new Set();
   let [from, to] = ['9999-12-31', '0000-01-01'];
@@ -371,13 +398,13 @@ export function eachLine(q, cells, visit) {
   if (!wanted.size) return;
   const only = sources.size === 1 ? [...sources] : [];
   const statement = q.app.store.prepare(`
-    SELECT day, source_id, unit, kind, class, id, item, ${partsSql('amount')} FROM entries
+    SELECT day, source_id, unit, kind, class, id, item, ${partsSql('amount')}${isAsked ? `, measure, ${partsSql('quantity', 'q')}` : ''} FROM entries
     WHERE day BETWEEN ? AND ? ${only.length ? 'AND source_id = ?' : ''} ORDER BY day DESC, id`);
   statement.setReturnArrays(true);
   const byCell = new Map();
-  for (const [day, source, unit, kind, name, id, item, whole, part] of statement.all(from, to, ...only)) {
+  for (const [day, source, unit, kind, name, id, item, whole, part, measure, units, rest] of statement.all(from, to, ...only)) {
     const key = [day, source, unit, kind, name].join('\n');
-    if (wanted.has(key)) at(byCell, key, () => []).push({ id, item, amount: fromParts(whole, part) });
+    if (wanted.has(key)) at(byCell, key, () => []).push({ id, item, amount: fromParts(whole, part), used: measure ? { measure, quantity: fromParts(units, rest) } : null });
   }
   for (const [key, members] of byCell) {
     // What is divided and rounded is the running total, and a line is what it grows by.
@@ -392,7 +419,9 @@ export function eachLine(q, cells, visit) {
       // A credit pays for charges, and what is given back of it was for refunds.
       const isPaid = (amount) => (cell.covered > 0n ? amount > 0n : amount < 0n);
       const covered = cell.covered ? split(cell.covered, given.map((amount) => (isPaid(amount) ? abs(amount) : 0n))) : null;
-      members.forEach((line, i) => visit(cell, line, given[i], covered ? covered[i] : 0n, original[i]));
+      // Whoever pays for a part of a line used that part of it.
+      const mineOf = ({ used, ...line }) => (cell.among && used ? { ...line, used: { ...used, quantity: divRound(used.quantity * BigInt(cell.among[cell.nth]), BigInt(cell.among.reduce((a, b) => a + b, 0))) } } : { ...line, used });
+      members.forEach((line, i) => visit(cell, isAsked ? mineOf(line) : line, given[i], covered ? covered[i] : 0n, original[i]));
     }
   }
 }
@@ -616,7 +645,7 @@ const RULES = {
 /** Everything known about one line: where it came from, how it was worked out, what is unsure. */
 export function explainRecord(app, id, params = {}) {
   const { store } = app;
-  const row = store.get(`SELECT e.id, e.account_id, e.source_id, e.day, e.item, e.unit, e.kind, e.class, e.origin, e.raw, e.basis, e.sync_id, e.import_id, ${partsSql('e.amount')}, s.kind AS source_kind, s.ref, s.name AS source_name FROM entries e JOIN sources s ON s.id = e.source_id WHERE e.id = ?`, Number(id));
+  const row = store.get(`SELECT e.id, e.account_id, e.source_id, e.day, e.item, e.unit, e.kind, e.class, e.origin, e.raw, e.basis, e.sync_id, e.import_id, e.measure, ${partsSql('e.quantity', 'q')}, ${partsSql('e.amount')}, s.kind AS source_kind, s.ref, s.name AS source_name FROM entries e JOIN sources s ON s.id = e.source_id WHERE e.id = ?`, Number(id));
   if (!row) throw notFound('This line');
   const q = ask(app, { ...params, period: undefined, month: undefined, from: row.day, to: row.day });
   const account = q.book.accounts.get(row.account_id);
@@ -646,6 +675,7 @@ export function explainRecord(app, id, params = {}) {
 
   return {
     id: row.id, day: row.day, item: row.item, unit: row.unit, amount, raw: row.raw, kind: row.kind, class: row.class, origin: row.origin,
+    used: row.measure ? { quantity: fromParts(row.qwhole, row.qpart), measure: row.measure } : null,
     provider: { id: account.provider, name: providerName(account.provider), docs: provider?.docs ?? [] },
     account: { ...names.account(row.account_id), label: app.readOnly ? null : account.identity_label },
     source: { id: row.source_id, kind: row.source_kind, ref: row.ref, name: row.source_kind === 'none' ? null : row.source_name || row.ref },

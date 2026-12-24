@@ -11,6 +11,7 @@ import { alertHistory, dismissAlert, listAlerts, reopenAlert, snoozeAlert } from
 import { backupFile, listBackups, makeBackup, restoreBackup } from '../app/backups.mjs';
 import { budgetPage, createBudget, deleteBudget, listBudgets, updateBudget } from '../app/budgets.mjs';
 import { createCredit, deleteCredit, listCredits, removeAmount, updateCredit } from '../app/credits.mjs';
+import { comparePeriods } from '../app/change.mjs';
 import { UserError } from '../app/errors.mjs';
 import { METHODS } from '../engine/forecast.mjs';
 import { cancelExpense, createExpense, deleteExpense, listExpenses, pauseExpense, removePrice, resumeExpense, upcoming, updateExpense } from '../app/expenses.mjs';
@@ -18,6 +19,7 @@ import { addRate, ratesState, refreshRates, removeRate } from '../app/fx.mjs';
 import { CATEGORY_NAMES, CLASS_ABOUT, CLASS_NAMES, ENVIRONMENT_NAMES, KIND_NAMES, SOURCE_NAMES } from '../app/names.mjs';
 import { importCharges, listImports, planImport, turnImport } from '../app/imports.mjs';
 import { dropKeys, protectKeys } from '../app/keys.mjs';
+import { investigate } from '../app/investigate.mjs';
 import { overview } from '../app/overview.mjs';
 import { listProjects, projectPage } from '../app/project-page.mjs';
 import { answerSuggestion, assign, changes, COLORS, createProject, deleteProject, exportMapping, ICONS, importMapping, mapping, mergeProjects, previewAssign, providersInUse, separateProject, splitProject, undoChange, updateProject } from '../app/projects.mjs';
@@ -80,6 +82,7 @@ const ROUTES = [
 
   // Spend, down to a single line
   ['GET /spend', [...QUESTION, 'group', 'interval', 'stack'], ({ app, query }) => spend(app, { ...query, stack: yes(query.stack) })],
+  ['GET /spend/changes', [...QUESTION, 'against'], ({ app, query }) => comparePeriods(app, query)],
   ['GET /records', [...QUESTION, 'item', 'offset'], ({ app, query }) => records(app, query)],
   ['GET /records/:id', VIEW, ({ app, id, query }) => explainRecord(app, id, query)],
 
@@ -181,6 +184,7 @@ const ROUTES = [
   // Alerts
   ['GET /alerts', [], ({ app }) => listAlerts(app)],
   ['GET /alerts/:id/history', [], ({ app, id }) => alertHistory(app, id)],
+  ['GET /alerts/:id/investigation', [], ({ app, id }) => investigate(app, id)],
   ['POST /alerts/:id/dismiss', {}, ({ app, id }) => dismissAlert(app, id)],
   ['POST /alerts/:id/reopen', {}, ({ app, id }) => reopenAlert(app, id)],
   ['POST /alerts/:id/snooze', {}, ({ app, id, body }) => snoozeAlert(app, id, body.days)],
