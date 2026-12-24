@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="kit.css">
   <script src="kit.js" defer></script>
+  <script src="../agent-setup.js" defer></script>
 </head>
 <body>
   <a class="skip" href="#choose">Skip to the toolkit</a>
@@ -83,7 +84,9 @@
         <li id="deep"><a href="../deepseek-harness-acp/#install">Install DeepSeek Harness ACP →</a><span>Windows or Linux verified. Requires a supported Node.js version, Harness and an ACP client. Check your billing settings before prompting.</span></li>
         <li id="z"><a href="../zcode-acp/#install">Install ZCode ACP →</a><span>Windows x64, Node.js 24+, T3 Code, ZCode Desktop and a Z.ai Individual Coding Plan. The installer is unsigned.</span></li>
       </ol>
-      <button type="button" class="button" id="save" hidden>Save setup guide <span aria-hidden="true">↓</span></button>
+      <div data-agent-setup="kit">
+        <button type="button" class="button" id="save" hidden>Save setup guide <span aria-hidden="true">↓</span></button>
+      </div>
     </section>
   </main>
   <footer>

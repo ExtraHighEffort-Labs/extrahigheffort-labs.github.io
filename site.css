@@ -146,3 +146,27 @@ footer {font-size:.9rem; flex-wrap:wrap; gap:.25rem .75rem}
 @keyframes type {50% {transform:translateY(-10px)}}
 @keyframes press {from,22% {transform:translateY(2.5px)} 36% {transform:none}}
 @keyframes print {from {stroke-dashoffset:63}}
+
+/* The install links stay usable without scripts. */
+[data-agent-setup],.agent-info {display:flex; flex-wrap:wrap; align-items:center; gap:.4rem 1.15rem}
+[data-agent-setup][hidden],.agent-info[hidden] {display:none}
+[data-agent-setup] a {display:inline-flex; align-items:center; min-height:44px; font-weight:600}
+.agent-copy.button {font-family:inherit; font-size:1rem; font-weight:650; min-height:46px; cursor:pointer; gap:.85rem}
+.agent-copy span {position:relative; width:1rem; height:1.1rem}
+.agent-copy span::before,.agent-copy span::after {content:""; position:absolute; width:.61rem; height:.74rem; border:1.8px solid; border-radius:3px}
+.agent-copy span::before {top:0; left:0; clip-path:polygon(0 0,100% 0,100% 25%,27% 25%,27% 100%,0 100%)}
+.agent-copy span::after {right:0; bottom:0}
+.agent-copy[data-copied] span::before {display:none}
+.agent-copy[data-copied] span::after {width:.85rem; height:.44rem; border-width:0 0 2.5px 2.5px; transform:translateY(-.37rem) rotate(-45deg); border-radius:0}
+.agent-info {font-size:.88rem; letter-spacing:-.015em; margin-top:.32rem; gap:0 .6rem}
+.agent-info .agent-view,[data-agent-setup] #save {font:inherit; font-weight:600; cursor:pointer; background:none; border:0; box-shadow:none; padding:0; text-decoration:underline; text-underline-offset:.2em; color:inherit; min-height:44px}
+.agent-info .agent-view:hover,[data-agent-setup] #save:hover {text-decoration-thickness:2px}
+#agent-text {width:100%; max-width:76ch; min-height:9rem; border:var(--line); border-radius:8px; padding:.65rem .8rem; font: .94rem/1.45 Consolas,monospace; color:var(--ink); background:var(--paper); resize:vertical}
+#agent-text:focus-visible {outline:4px solid #3434cc; outline-offset:3px}
+[data-agent-setup="kit"] {margin-top:.9rem}
+[data-agent-setup] #save {margin:0}
+@media (max-width:33rem) {
+  [data-agent-setup] {gap:.3rem 1rem}
+  .agent-info {font-size:.82rem}
+}
+[data-agent-setup] a:not(.button) {gap:.3em}
