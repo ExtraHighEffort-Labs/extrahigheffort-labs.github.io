@@ -6,13 +6,13 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#b9abff">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>EffortKit — ExtraHighEffort Labs</title>
-  <meta name="description" content="Pick your developer toolkit. Connect coding agents with DeepSeek Harness ACP and ZCode ACP, track your limits with myBurnRate and follow app costs with CostWire.">
+  <title>EffortKit — Choose your AI coding and cost tools · ExtraHighEffort Labs</title>
+  <meta name="description" content="Choose myBurnRate, CostWire, DeepSeek Harness ACP or ZCode ACP to compare plans, track app margins and manage coding agents. Get one setup prompt for your picks.">
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/effortkit/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/effortkit/">
-  <meta property="og:title" content="EffortKit — ExtraHighEffort Labs">
-  <meta property="og:description" content="Pick your developer toolkit. Connect coding agents with DeepSeek Harness ACP and ZCode ACP, track your limits with myBurnRate and follow app costs with CostWire.">
+  <meta property="og:title" content="EffortKit — Choose your AI coding and cost tools · ExtraHighEffort Labs">
+  <meta property="og:description" content="Choose myBurnRate, CostWire, DeepSeek Harness ACP or ZCode ACP to compare plans, track app margins and manage coding agents. Get one setup prompt for your picks.">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/effortkit/social-preview.png">
   <meta property="og:image:width" content="1500">
   <meta property="og:image:height" content="500">
@@ -48,26 +48,26 @@
         <h2 id="heading">Build your toolkit</h2>
         <button id="toggle" type="button" hidden>Clear all</button>
       </div>
-      <p>Pick the tools you want. Each installs separately, so you can start with one and add more later.</p>
+      <p>Choose what you need. Each tool installs separately. <a href="#setup">Jump to setup →</a></p>
       <div class="options">
         <article>
           <label><input type="checkbox" value="burn" checked hidden>myBurnRate</label>
-          <p>Find out when your coding plan will run out and which agent can cover the gap.</p>
+          <p><strong>Is my AI plan worth it?</strong> Compare your subscription with the same usage at API rates. See when you’ll run out and which tool can cover the gap.</p>
           <a href="../myburnrate/#forecast">Try the forecast →</a>
         </article>
         <article>
           <label><input type="checkbox" value="wire" checked hidden>CostWire</label>
-          <p>Trace a surprise charge back to the app that spent it across 25 AI and cloud services.</p>
-          <a href="../costwire/demo/">Open the sample dashboard →</a>
+          <p><strong>Which apps pay for themselves?</strong> Split shared bills across products and see how much revenue remains after fees and tracked costs.</p>
+          <a href="../costwire/demo/revenue/">Explore sample margins →</a>
         </article>
         <article>
           <label><input type="checkbox" value="deep" checked hidden>DeepSeek Harness ACP</label>
-          <p>Review a plan and its code changes in T3 Code or another ACP client.</p>
+          <p><strong>Can I supervise DeepSeek in T3 Code?</strong> Run native agents in parallel, review diffs, approve commands and resume saved sessions.</p>
           <a href="../deepseek-harness-acp/#demo">Try a code review →</a>
         </article>
         <article>
           <label><input type="checkbox" value="z" checked hidden>ZCode ACP</label>
-          <p>Connect ZCode Desktop to T3 Code and set a request budget for each thread.</p>
+          <p><strong>How far can my Z.ai plan go?</strong> Set budgets for a team of agents, run checks after edits and recover from interruptions with checkpoints.</p>
           <a href="../zcode-acp/#demo">Try a request budget →</a>
         </article>
       </div>
@@ -79,10 +79,10 @@
       </div>
       <p id="empty" hidden>Pick a tool above to see its requirements and install link.</p>
       <ol>
-        <li id="burn"><a href="../myburnrate/#install">Install myBurnRate →</a><span>Windows x64 for the full desktop. Linux has a basic window with Python 3.12.</span></li>
-        <li id="wire"><a href="../costwire/#install">Install CostWire →</a><span>Windows, macOS or Linux. Try the demo before adding credentials.</span></li>
-        <li id="deep"><a href="../deepseek-harness-acp/#install">Install DeepSeek Harness ACP →</a><span>Windows or Linux verified. Requires a supported Node.js version, Harness and an ACP client. Check your billing settings before prompting.</span></li>
-        <li id="z"><a href="../zcode-acp/#install">Install ZCode ACP →</a><span>Windows x64, Node.js 24+, T3 Code, ZCode Desktop and a Z.ai Individual Coding Plan. The installer is unsigned.</span></li>
+        <li id="burn"><a href="../myburnrate/#install">Install myBurnRate →</a><span>Use Windows x64 for forecasts, plan comparisons and the floating monitor. Linux offers a basic view with Python 3.12.</span></li>
+        <li id="wire"><a href="../costwire/#install">Install CostWire →</a><span>Free and open source on Windows, macOS and Linux. Runs locally with no changes to your app.</span></li>
+        <li id="deep"><a href="../deepseek-harness-acp/#install">Install DeepSeek Harness ACP →</a><span>Verified on Windows and Linux. Use a supported Node.js version, Harness and an ACP client. T3 Code supports the ACP v2 preview. Check billing before your first prompt.</span></li>
+        <li id="z"><a href="../zcode-acp/#install">Install ZCode ACP →</a><span>Requires Windows x64, Node.js 24+ and T3 Code. Use your Z.ai Individual Coding Plan through ZCode Desktop without an extra API key. The installer is unsigned.</span></li>
       </ol>
       <div data-agent-setup="kit">
         <button type="button" class="button" id="save" hidden>Save setup guide <span aria-hidden="true">↓</span></button>

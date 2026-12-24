@@ -17,7 +17,8 @@ i:last-child {margin-right:.8em}
 .prompt span {color:#ffa9d6}
 .details {display:flex; flex:1; flex-direction:column; gap:.55rem; padding:clamp(.9rem,1.4vw,1.5rem)}
 h3 {font-size:clamp(1.25rem,2.1vw,2.25rem); letter-spacing:-.05em; line-height:1.15; gap:.5rem}
-.details p,#about p {max-width:46ch; font-size:clamp(1rem,1.18vw,1.2rem); letter-spacing:-.02em}
+.copy p,.details p {text-wrap:pretty}
+.details p,#about p {max-width:52ch; font-size:clamp(1rem,1.18vw,1.2rem); letter-spacing:-.02em}
 .details small {display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:.35rem; margin-top:auto; font-weight:600}
 .burn + .details .version {background:#ffda42}
 .deep + .details .version {background:#88ddb7}
