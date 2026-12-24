@@ -9,6 +9,12 @@
 [hidden] {display:none !important}
 .product .copy {padding-block:clamp(1.25rem,2vw,2.5rem)}
 .deep .copy {background:var(--wash)}
+.deep h1 {font-size:min(5vw,5.6rem); text-wrap:balance}
+.deep .copy p {text-wrap:pretty}
+.harness-support {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3vw; margin:0; padding:1.2rem var(--pad); border-bottom:var(--line)}
+.harness-support dt {font-size:clamp(1.1rem,1.5vw,1.5rem); font-weight:700; letter-spacing:-.04em; line-height:1.2; text-wrap:balance}
+.harness-support dt::before {content:"✳" / ""; margin-right:.45em}
+.harness-support dd {margin:.4rem 0 0; max-width:46ch; letter-spacing:-.015em; text-wrap:pretty}
 .product .art {background:var(--accent)}
 .name,.actions,.between,.choices,.sources,figcaption {display:flex; align-items:center; flex-wrap:wrap}
 .name {gap:.6rem; font-weight:720; font-size:clamp(1rem,1.6vw,1.45rem); letter-spacing:-.045em}
@@ -130,6 +136,10 @@ details p {padding-bottom:.9rem}
   .pair,.step {grid-template-columns:minmax(0,1fr); gap:1.25rem}
   .product .intro {grid-template-columns:62% 38%; padding:1.15rem var(--pad); row-gap:.75rem}
   .deep .intro {background:var(--wash)}
+  .deep h1 {font-size:6.4vw}
+  .deep .agent-info,.deep #agent-text {grid-column:1/-1}
+  .harness-support {grid-template-columns:1fr; gap:1rem}
+  .harness-support dd {max-width:55ch; margin-top:.2rem}
   .product .copy {display:contents}
   .name,.actions,.copy p {grid-column:1/-1}
   .product .art {grid-area:2/2; position:relative; inset:auto; width:auto; height:auto; background:none}
