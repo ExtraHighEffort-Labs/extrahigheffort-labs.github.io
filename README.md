@@ -4,7 +4,7 @@ The [Labs home page](https://extrahigheffort-labs.github.io/), [myBurnRate](mybu
 
 The home page and myBurnRate page check GitHub for the latest stable myBurnRate version. The myBurnRate page links to [GitHub Releases](https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest) by default. When the GitHub API confirms a stable release with the expected filenames and signatures, the links point straight to the installer and wheel. The page does not run downloads. The forecast uses sample data and runs locally.
 
-The DeepSeek review example runs entirely in the page. The buttons simulate decisions and never start a process. The stable commands, documentation and agent setup follow v0.0.103. The optional v0.0.104 beta has its own examples, pinned guide and separate setup prompt. Keep beta instructions out of the default install flow. The setup page copies commands only on request.
+The DeepSeek review example runs entirely in the page. The buttons simulate decisions and never start a process. The stable commands and agent setup follow v0.0.104. ACP v2 remains a protocol preview. The steering, branching and usage examples depend on client support. The setup page copies commands only on request.
 
 ## Updating the site
 

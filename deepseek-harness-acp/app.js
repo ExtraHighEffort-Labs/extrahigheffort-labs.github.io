@@ -32,17 +32,16 @@ for (const choice of decision.querySelectorAll('button')) {
 if (navigator.clipboard?.writeText) {
   for (const box of document.querySelectorAll('.command')) {
     const copy = box.querySelector('button');
-    const beta = box.closest('#beta');
-    const status = document.querySelector(beta ? '#beta-status' : '#copy-status');
+    const status = document.querySelector('#copy-status');
     copy.hidden = false;
     copy.addEventListener('click', async () => {
       const command = box.querySelector('code');
       try {
         await navigator.clipboard.writeText(command.textContent);
-        status.textContent = beta ? 'Beta prompt copied. Paste into your coding agent.' : 'Command copied.';
+        status.textContent = 'Command copied.';
       } catch {
         window.getSelection()?.selectAllChildren(command);
-        status.textContent = beta ? 'Copy the selected beta prompt manually.' : 'Copy the selected command manually.';
+        status.textContent = 'Copy the selected command manually.';
       }
     });
   }

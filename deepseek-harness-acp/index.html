@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Run native DeepSeek agents in T3 Code. Review plans and diffs, control commands and resume sessions. Try the beta to steer tasks, branch conversations and see token use per turn.">
+  <meta name="description" content="Run native DeepSeek agents in T3 Code. Review plans and diffs, control commands and resume sessions. In compatible ACP v2 clients, steer tasks, branch conversations and inspect token usage.">
   <meta property="og:title" content="DeepSeek Harness ACP — ExtraHighEffort Labs">
-  <meta property="og:description" content="Run native DeepSeek agents in T3 Code. Review plans and diffs, control commands and resume sessions. Try the beta to steer tasks, branch conversations and see token use per turn.">
+  <meta property="og:description" content="Run native DeepSeek agents in T3 Code. Review plans and diffs, control commands and resume sessions. In compatible ACP v2 clients, steer tasks, branch conversations and inspect token usage.">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/deepseek-harness-acp/">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#b9abff">
@@ -27,21 +27,21 @@
     <nav aria-label="Main">
       <a href="#demo">Try it</a>
       <a href="#install">Install</a>
-      <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/v0.0.103/docs/README.md">Docs</a>
+      <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/README.md">Docs</a>
       <a class="github" href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp">GitHub ↗</a>
     </nav>
   </header>
   <main id="main">
     <section class="intro" aria-labelledby="title">
       <div class="copy">
-        <div class="name"><img src="../adapter.svg" width="32" height="32" alt="">DeepSeek Harness ACP <span class="version">v0.0.103 stable</span></div>
+        <div class="name"><img src="../adapter.svg" width="32" height="32" alt="">DeepSeek Harness ACP <span class="version">v0.0.104 stable</span></div>
         <h1 id="title">DeepSeek Harness <br><em>in your editor.</em></h1>
         <p>Run native DeepSeek agents in T3 Code. Coordinate teammates on parallel tasks. Review plans and diffs, approve or stop individual commands, and resume saved sessions.</p>
         <div class="actions" data-agent-setup="deep">
           <a class="button" href="#install">Manual setup <span aria-hidden="true">↓</span></a>
-          <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/v0.0.103/docs/guide.md">User guide ↗</a>
+          <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md">User guide ↗</a>
         </div>
-        <p class="meta">Community adapter · MIT · <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.103">Stable notes</a> · <a href="#beta">New in v0.0.104 beta ↓</a></p>
+        <p class="meta">Community adapter · MIT · <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.104">Release notes</a> · <a href="#interactive">New in v0.0.104 ↓</a></p>
       </div>
       <div class="art">
         <svg class="effort" viewBox="-80 0 720 470" aria-hidden="true" stroke-width="5">
@@ -109,7 +109,7 @@
     <dl class="harness-support">
       <div>
         <dt>Built for T3 Code</dt>
-        <dd>The <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/v0.0.103/docs/architecture.md#acp-v2-vs-v1-protocol-coverage">ACP v2 preview</a> lets you follow teammates on a shared task board and stop one command while the rest keep running.</dd>
+        <dd>The <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/architecture.md#acp-v2-vs-v1-protocol-coverage">ACP v2 preview</a> lets you follow teammates on a shared task board and stop one command while the rest keep running.</dd>
       </div>
       <div>
         <dt>Account billing safeguards</dt>
@@ -125,7 +125,7 @@
         <h2 id="review">Try a code review.</h2>
         <p>A timer keeps counting past zero. Review the plan, inspect the diff, then allow or decline a single test command.</p>
         <p class="meta">This demo runs no commands and sends nothing to DeepSeek.</p>
-        <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/v0.0.103/docs/guide.md#plan-mode--interactive-questions">How plan review works ↗</a>
+        <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#plan-mode--interactive-questions">How plan review works ↗</a>
       </div>
       <div class="panel example">
         <div class="choices" role="group" aria-label="Review step" hidden>
@@ -159,26 +159,16 @@
         </div>
       </div>
     </section>
-    <section class="pair" id="beta" aria-labelledby="beta-title">
+    <section class="pair" id="interactive" aria-labelledby="interactive-title">
       <div class="text">
-        <span class="version">v0.0.104 beta · ACP v2</span>
-        <h2 id="beta-title">Steer a task mid-turn.</h2>
+        <span class="version" id="beta">New in v0.0.104 · ACP v2</span>
+        <h2 id="interactive-title">Steer a task mid-turn.</h2>
         <p>Forgot a requirement? Send a correction while the agent works. Branch a completed exchange to try another approach, or see how many tokens a turn used.</p>
-        <p>Controls depend on your ACP v2 client. Some editors queue follow-ups for the next turn. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.104">Beta release notes ↗</a></p>
-        <details>
-          <summary>Get the beta setup prompt</summary>
-          <p>Back up your Harness home first. Use the <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.104">beta download and checksum</a> with Harness 0.3.0-rc.4. Follow the <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/v0.0.104/docs/setup.md#test-the-00104-candidate">side-by-side setup</a> to keep the stable adapter installed. Providers share session data unless you give them separate homes.</p>
-          <div class="command">
-            <strong>Beta only</strong>
-            <code>Help me try DeepSeek Harness ACP v0.0.104 beta alongside my stable setup. Follow https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.104 and its setup guide. Check my OS, verify the archive checksum, use Harness 0.3.0-rc.4 and keep the beta in a separate folder with its own DSH_HOME and provider. Preserve my existing setup and sessions. Leave sign-in to me. Check locally without paid requests.</code>
-            <button type="button" hidden>Copy beta prompt</button>
-          </div>
-          <span role="status" id="beta-status"></span>
-          <p class="meta">macOS is unverified. On Linux, one shared-home test failed with the older rc.2 build. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.104">Known limitations ↗</a></p>
-        </details>
+        <p>Controls depend on your ACP v2 client. Some editors queue follow-ups for the next turn. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.104">Release notes ↗</a></p>
+        <a href="#install">Install v0.0.104 →</a>
       </div>
       <div class="panel">
-        <div class="choices" role="group" aria-label="Beta examples" hidden>
+        <div class="choices" role="group" aria-label="Interactive ACP v2 examples" hidden>
           <button type="button" aria-pressed="true" aria-controls="steer">Steer</button>
           <button type="button" aria-pressed="false" aria-controls="branch">Branch</button>
           <button type="button" aria-pressed="false" aria-controls="usage">Usage</button>
@@ -197,28 +187,28 @@
           <p>See input, output and cache tokens when reported. Check whether the agent read a required file and see when Harness retries a step.</p>
           <p>Retries and manual compaction can use extra model requests.</p>
         </div>
-        <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/v0.0.104/docs/guide.md#interactive-work-in-acp-v2">Commands and client support ↗</a>
+        <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#interactive-work-in-acp-v2">Commands and client support ↗</a>
       </div>
     </section>
     <section class="setup" id="install" aria-labelledby="get">
       <h2 id="get">Connect to T3 Code</h2>
       <div class="step">
-        <h3>Install stable v0.0.103</h3>
+        <h3>Install stable v0.0.104</h3>
         <div class="text">
-          <p>Use npm with <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/v0.0.103/docs/setup.md#compatibility">Node.js 24.22.3 through 24.x or 26.13.1+</a>. Windows and Linux passed verification. macOS is unverified.</p>
-          <p>Download the <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.103/deepseek-harness-acp-0.0.103.tgz">adapter archive</a> and <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.103/deepseek-harness-acp-0.0.103.tgz.sha256">SHA-256 checksum</a>. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.103">Verify against the stable release notes</a>, then run this command in the download folder.</p>
+          <p>Use npm with <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/setup.md#compatibility">Node.js 24.22.3 through 24.x or 26.13.1+</a>. Windows and Linux passed verification. macOS is unverified. Back up your Harness home before upgrading.</p>
+          <p>Download the <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.104/deepseek-harness-acp-0.0.104.tgz">adapter archive</a> and <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.104/deepseek-harness-acp-0.0.104.tgz.sha256">SHA-256 checksum</a>. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.104">Verify against the stable release notes</a>, then run this command in the download folder.</p>
           <div class="choices" role="group" aria-label="Operating system" hidden>
             <button type="button" aria-controls="windows" aria-pressed="true">Windows</button>
             <button type="button" aria-controls="unix" aria-pressed="false">Linux &amp; macOS</button>
           </div>
           <div class="command" id="windows">
             <strong>PowerShell</strong>
-            <code>npm.cmd install -g @deepseek-ai/dsh@0.3.0-rc.4 ./deepseek-harness-acp-0.0.103.tgz</code>
+            <code>npm.cmd install -g @deepseek-ai/dsh@0.3.0-rc.4 ./deepseek-harness-acp-0.0.104.tgz</code>
             <button type="button" hidden>Copy command</button>
           </div>
           <div class="command" id="unix">
             <strong>Linux &amp; macOS</strong>
-            <code>npm install -g @deepseek-ai/dsh@0.3.0-rc.4 ./deepseek-harness-acp-0.0.103.tgz</code>
+            <code>npm install -g @deepseek-ai/dsh@0.3.0-rc.4 ./deepseek-harness-acp-0.0.104.tgz</code>
             <button type="button" hidden>Copy command</button>
           </div>
           <span role="status" id="copy-status"></span>
@@ -227,9 +217,9 @@
       <div class="step">
         <h3>Check and sign in</h3>
         <div class="text">
-          <p>Run <code>deepseek-harness-acp --version</code> and confirm <strong>v0.0.103</strong>. Run <code>deepseek-harness-acp --print-config</code>. Check that Node runtime and Harness CLI both say <strong>OK</strong>. Save the paths.</p>
+          <p>Run <code>deepseek-harness-acp --version</code> and confirm <strong>v0.0.104</strong>. Run <code>deepseek-harness-acp --print-config</code>. Check that Node runtime and Harness CLI both say <strong>OK</strong>. Save the paths.</p>
           <p>Use the sign-in command shown, usually <code>dsh web</code>. Sign in, then stop the server with <kbd>Ctrl+C</kbd>.</p>
-          <p>The adapter runs locally. Model requests go to DeepSeek. Before your first account sign-in, Harness can use a saved API key. Check your <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/v0.0.103/docs/guide.md#account--billing-safeguards">billing settings</a> before sending a prompt.</p>
+          <p>The adapter runs locally. Model requests go to DeepSeek. Before your first account sign-in, Harness can use a saved API key. Check your <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#account--billing-safeguards">billing settings</a> before sending a prompt.</p>
         </div>
       </div>
       <div class="step">
@@ -238,7 +228,7 @@
           <p>In T3 Code, go to <strong>Settings → Providers → Add provider → Show more → Local ACP command</strong>.</p>
           <p>Name it <strong>DeepSeek Harness</strong>. Put the Node.js path in Executable and the entire script path in one Arguments row. Never paste credentials here.</p>
           <p>Save, refresh Providers and open a thread. Start with Read-only in Harness and Supervised in T3 Code.</p>
-          <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/v0.0.103/docs/setup.md#other-acp-clients">Connect a different ACP client ↗</a>
+          <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/setup.md#other-acp-clients">Connect a different ACP client ↗</a>
         </div>
       </div>
     </section>
@@ -246,20 +236,20 @@
       <h2 id="help">Need a hand?</h2>
       <div>
         <details>
-          <summary>Which commands can I use in the beta?</summary>
-          <p>In a compatible ACP v2 client, send <code>/status</code> for session settings, <code>/model</code> to refresh models, <code>/plan</code> for planning or <code>/skills</code> to list skills. <code>/compact</code> summarizes history and may use model tokens. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/v0.0.104/docs/guide.md#interactive-work-in-acp-v2">Command guide ↗</a></p>
+          <summary>Which commands can I use with ACP v2?</summary>
+          <p>In a compatible ACP v2 client, send <code>/status</code> for session settings, <code>/model</code> to refresh models, <code>/plan</code> for planning or <code>/skills</code> to list skills. <code>/compact</code> summarizes history and may use model tokens. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#interactive-work-in-acp-v2">Command guide ↗</a></p>
         </details>
         <details>
           <summary>What if the provider doesn’t appear?</summary>
-          <p>Run <code>deepseek-harness-acp --doctor</code> to check the setup without sending a model request. If PowerShell blocks scripts, use the <code>.cmd</code> executable. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/v0.0.103/docs/troubleshooting.md#run-doctor">Diagnostics ↗</a></p>
+          <p>Run <code>deepseek-harness-acp --doctor</code> to check the setup without sending a model request. If PowerShell blocks scripts, use the <code>.cmd</code> executable. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/troubleshooting.md#run-doctor">Diagnostics ↗</a></p>
         </details>
         <details>
           <summary>Can I resume a session?</summary>
-          <p>Yes. With ACP v2, reopen a saved session in its original workspace to review earlier turns and continue the task. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/v0.0.103/docs/guide.md#session-titles--deletion">Session guide ↗</a></p>
+          <p>Yes. With ACP v2, reopen a saved session in its original workspace to review earlier turns and continue the task. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#session-titles--deletion">Session guide ↗</a></p>
         </details>
         <details>
           <summary>How do teammates work?</summary>
-          <p>Turn on <strong>Agent teamwork</strong> and ask the lead agent to split the work. One teammate can trace a bug while another writes a test to reproduce it. They share a checkout and can use additional tokens. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/v0.0.103/docs/guide.md#agent-teamwork">Teamwork guide ↗</a></p>
+          <p>Turn on <strong>Agent teamwork</strong> and ask the lead agent to split the work. One teammate can trace a bug while another writes a test to reproduce it. They share a checkout and can use additional tokens. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#agent-teamwork">Teamwork guide ↗</a></p>
         </details>
       </div>
     </section>
