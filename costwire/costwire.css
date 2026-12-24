@@ -1,0 +1,101 @@
+/* CostWire adds its demo, two small charts and a receipt to the shared product page. */
+.wire {--accent:#98e4ff; --band:#88ddb7; --wash:#ffa9d6; --hero:#ffda42}
+.wire .copy {background:var(--hero)}
+.wire .copy .button {box-shadow:4px 4px var(--paper),5px 5px var(--ink)}
+.wire .button:hover {background:var(--paper)}
+
+.try {padding:var(--space) var(--pad); background:var(--wash); border-bottom:var(--line)}
+.window {margin-top:1.25rem; border:var(--line); border-radius:14px; overflow:hidden; background:white; box-shadow:5px 5px var(--ink)}
+.bar {display:flex; align-items:center; gap:.45rem; padding:0 1rem; background:var(--paper); border-bottom:var(--line)}
+.bar i {width:.75rem; height:.75rem; border-radius:50%; background:var(--ink)}
+.bar strong {margin:0 auto 0 .6rem; letter-spacing:-.03em}
+.bar a {display:inline-flex; align-items:center; min-height:44px; font-size:.9rem; font-weight:600}
+.view {position:relative; height:clamp(26rem,82vh,50rem)}
+.view iframe {display:block; width:100%; height:100%; border:0}
+.view img {position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:left top}
+/* The whole picture starts the demo. Yellow shows on the light one and on the dark one. */
+.view .button {background:var(--hero); color:var(--ink); box-shadow:5px 5px var(--ink); position:absolute; inset:0; margin:auto; height:fit-content; padding:.8rem 1.4rem; font-size:1.15rem}
+.view .button::after {content:""; position:absolute; inset:-60rem}
+.view:has(.button) {overflow:hidden}
+.running :is(img,.button) {display:none}
+
+/* Headings, text and panels of neighbors start and end at the same height. */
+.wire .demo,.wire .tour {grid-template-rows:auto auto 1fr; gap:0 4vw}
+.wire :is(.demo,.tour) > .text {display:grid; grid-row:span 3; grid-template:subgrid/minmax(0,1fr)}
+.demo .panel,.receipt,.slip {margin-top:1.1rem}
+.demo .panel p {max-width:none}
+.panel p:last-of-type {margin-bottom:0}
+.forecast {display:flex; flex-direction:column}
+.forecast #over {margin-bottom:.9rem}
+.forecast #control {margin-top:auto}
+.forecast output {margin-right:.08em}
+.days {display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.35rem; margin-top:.75rem}
+.days button {display:grid; justify-items:center; gap:.3rem; padding:.4rem .3rem; font-size:.8rem; font-weight:500; line-height:1.2; white-space:nowrap}
+.days button:disabled {opacity:1; color:var(--paper)}
+.days button:disabled[aria-pressed="true"] {color:var(--ink)}
+.days svg {width:100%; height:clamp(4rem,7vw,6rem); fill:currentColor}
+.apps {display:grid; gap:.45rem; margin:1rem 0 0; padding:0; list-style:none; font-size:.94rem; font-variant-numeric:tabular-nums}
+.apps li {--accent:#b9b4aa; display:grid; grid-template-columns:6.2rem 1fr 3.8rem; align-items:center; gap:.6rem}
+.apps span {text-align:right}
+.apps progress {height:.65rem; border-radius:0; background:none}
+.apps progress::-webkit-progress-bar {background:none}
+.apps progress::-webkit-progress-value {border-radius:0 4px 4px 0}
+.apps progress::-moz-progress-bar {border-radius:0 4px 4px 0}
+.apps [data-app="Clayframe"] {--accent:#ff7d99}
+.apps [data-app="Inkwren"] {--accent:#b9abff}
+.apps [data-app="Kitebook"] {--accent:#ffda42}
+.apps [data-app="Mossgrid"] {--accent:#62dba1}
+.apps [data-app="Recipe box"] {--accent:#f59a32}
+#who,#over {margin-top:.8rem; color:var(--accent)}
+.budget {margin-top:1.1rem; border-top:1px solid #6e6b66; padding-top:.9rem}
+.lane {display:block; width:100%; height:.75rem; margin-top:.75rem; border-radius:1rem; overflow:hidden; background:#514e48; fill:var(--accent); stroke:var(--paper); stroke-width:0}
+.lane > path {stroke-width:3}
+.wire #pace {accent-color:#ffda42}
+
+.wire .tour {--wash:#b9abff}
+.receipt {max-width:34rem; align-self:start; filter:drop-shadow(2px 0 var(--ink)) drop-shadow(-2px 0 var(--ink)) drop-shadow(0 2px var(--ink)) drop-shadow(0 -2px var(--ink)) drop-shadow(3px 4px var(--ink))}
+/* The paper is torn off in teeth, and the outline follows them. The mask ends below the paper: its lower edge would show as a thin line at some zoom levels. */
+.receipt > div {padding:1.2rem 1.4rem 2.2rem; background:#fffdf6; font:1rem/1.6 Consolas,monospace; mask:conic-gradient(from -45deg at 50% calc(100% - 4px),#0000,#000 1deg 89deg,#0000 90deg) 50% 0/26px calc(100% + 4px) repeat-x}
+.receipt table {width:100%; border-collapse:collapse; font-variant-numeric:tabular-nums}
+.receipt caption {font-weight:700; text-align:left}
+.receipt th {font-weight:400; text-align:left}
+.receipt :is(th,td) {padding:.17rem 0; vertical-align:baseline}
+.receipt :is(thead,tfoot) tr {background:repeating-linear-gradient(90deg,var(--ink) 0 7px,#0000 0 12px) bottom/100% 2px no-repeat}
+.receipt tbody + tfoot tr {background-position:top}
+.receipt thead th {font-size:.84rem; padding-bottom:.4rem}
+.receipt tr > :last-child {text-align:right; white-space:nowrap}
+.receipt tr > :nth-child(2):not(:last-child) {padding-inline:.6rem}
+.receipt tbody tr:first-child > * {padding-top:.55rem}
+.receipt tbody tr:last-child > * {padding-bottom:.55rem}
+.receipt tfoot :is(th,td) {font-size:1.35rem; font-weight:700}
+.receipt p {max-width:none; margin-top:.6rem; font-size:.84rem; letter-spacing:0}
+.slip {max-width:28rem; align-self:start}
+.slip img {display:block; width:100%; height:auto; aspect-ratio:992/1110; object-fit:cover; object-position:top; border:var(--line); border-radius:14px; box-shadow:5px 5px var(--ink)}
+.slip a {display:inline-flex; align-items:center; min-height:44px; margin-top:.6rem; font-weight:600}
+
+.services {display:grid; grid-template-columns:1fr 2fr; gap:.5rem 4vw; padding:var(--space) var(--pad); border-bottom:var(--line)}
+.services dl {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem 2vw; margin:0}
+.services dt {font-weight:720; letter-spacing:-.03em}
+.services dd {margin:.15rem 0 0; text-wrap:pretty}
+.services > p,.services > a {grid-column:2}
+.services > p {max-width:62ch;margin:.5rem 0 0;text-wrap:pretty}
+.services > a {justify-self:start; display:inline-flex; align-items:center; min-height:44px; font-weight:600}
+
+@media(max-width:60rem) {
+  .days {gap:.2rem}
+  .days button {padding-inline:.1rem; font-size:.72rem; letter-spacing:-.02em}
+  .apps li {grid-template-columns:5.6rem 1fr 3.6rem}
+  .receipt > div {padding-inline:1rem; font-size:.86rem}
+}
+@media(max-width:43rem) {
+  .wire .intro {background:var(--hero)}
+  .wire h1 br {display:none}
+  .try .pair {gap:.6rem}
+  .wire .text + .text {margin-top:2rem}
+  .view {height:auto; aspect-ratio:780/1160; max-height:80vh}
+  .services,.services dl {grid-template-columns:1fr}
+  .services > p,.services > a {grid-column:1}
+}
+@media(forced-colors:active) {
+  .wire :is(.lane,progress) {forced-color-adjust:none}
+}

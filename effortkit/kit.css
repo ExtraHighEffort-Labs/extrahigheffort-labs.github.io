@@ -1,0 +1,45 @@
+[hidden] {display:none !important}
+.family,.row,li,label {display:flex; align-items:center}
+.family,.row {justify-content:space-between}
+.family {padding:clamp(1.5rem,3vw,3.5rem) var(--pad); background:#b9abff; border-bottom:var(--line)}
+.family img {width:61%; height:auto}
+.family h1 {font-size:clamp(3.5rem,7.8vw,9rem); line-height:1}
+.family p {font-size:clamp(1rem,1.6vw,1.6rem); line-height:1.35; letter-spacing:-.03em; margin-top:.65rem}
+#choose,#setup {padding:clamp(1.2rem,2vw,2.3rem) var(--pad); border-bottom:var(--line)}
+.row {gap:.75rem; flex-wrap:wrap}
+h2 {line-height:1.1}
+.row + p {margin-top:.5rem}
+.options {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; margin-top:1.2rem}
+article {border:var(--line); border-radius:14px; background:var(--color); padding:.65rem 1.2rem .4rem; display:flex; flex-direction:column}
+article:nth-child(1) {--color:#ffda42}
+article:nth-child(2) {--color:#98e4ff}
+article:nth-child(3) {--color:#88ddb7}
+article:nth-child(4) {--color:#ffa9d6}
+article:has(:not([hidden]):checked) {box-shadow:3px 3px var(--ink)}
+article:has(input:not(:checked)) {background:white}
+label {font-size:clamp(1.3rem,2vw,2.1rem); font-weight:700; line-height:1.15; letter-spacing:-.05em; min-height:44px; gap:.65rem}
+label:has(input:not([hidden])),button,input {cursor:pointer}
+input {flex:none; width:1.4rem; height:1.4rem; margin:0; accent-color:var(--ink)}
+article p {margin:.35rem 0 .15rem; max-width:54ch; letter-spacing:-.015em}
+article a,li a {display:inline-flex; width:fit-content; min-height:44px; align-items:center; font-weight:620; margin-top:auto}
+#setup {background:white}
+ol {margin:1rem 0 0; padding:0}
+li {border-top:1.5px solid; padding:.6rem 0; gap:1rem; justify-content:space-between}
+li a {margin:0}
+li span {flex:0 0 50%}
+button {font:inherit}
+#toggle {color:inherit; font-weight:600; border:var(--line); border-radius:2rem; background:white; min-height:44px; padding:.4rem 1rem}
+#toggle:hover {background:#ffda42}
+#count {font-weight:620}
+#save {margin-block:.75rem .25rem}
+@media(max-width:43rem){
+  .family {display:block; text-align:center; padding-block:1.3rem .8rem}
+  .family img {width:100%; margin-top:.85rem}
+  .options {grid-template-columns:1fr}
+  .row h2 {font-size:1.7rem}
+  #toggle {font-size:.88rem; padding:.25rem .65rem}
+  li {display:block}
+  li span {display:block}
+  article {padding-inline:.9rem}
+}
+@media(max-width:37rem){header nav a:not(.github) {display:none}}
