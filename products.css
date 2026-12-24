@@ -10,11 +10,15 @@
 .product .copy {padding-block:clamp(1.25rem,2vw,2.5rem)}
 .deep .copy {background:var(--wash)}
 .deep h1 {font-size:min(5vw,5.6rem); text-wrap:balance}
-.deep .copy p {text-wrap:pretty}
-.harness-support {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3vw; margin:0; padding:1.2rem var(--pad); border-bottom:var(--line)}
-.harness-support dt {font-size:clamp(1.1rem,1.5vw,1.5rem); font-weight:700; letter-spacing:-.04em; line-height:1.2; text-wrap:balance}
-.harness-support dt::before {content:"✳" / ""; margin-right:.45em}
-.harness-support dd {margin:.4rem 0 0; max-width:46ch; letter-spacing:-.015em; text-wrap:pretty}
+.product .copy p {text-wrap:pretty}
+.product:is(.wire,.burn) .copy .meta {max-width:none; text-wrap:balance}
+.product:is(.wire,.burn) .copy .meta span,.product-highlights code {display:inline-block}
+.product:is(.wire,.zcode) h1 {font-size:min(4.86vw,5.45rem); text-wrap:balance}
+.burn h1 {font-size:min(5.75vw,6.3rem); text-wrap:balance}
+:is(.harness-support,.product-highlights) {display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:3vw; margin:0; padding:1.2rem var(--pad); border-bottom:var(--line)}
+:is(.harness-support,.product-highlights) dt {font-size:clamp(1.1rem,1.5vw,1.5rem); font-weight:700; letter-spacing:-.04em; line-height:1.2; text-wrap:balance}
+:is(.harness-support,.product-highlights) dt::before {content:"✳" / ""; margin-right:.45em}
+:is(.harness-support,.product-highlights) dd {margin:.4rem 0 0; max-width:46ch; letter-spacing:-.015em; text-wrap:pretty}
 .product .art {background:var(--accent)}
 .name,.actions,.between,.choices,.sources,figcaption {display:flex; align-items:center; flex-wrap:wrap}
 .name {gap:.6rem; font-weight:720; font-size:clamp(1rem,1.6vw,1.45rem); letter-spacing:-.045em}
@@ -137,9 +141,12 @@ details p {padding-bottom:.9rem}
   .product .intro {grid-template-columns:62% 38%; padding:1.15rem var(--pad); row-gap:.75rem}
   .deep .intro {background:var(--wash)}
   .deep h1 {font-size:6.4vw}
-  .deep .agent-info,.deep #agent-text {grid-column:1/-1}
-  .harness-support {grid-template-columns:1fr; gap:1rem}
-  .harness-support dd {max-width:55ch; margin-top:.2rem}
+  .product:is(.wire,.zcode) h1 {font-size:6.1vw}
+  .burn h1 {font-size:7.8vw}
+  .product:is(.zcode,.wire,.burn) h1 {align-self:center}
+  .product .agent-info,.product #agent-text {grid-column:1/-1}
+  :is(.harness-support,.product-highlights) {grid-template-columns:1fr; gap:1rem}
+  :is(.harness-support,.product-highlights) dd {max-width:55ch; margin-top:.2rem}
   .product .copy {display:contents}
   .name,.actions,.copy p {grid-column:1/-1}
   .product .art {grid-area:2/2; position:relative; inset:auto; width:auto; height:auto; background:none}
@@ -158,6 +165,10 @@ details p {padding-bottom:.9rem}
 }
 @media(max-width:38rem) {
   header nav a:not(.github) {display:none}
+}
+@media(max-width:32rem) {
+  .product:is(.burn,.wire,.zcode) .actions {display:grid; grid-template-columns:auto 1fr; row-gap:.2rem}
+  .product:is(.burn,.wire,.zcode) .agent-copy {grid-column:1/-1}
 }
 @media(max-width:24rem) {
   .name {gap:.35rem; font-size:.9rem}

@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="See when your AI coding plans run out, what each repository costs at API rates and which tools still have capacity. Free, open source and local-first.">
+  <meta name="description" content="Compare subscription fees with estimated API costs, forecast when you’ll hit a limit and track AI coding usage across tools and computers.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ffa9d6">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>myBurnRate — Track AI plan limits and project costs</title>
+  <title>myBurnRate — Is your AI coding plan worth it?</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/myburnrate/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="myBurnRate — Know when your AI plan runs out">
-  <meta property="og:description" content="Track usage across coding agents, compare plans and see what each project costs at API rates.">
+  <meta property="og:title" content="myBurnRate — Is your AI coding plan worth it?">
+  <meta property="og:description" content="Compare subscription fees with estimated API costs, forecast when you’ll hit a limit and track AI coding usage across tools and computers.">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/myburnrate/">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/myburnrate/social-preview.png">
   <meta property="og:image:width" content="1280">
@@ -42,13 +42,13 @@
     <section class="intro" aria-labelledby="title">
       <div class="copy">
         <div class="name"><img src="mark.svg" width="32" height="32" alt="">myBurnRate <span class="version" data-burnrate-version>v0.6.43</span></div>
-        <h1 id="title">Know when<br>you’ll <em>run out.</em></h1>
-        <p>Track your coding limits, find a backup agent and see what each project would cost at API rates.</p>
+        <h1 id="title">Is your AI plan <br><em>worth it?</em></h1>
+        <p>See whether your $200 plan covered $500 or $5,000 worth of usage at public API rates. Track AI costs across tools and computers, and see when you’re likely to run out.</p>
         <div class="actions" data-agent-setup="burn">
           <a class="button" data-download href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest">Windows installer <span aria-hidden="true">↓</span></a>
           <a href="#install">Linux (basic)</a>
         </div>
-        <p class="meta">Free · Open source · No account needed · <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest" data-version>Release notes</a></p>
+        <p class="meta">Free · Open source · <span>No account needed</span> · <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest" data-version>Release notes</a></p>
       </div>
       <div class="art">
         <svg class="effort" viewBox="-80 0 720 470" aria-hidden="true" stroke-width="5">
@@ -113,6 +113,20 @@
         </svg>
       </div>
     </section>
+    <dl class="product-highlights">
+      <div>
+        <dt>Compare subscriptions</dt>
+        <dd>Compare each plan’s fee with the estimated API cost of the same work. Simulate dropping a plan to see when you’d lose your backup.</dd>
+      </div>
+      <div>
+        <dt>Stay ahead of limits</dt>
+        <dd>Forecast when you’ll hit a limit at your current pace. Find a backup tool or account that can cover the entire gap until reset.</dd>
+      </div>
+      <div>
+        <dt>One view across computers</dt>
+        <dd>Keep using your favorite coding tools. Sync your desktop and laptop through <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/self-hosting.md">your own hub</a> to see combined usage by project.</dd>
+      </div>
+    </dl>
     <div class="sources">
       <span>Claude Code</span><span>Codex</span><span>OpenCode</span><span>Grok Build</span><span>ZCode</span>
       <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/providers.md">All sources ↗</a>
@@ -148,18 +162,21 @@
         </figcaption>
       </figure>
       <div class="text">
-        <h2 id="monitor">Stay in your editor.</h2>
-        <p>Pin the mini monitor in a corner. Hover to see your next reset, a backup agent and which other plans are running low.</p>
+        <h2 id="monitor">Keep limits <em>in sight.</em></h2>
+        <p>On Windows, the mini monitor floats above your editor as a small pill. Hover to see the next reset, a backup agent and which other plans are running low.</p>
         <img class="mini" loading="lazy" src="corner-pill.png" alt="Light and dark mini monitors with sample Claude, Codex and OpenCode Go forecasts." width="1720" height="744">
         <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/native-app.md">Desktop guide ↗</a>
-        <h3>What would the tokens cost?</h3>
-        <p>Spend compares projects, tools and models at API rates. Fees stay separate. An ≈ marks an estimate. A dash means the price isn’t known.</p>
+        <h3>How much did each project use?</h3>
+        <p>Compare projects, tools and models at the rates in effect when each request finished. Cache reads and writes have separate prices. Reasoning tokens count once as output.</p>
+        <p>API value is an estimate. Your subscription fee stays separate. A dash means the price is unknown.</p>
+        <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/pricing.md#methodology">How pricing works ↗</a>
       </div>
     </section>
     <section class="pair privacy" aria-labelledby="private">
       <h2 id="private">Your work stays local.</h2>
       <div class="text">
-        <p>Usage records stay on your computer, and the app stores no prompts or code. It gets prices and updates from GitHub. If you say yes in setup, it can also ask Z.AI, OpenCode or Muse Code for your limits with the sign-in that tool saved here, and run the Antigravity or Traycer command. Sync is optional.</p>
+        <p>myBurnRate keeps usage records on your computer by default. The app sends no telemetry and stores no prompts, replies or source code.</p>
+        <p>Sync is optional. Prices and updates come from GitHub. With your permission, myBurnRate can check limits through Z.AI, OpenCode or Muse Code using your saved sign-in, or run the Antigravity or Traycer command.</p>
         <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/privacy.md">What leaves your device ↗</a>
       </div>
     </section>
