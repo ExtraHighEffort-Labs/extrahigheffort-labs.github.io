@@ -21,16 +21,17 @@
     const first = all
       ? 'Help me set up EffortKit. Ask which tools I want (' + list(ids) + ') and install only those.'
       : 'Set up ' + list(ids) + ' on this computer.';
-    const sources = ids.map(id => origin + tools[id][1]).join('\n');
+    const sources = ids.map(id => origin + tools[id][1] + (id === 'deep' ? '/releases/latest' : '')).join('\n');
     return first + '\n' + sources + '\n\n' +
       'Check my OS and follow each official README. Use the latest stable GitHub release and verify its checksum. ' +
+      (ids.includes('deep') ? 'For DeepSeek, follow the stable release notes if the README shows a beta. ' : '') +
       'Keep my settings. Leave sign-in and API keys to me. Verify locally without paid requests, then show me how to start.';
   }
 
   const copy = document.createElement('button');
   copy.type = 'button';
   copy.className = 'button agent-copy';
-  copy.textContent = 'Copy setup prompt';
+  copy.textContent = mode === 'deep' ? 'Copy stable setup prompt' : 'Copy setup prompt';
   const icon = document.createElement('span');
   icon.setAttribute('aria-hidden', 'true');
   copy.append(icon);

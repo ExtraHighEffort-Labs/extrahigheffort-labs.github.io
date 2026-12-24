@@ -32,6 +32,10 @@ save.addEventListener('click', () => {
     const link = step.querySelector('a');
     const url = new URL(link.getAttribute('href'), document.querySelector('link[rel="canonical"]').href);
     guide.push('', link.textContent.replace(' →', ''), step.querySelector('span').textContent, url.href);
+    if (step.id === 'deep') {
+      url.hash = 'beta';
+      guide.push('Optional beta details', url.href);
+    }
   }
   const download = document.createElement('a');
   download.href = URL.createObjectURL(new Blob([guide.join('\n') + '\n'], {type:'text/plain;charset=utf-8'}));
