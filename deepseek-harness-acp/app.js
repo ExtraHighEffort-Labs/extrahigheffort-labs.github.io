@@ -12,7 +12,7 @@ for (const group of document.querySelectorAll('.choices')) {
   for (const button of choices) {
     button.addEventListener('click', () => {
       select(button);
-      document.querySelector('#copy-status').textContent = '';
+      if (group.closest('#install')) document.querySelector('#copy-status').textContent = '';
     });
   }
   select(choices[0]);
@@ -32,16 +32,17 @@ for (const choice of decision.querySelectorAll('button')) {
 if (navigator.clipboard?.writeText) {
   for (const box of document.querySelectorAll('.command')) {
     const copy = box.querySelector('button');
-    const status = document.querySelector('#copy-status');
+    const beta = box.closest('#beta');
+    const status = document.querySelector(beta ? '#beta-status' : '#copy-status');
     copy.hidden = false;
     copy.addEventListener('click', async () => {
       const command = box.querySelector('code');
       try {
         await navigator.clipboard.writeText(command.textContent);
-        status.textContent = 'Command copied.';
+        status.textContent = beta ? 'Beta prompt copied. Paste into your coding agent.' : 'Command copied.';
       } catch {
         window.getSelection()?.selectAllChildren(command);
-        status.textContent = 'Copy the selected command manually.';
+        status.textContent = beta ? 'Copy the selected beta prompt manually.' : 'Copy the selected command manually.';
       }
     });
   }

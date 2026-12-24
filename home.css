@@ -22,6 +22,8 @@ h3 {font-size:clamp(1.25rem,2.1vw,2.25rem); letter-spacing:-.05em; line-height:1
 .details small {display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:.35rem; margin-top:auto; font-weight:600}
 .burn + .details .version {background:#ffda42}
 .deep + .details .version {background:#88ddb7}
+.deep + .details small {justify-content:flex-start}
+.deep + .details .version + .version {background:#ffda42}
 #about {display:grid; grid-template-columns:1fr 1fr; gap:3vw; background:#ffda42; border-block:var(--line)}
 @media(max-width:43rem) {
   .shelf,#about {grid-template-columns:1fr; gap:1rem}

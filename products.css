@@ -100,6 +100,11 @@ ins,del {text-decoration:none}
 ins {color:var(--accent)}
 del {color:#ffa9d6}
 #result {font-size:.9rem; color:var(--accent); margin-top:.6rem}
+.deep #beta {background:#ffda42}
+.deep #beta .scene p {margin-top:.7rem; max-width:48ch}
+.deep #beta .panel a {display:inline-flex; align-items:center; min-height:44px; margin-top:.4rem; color:var(--accent)}
+.deep #beta .command {color:var(--ink)}
+.deep #beta .command code {font:inherit; line-height:1.45}
 .step {display:grid; grid-template-columns:minmax(14rem,1fr) minmax(0,2fr); gap:2vw; padding-block:1.35rem; border-bottom:var(--line)}
 .step:last-child {border:0; padding-bottom:0}
 .step h3 {display:flex; align-items:baseline; gap:.65rem}
