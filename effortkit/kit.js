@@ -33,8 +33,8 @@ save.addEventListener('click', () => {
     const url = new URL(link.getAttribute('href'), document.querySelector('link[rel="canonical"]').href);
     guide.push('', link.textContent.replace(' →', ''), step.querySelector('span').textContent, url.href);
     if (step.id === 'deep') {
-      url.hash = 'beta';
-      guide.push('Optional beta details', url.href);
+      url.hash = 'interactive';
+      guide.push('Steering, branching and usage', url.href);
     }
   }
   const download = document.createElement('a');
