@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Connect DeepSeek Harness to T3 Code and other ACP clients. Review plans, check diffs and approve commands in your editor.">
+  <meta name="description" content="Run native DeepSeek agents in T3 Code. Coordinate parallel teammates, review plans and diffs, control individual commands and resume saved sessions.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#b9abff">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -32,8 +32,8 @@
     <section class="intro" aria-labelledby="title">
       <div class="copy">
         <div class="name"><img src="../adapter.svg" width="32" height="32" alt="">DeepSeek Harness ACP <span class="version">v0.0.103</span></div>
-        <h1 id="title">DeepSeek in<br><em>your editor.</em></h1>
-        <p>Connect DeepSeek Harness to T3 Code or another ACP client. Review plans, diffs and commands in one place.</p>
+        <h1 id="title">DeepSeek Harness <br><em>in your editor.</em></h1>
+        <p>Run native DeepSeek agents in T3 Code. Coordinate teammates on parallel tasks. Review plans and diffs, approve or stop individual commands, and resume saved sessions.</p>
         <div class="actions" data-agent-setup="deep">
           <a class="button" href="#install">Set up the adapter <span aria-hidden="true">↓</span></a>
           <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md">User guide ↗</a>
@@ -103,10 +103,24 @@
         </svg>
       </div>
     </section>
+    <dl class="harness-support">
+      <div>
+        <dt>Built for T3 Code</dt>
+        <dd>The <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/architecture.md#acp-v2-vs-v1-protocol-coverage">ACP v2 preview</a> lets you follow teammates on a shared task board and stop one command while the rest keep running.</dd>
+      </div>
+      <div>
+        <dt>Account billing safeguards</dt>
+        <dd>After sign-in, billing defaults to your DeepSeek account. The adapter never retries failed model requests on a saved API key.</dd>
+      </div>
+      <div>
+        <dt>First-class Windows support</dt>
+        <dd>Set up in PowerShell. On Windows x64, the adapter includes its own Node.js runtime when npm installs optional dependencies.</dd>
+      </div>
+    </dl>
     <section class="pair demo" id="demo" aria-labelledby="review">
       <div class="text">
         <h2 id="review">Try a code review.</h2>
-        <p>A timer counts past zero. Check the proposed fix, then decide whether to let Harness run the tests.</p>
+        <p>A timer keeps counting past zero. Review the plan, inspect the diff, then allow or decline a single test command.</p>
         <p class="meta">This demo runs no commands and sends nothing to DeepSeek.</p>
         <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#plan-mode--interactive-questions">How plan review works ↗</a>
       </div>
@@ -171,7 +185,7 @@
         <div class="text">
           <p>Run <code>deepseek-harness-acp --print-config</code>. Check that Node runtime and Harness CLI both say <strong>OK</strong>. Save the paths.</p>
           <p>Use the sign-in command shown, usually <code>dsh web</code>. Sign in, then stop the server with <kbd>Ctrl+C</kbd>.</p>
-          <p>The adapter runs locally. Model requests go to DeepSeek. Check your <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#account--billing-safeguards">billing settings</a> before you start, especially with a saved API key.</p>
+          <p>The adapter runs locally. Model requests go to DeepSeek. Before your first account sign-in, Harness can use a saved API key. Check your <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#account--billing-safeguards">billing settings</a> before sending a prompt.</p>
         </div>
       </div>
       <div class="step">
@@ -193,11 +207,11 @@
         </details>
         <details>
           <summary>Can I resume a session?</summary>
-          <p>Yes. You can return to a previous session to review changes and continue the same task. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#session-titles--deletion">Session guide ↗</a></p>
+          <p>Yes. With ACP v2, reopen a saved session in its original workspace to review earlier turns and continue the task. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#session-titles--deletion">Session guide ↗</a></p>
         </details>
         <details>
           <summary>How do teammates work?</summary>
-          <p>Enable agent teamwork to coordinate work through a shared task board. Teammates use the same checkout and can consume additional tokens. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#agent-teamwork">Teamwork guide ↗</a></p>
+          <p>Turn on <strong>Agent teamwork</strong> and ask the lead agent to split the work. One teammate can trace a bug while another writes a test to reproduce it. They share a checkout and can use additional tokens. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#agent-teamwork">Teamwork guide ↗</a></p>
         </details>
       </div>
     </section>
