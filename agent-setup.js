@@ -26,6 +26,7 @@
       'Check my OS and follow each official README. Use the latest stable GitHub release and verify its checksum. ' +
       (ids.includes('burn') ? 'If I use a myBurnRate hub, remind me to update it first. ' : '') +
       (ids.includes('wire') ? 'Before upgrading CostWire, ask me first and verify a backup. Older versions cannot read a converted database. ' : '') +
+      (ids.includes('z') ? 'For ZCode ACP, prefer Windows x64 Setup. Use the runtime it finds. Add an argument in T3 only if Setup shows one. Check /compatibility locally. ' : '') +
       'Keep my settings. Leave sign-in and API keys to me. Verify locally without paid requests, then show me how to start.';
   }
 

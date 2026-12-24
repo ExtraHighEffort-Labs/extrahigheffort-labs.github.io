@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Run ZCode agents in T3 Code with your existing Z.ai Coding Plan. Control requests, verify edits and recover interrupted work without an extra API key.">
+  <meta name="description" content="Run ZCode agents in T3 Code with your Z.ai Individual Coding Plan. Budget requests, check edits and recover work. Windows Setup can use ZCode Desktop’s runtime.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#b9abff">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
   <meta property="og:title" content="ZCode ACP — Turn your Z.ai plan into a coding team">
-  <meta property="og:description" content="Run ZCode agents in T3 Code with your existing Z.ai Coding Plan. Control requests, verify edits and recover interrupted work without an extra API key.">
+  <meta property="og:description" content="Run ZCode agents in T3 Code with your Z.ai Individual Coding Plan. Budget requests, check edits and recover work. Windows Setup can use ZCode Desktop’s runtime.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/zcode-acp/">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/zcode-acp/social.png">
@@ -41,14 +41,14 @@
   <main id="main">
     <section class="intro" aria-labelledby="title">
       <div class="copy">
-        <div class="name"><img src="../adapter.svg" width="32" height="32" alt="">ZCode ACP <span class="version" data-z-version>v0.1.3</span></div>
+        <div class="name"><img src="../adapter.svg" width="32" height="32" alt="">ZCode ACP <span class="version" data-z-version>v0.1.4</span></div>
         <h1 id="title">Turn your Z.ai plan <br>into <em>a coding team.</em></h1>
-        <p>Make your Z.ai Individual Coding Plan go further. Run ZCode agents in parallel, cap their requests and verify their work in T3 Code. Use your existing ZCode Desktop login without an extra API key.</p>
+        <p>Run ZCode agents in parallel, cap requests and check edits in T3 Code. Use your Z.ai Individual Coding Plan through ZCode Desktop. No extra API key required.</p>
         <div class="actions" data-agent-setup="z">
           <a class="button" href="#install">Get Windows Setup <span aria-hidden="true">↓</span></a>
           <a href="#demo">Try a budget ↓</a>
         </div>
-        <p class="meta">Windows x64 · Unsigned installer · <a data-z-notes href="https://github.com/ExtraHighEffort-Labs/zcode-acp/releases/latest">Release notes</a></p>
+        <p class="meta">Windows x64 · Unsigned Setup · <a href="#compatibility">Check Desktop compatibility</a> · <a data-z-notes href="https://github.com/ExtraHighEffort-Labs/zcode-acp/releases/latest">Release notes</a></p>
       </div>
       <div class="art">
         <svg class="effort" viewBox="-82 -40 700 510" stroke-width="5" role="img" aria-label="Effort clicks two plugs together under his purple Z cap">
@@ -124,7 +124,7 @@
       </div>
     </dl>
     <div class="sources">
-      <span>Node.js 24+</span><span>ZCode Desktop</span><span>T3 Code</span><a href="#account">Plan rules &amp; privacy ↓</a>
+      <span>ZCode Desktop</span><span>T3 Code</span><span>Node.js optional in Setup</span><a href="#account">Plan rules &amp; privacy ↓</a>
     </div>
     <section class="pair demo" id="demo" aria-labelledby="try">
       <div class="text">
@@ -149,8 +149,8 @@
     <section class="pair privacy" id="account" aria-labelledby="plan">
       <div class="text">
         <h2 id="plan">Your plan. <em>Its rules.</em></h2>
-        <p>Z.ai lists ZCode as a supported tool. This independent connection uses your own Desktop session. Check how the plan rules apply to third-party integrations. Unsupported use can restrict plan benefits.</p>
-        <a href="https://docs.z.ai/devpack/usage-policy">Read Z.ai’s usage policy ↗</a>
+        <p>Z.ai lists <a href="https://docs.z.ai/devpack/tool/others">ZCode as a supported tool</a>. Coverage of this independent T3 Code integration is unconfirmed. Check with Z.ai before connecting your account. Unsupported use can restrict plan benefits.</p>
+        <a href="https://docs.z.ai/legal-agreement/subscription-terms">Read Z.ai’s subscription terms ↗</a>
       </div>
       <div class="text">
         <h3>Local bridge, remote models</h3>
@@ -162,8 +162,8 @@
       <h2 id="get">Set up on <em>Windows x64.</em></h2>
       <div class="step">
         <h3>Check your setup</h3>
-        <div><p>Install <a href="https://nodejs.org/en/download">Node.js 24+ for Windows x64</a>, <a href="https://zcode.z.ai/en">ZCode Desktop</a> and <a href="https://github.com/pingdotgg/t3code">T3 Code</a>. Review <a href="#account">plan eligibility</a>, then sign in through ZCode Desktop and select the Z.ai Individual Coding Plan.</p>
-        <p>We verified the Windows x64 CLI bundled with Desktop 4.2.0. <a href="#compatibility">Check compatibility</a> before relying on advanced controls.</p></div>
+        <div><p>Install <a href="https://zcode.z.ai/en">ZCode Desktop</a> and <a href="https://github.com/pingdotgg/t3code">T3 Code</a> under the same Windows account. Check <a href="#account">plan eligibility</a>, sign in to Z.ai in Desktop and choose the Individual Coding Plan.</p>
+        <p>Setup looks for 64-bit Node.js 24 or later in the usual folders. If it can’t find it, Setup uses the runtime in ZCode Desktop. <a href="#updates">Already installed? Update in place.</a></p></div>
       </div>
       <div class="step">
         <h3>Get the installer</h3>
@@ -175,7 +175,7 @@
         <details><summary>Check the download in PowerShell</summary>
           <p>Open PowerShell in the download folder. Match the filename to your version. Compare the hash with the one on <a href="https://github.com/ExtraHighEffort-Labs/zcode-acp/releases/latest">GitHub Releases</a>. A checksum checks file integrity. It cannot verify publisher identity.</p>
           <pre><code>&amp; {
-  $file = "<span data-z-name>zcode-acp-0.1.3-win32-x64-Setup.exe</span>"
+  $file = "<span data-z-name>zcode-acp-0.1.4-win32-x64-Setup.exe</span>"
   $expected = (Get-Content -LiteralPath "$file.sha256" -Raw -ErrorAction Stop).Trim().Split(" ")[0]
   $actual = (Get-FileHash -LiteralPath $file -Algorithm SHA256 -ErrorAction Stop).Hash
   if ($expected -notmatch '^[0-9a-f]{64}$' -or $actual -ne $expected) {
@@ -186,7 +186,7 @@
           <p>Stop on any error. These commands only check the file.</p>
         </details>
         <details><summary>Prefer a manual installation?</summary>
-          <p>Get the <a data-z-file="zip" href="https://github.com/ExtraHighEffort-Labs/zcode-acp/releases/latest">Windows x64 ZIP</a> and <a data-z-file="zipSum" href="https://github.com/ExtraHighEffort-Labs/zcode-acp/releases/latest">ZIP SHA-256</a>. Verify the ZIP using its own filename, extract it, then run <code>node.exe .\install.mjs stable</code> inside the extracted version folder. Copy the printed command and argument.</p>
+          <p>Get the <a data-z-file="zip" href="https://github.com/ExtraHighEffort-Labs/zcode-acp/releases/latest">Windows x64 ZIP</a> and <a data-z-file="zipSum" href="https://github.com/ExtraHighEffort-Labs/zcode-acp/releases/latest">ZIP SHA-256</a>. The manual ZIP requires <a href="https://nodejs.org/en/download">Node.js 24+ x64</a>. Verify the ZIP using its own filename, extract it, then run <code>node.exe .\install.mjs stable</code> inside the extracted version folder. Copy the printed command and argument.</p>
           <p>GitHub’s automatic source archives contain distribution docs and notices. The compiled adapter ships in the versioned Windows assets.</p>
         </details>
         <a href="https://github.com/ExtraHighEffort-Labs/zcode-acp/releases/latest">See all files on GitHub ↗</a></div>
@@ -194,12 +194,14 @@
       <div class="step">
         <h3>Choose Stable</h3>
         <div><p>Run the verified Setup file. Check the three status rows, choose <strong>Stable</strong>, then select <strong>Install ZCode ACP</strong>. Verify online is optional and contacts Z.ai. Automatic updates start off on a fresh installation. Check the switch for the channel you selected.</p>
-        <p>Leave the last screen open for its two Copy buttons. Development keeps a separate history but shares the same account and allowance.</p></div>
+        <p>Leave the final screen open. It shows a <strong>Command</strong> and, for a separate Node.js installation, one <strong>Argument</strong>.</p></div>
       </div>
       <div class="step">
         <h3>Connect T3 Code</h3>
         <div><p>Open <strong>Settings → Providers → Add provider → Show more → Local ACP command</strong>.</p>
-        <p>Paste <strong>Command</strong> into <strong>Executable</strong>. Under <strong>Arguments</strong>, select <strong>Add argument</strong> and paste the entire <strong>Argument</strong> as one value, even with spaces. Leave Variables (environment) empty.</p>
+        <p>Paste <strong>Command</strong> into <strong>Executable</strong>. Leave <strong>Variables</strong> empty.</p>
+        <p><strong>Only a Command?</strong> For <code>zcode-acp.exe</code>, leave <strong>Arguments</strong> empty.</p>
+        <p><strong>Command and Argument?</strong> For <code>node.exe</code>, choose <strong>Add argument</strong>. Paste the full path to <code>launch.mjs</code> in one row, including spaces, without quotes.</p>
         <p>Choose Next, label it <strong>ZCode ACP</strong>, then Add instance. <a href="https://github.com/pingdotgg/t3code/blob/main/docs/user/providers-acp.md">T3 provider guide ↗</a></p></div>
       </div>
       <div class="step">
@@ -209,29 +211,40 @@
     </section>
     <section class="pair compat" id="compatibility">
       <div class="text"><h2>Will it <em>work?</em></h2>
-        <p><strong>Tested on Windows x64.</strong> Use Node.js 24 or later. ZCode ACP supports ACP v1 and v2 preview initialization. The controls available in other ACP editors depend on the client.</p>
+        <p><strong>Windows x64.</strong> Advanced controls require the exact verified CLI bundled with ZCode Desktop 4.2.0. Desktop 4.2.1 is unverified. Run <code>/compatibility</code> to check your build.</p>
+        <p><strong>Before updating Desktop</strong>, open a conversation with v0.1.4 on the verified build and leave it open for about a minute. The adapter saves a private copy of the runtime so you can keep advanced controls after an update.</p>
+        <p>Allow just over 1 GB of free space. Each plan and channel keeps its own copy of about 140 MB. <a href="https://github.com/ExtraHighEffort-Labs/zcode-acp#compatibility">Manage saved runtimes ↗</a></p>
         <p><strong>Models.</strong> GLM-5.4, GLM-5.3 and GLM-5.3-Flash appear only if present in the approved Desktop catalog. Manual selection is the default. Optional routing can choose among available models.</p>
-        <p><strong>Limited mode.</strong> The exact Desktop CLI build matters. On an unverified build, advanced worker controls, automatic verification and replay protection are unavailable. A mismatched catalog or account can block startup.</p>
+        <p><strong>Limited mode.</strong> Without a verified runtime, advanced worker controls, automatic checks and replay protection are unavailable. An unknown catalog can block startup. A saved runtime can’t open a conversation database upgraded by a newer version.</p>
       </div>
-      <figure><img class="shot" src="setup.png" alt="Setup showing the Node.js, Desktop and account checks with Stable selected" width="648" height="644" loading="lazy"/>
-        <figcaption>Windows Setup · v0.1.3 · Test profile</figcaption>
+      <figure><img class="shot" src="setup.png" alt="ZCode ACP Setup using the runtime included in ZCode Desktop, with Stable selected" width="648" height="644" loading="lazy"/>
+        <figcaption>Windows Setup · v0.1.4 · Test profile, bundled runtime</figcaption>
       </figure>
     </section>
     <section class="pair faq tour" id="faq">
       <div class="text"><h2>A few <em>details.</em></h2><p>Stuck? Start with the local checks. Review anything you share publicly. <a href="https://github.com/ExtraHighEffort-Labs/zcode-acp/security/advisories/new">Report security issues privately</a>.</p>
         <a href="https://github.com/ExtraHighEffort-Labs/zcode-acp/issues/new/choose">Report a problem ↗</a></div>
       <div>
-        <details open><summary>What counts toward my limit?</summary>
+        <details><summary>What counts toward my limit?</summary>
         <p>The adapter’s local budget counts model authorizations, including retries, worker calls and context compaction. Z.ai calculates your actual allowance separately. <code>/quota</code> contacts Z.ai. There is no pay-as-you-go API key fallback.</p></details>
+        <details><summary>What changed on a fresh install?</summary>
+        <p>v0.1.4 fixes catalog detection, recognizes first-time Z.ai sign-ins on Desktop 4.2 and restores bundled plugins. ZCode starts loading when you open a conversation, so it can get ready while you type. An idle conversation can use about 0.4 GB of memory. Plugins can use more.</p></details>
         <details><summary>Setup failed or a model is missing</summary>
-        <p>Choose a 64-bit Node 24+ executable, check the Desktop account and individual plan, then use Check again. Restart the provider after a Desktop update. Run <code>/compatibility</code> and <code>/diagnose</code>. Leave Variables empty. If T3 shows Needs attention, check that Desktop is installed and signed in, then refresh the provider. Restart T3 Code if the warning persists. If v0.1.2 reports a restore on first install, check Desktop and retry. If that updater cannot extract to a temporary path containing non-English characters, install the new Setup manually for the same channel. There is no previous build to restore on a fresh profile.</p></details>
+        <p>Check your Desktop sign-in and individual plan, then choose <strong>Check again</strong>. If Desktop can’t supply a runtime, install Node.js 24+ x64. After a Desktop update, restart the provider and run <code>/compatibility</code> and <code>/diagnose</code>. <a href="https://github.com/ExtraHighEffort-Labs/zcode-acp/blob/prod/HELP.md">Setup help ↗</a></p></details>
         <details><summary>What if a task disconnects?</summary>
         <p>Use <code>/recover</code> to find interrupted commands and saved checkpoints. Review <code>/journal</code> and <code>/changes</code> before retrying. An interrupted command may already have run. Restoring eligible files requires your confirmation.</p></details>
-        <details><summary>How do updates and rollback work?</summary>
-        <p>Opt in for a background check at startup at most daily. The launcher verifies downloads and tests startup. If a new launcher fails its startup check, the prior selection stays available. Restart the provider after updating. From v0.1.2, use the installed launcher in PowerShell.</p>
-        <pre><code>$app = "$HOME\.zcode-acp\installs\stable\launch.mjs"
-node.exe $app --check-update</code></pre>
-        <p>Replace <code>--check-update</code> with <code>--update</code>, <code>--auto-update off</code> or <code>--rollback</code> as needed. Rollback needs a previous build, pauses updates and leaves your data in place. Upgrade v0.1.1 manually once.</p></details>
+        <details id="updates" open><summary>How do updates and rollback work?</summary>
+        <p>Run the verified installer in your current channel or use the launcher’s <code>--update</code> option. Restart the provider. Keep the same T3 Code command. Automatic updates are opt-in.</p>
+        <p>To check for a Stable update in PowerShell, use the command that matches your installation.</p>
+        <p><strong>Desktop runtime</strong></p>
+        <pre><code>&amp; "$HOME\.zcode-acp\installs\stable\zcode-acp.exe" --check-update</code></pre>
+        <p><strong>Separate Node.js</strong></p>
+        <pre><code>node.exe "$HOME\.zcode-acp\installs\stable\launch.mjs" --check-update</code></pre>
+        <p>Replace <code>--check-update</code> with <code>--rollback</code> to restore a previous build in that channel. This pauses updates and leaves your data in place. Earlier versions need Node.js 24+ and lack BigModel support. <a href="https://github.com/ExtraHighEffort-Labs/zcode-acp#updates-and-rollback">Full update guide ↗</a></p></details>
+        <details><summary>Can I use a BigModel plan?</summary>
+        <p>The BigModel Individual Coding Plan is a preview without live-account verification. Setup checks Z.ai only. Add BigModel as a separate provider with <code>--plan=bigmodel</code>. It uses the matching Desktop sign-in and sends prompts and code to <code>open.bigmodel.cn</code>. <a href="https://github.com/ExtraHighEffort-Labs/zcode-acp#bigmodel-preview">Read the preview instructions ↗</a></p></details>
+        <details><summary>Which editors can connect?</summary>
+        <p>Use T3 Code locally on the same PC. ZCode ACP supports ACP v1 and v2 preview initialization. Other editors may expose different controls.</p></details>
         <details><summary>What stays on my PC?</summary>
         <p>Stable stores settings, logs and session history under <code>~/.zcode-acp/individual</code>. Project memory is opt-in. Applying notes to prompts needs the verified runtime. Run <code>/support preview</code> to inspect a local report and <code>/support</code> to save it. Remove private details before sharing. <a href="https://github.com/ExtraHighEffort-Labs/zcode-acp/blob/prod/SECURITY.md">Privacy guide</a></p></details>
         <details><summary>Who made this?</summary>

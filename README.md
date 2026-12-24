@@ -20,7 +20,7 @@ Website code is licensed under [Apache 2.0](LICENSE). See [notices](NOTICE) and 
 
 ## ZCode ACP
 
-The third project uses the shared case, fonts and coin motion. The homepage and product page share `zcode-acp/release.js`. It validates a GitHub stable tag, repository, filenames, upload status, sizes and SHA-256 metadata before assigning any direct download. Keep the last verified version in the static markup and link to Releases first. Update the exact compatibility language, illustrated setup screen and commands after testing a new version. The budget example uses an in-memory counter only.
+The third project uses the shared case, fonts and coin motion. The homepage and product page share `zcode-acp/release.js`. It validates a GitHub stable tag, repository, filenames, upload status, sizes and SHA-256 metadata before assigning any direct download. Keep the last verified version in the static markup and link to Releases first. Update the exact compatibility language, illustrated setup screen and commands after testing a new version. The budget example uses an in-memory counter only. Test both T3 configurations. With the Desktop runtime, Setup supplies only the executable. With a separate Node.js runtime it also supplies one launcher argument. The manual ZIP still requires Node.js 24+ x64. Check that the EffortKit guide and setup prompt include the ZCode instructions only when selected.
 
 Verify the six-page layout at phone, tablet and wide desktop widths. Test Tab focus, pointer motion, reduced motion and unavailable or malformed release data. Confirm the manual archive and installer each have their own checksum. This project distributes compiled builds separately from its development repository.
 
