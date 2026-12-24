@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffda42">
+  <meta name="description" content="One Windows workspace for your coding agents. Find the chat that needs a decision, inspect the diff and pick up where you left off.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <title>codeQomposer — One workspace for your coding agents</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="canonical" href="https://extrahigheffort-labs.github.io/codeqomposer/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="codeQomposer — Three chats. One needs you.">
+  <meta property="og:description" content="Bring your coding agents into one Windows workspace. Answer questions, review changes and settle finished chats.">
+  <meta property="og:url" content="https://extrahigheffort-labs.github.io/codeqomposer/">
+  <meta property="og:image" content="https://extrahigheffort-labs.github.io/codeqomposer/social.png">
+  <meta property="og:image:alt" content="Effort the Conductor directs three chat windows with a baton. Three chats. One needs you.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="page.css">
+  <script src="conductor.js" defer></script>
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="6" d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"/></svg>ExtraHighEffort Labs</a>
+    <nav aria-label="Main"><a href="#demo">Try it</a><a href="#start">First project</a><a href="#questions">FAQ</a><a class="github" href="#beta">Windows beta ↓</a></nav>
+  </header>
+  <main id="main">
+    <section class="opening" aria-labelledby="title">
+      <div class="pitch">
+        <div class="product"><img src="mark.svg" width="38" height="38" alt="">codeQomposer <span class="version">0.0.034b beta</span></div>
+        <h1 id="title">Three chats.<br>One <em>needs you.</em></h1>
+        <p>Bring your coding agents into one Windows workspace. See which chat is waiting on you, answer it and review the changes right there.</p>
+        <div class="actions"><a href="#demo" class="button">Try the demo <span aria-hidden="true">↓</span></a><a href="#beta">Get the beta</a></div>
+        <small>Windows x64 · Bring your own agent account</small>
+      </div>
+      <div class="stage">
+        <img src="effort.png" width="1680" height="1140" alt="Effort in a pink bow tie, conducting three floating chat windows with a baton.">
+        <canvas width="1680" height="1140" data-conductor aria-hidden="true"></canvas>
+        <button type="button" data-motion hidden>Pause motion</button>
+      </div>
+    </section>
+    <div class="credit">An independent, unofficial fork of <a href="https://github.com/pingdotgg/t3code">T3 Code</a>. No affiliation with or endorsement by T3 Tools, Inc.</div>
+    <section id="demo" class="demo" aria-labelledby="demo-title">
+      <div class="demo-copy">
+        <span class="small-label">Interactive example</span>
+        <h2 id="demo-title">Who’s <em>waiting?</em></h2>
+        <p>You’ve got a rehearsal timer, a ticket page and a playlist in progress. One agent has a question.</p>
+        <p id="cue">Choose <strong>Needs you</strong> to find it.</p>
+        <small>Illustrated workflow · Sample projects.<br> No account, file changes or model calls.</small>
+      </div>
+      <div class="screen" id="screen">
+        <div class="chrome"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><strong>Conversations</strong><button id="reset" hidden>Restart ↺</button></div>
+        <div id="filters" hidden>
+          <button data-filter="all" aria-pressed="true">All <span>3</span></button>
+          <button data-filter="ask" aria-pressed="false">Needs you <span>1</span></button>
+          <button data-filter="work" aria-pressed="false">Working <span>2</span></button>
+        </div>
+        <div id="view">
+          <p>Open <strong>Conversations → Needs you</strong>. Choose the Setlist thread and tell the agent to stop the timer at zero.</p>
+          <p>In <strong>Changes</strong>, check that <code>Math.max(0, seconds - 1)</code> keeps the countdown from going negative. Settle the thread when you’re done.</p>
+        </div>
+        <div id="state" role="status" aria-live="polite">Example only. Turn on JavaScript to try it.</div>
+      </div>
+    </section>
+    <section class="tools" aria-label="What you can do">
+      <article><span class="mark" aria-hidden="true">&gt;_</span><h3>Bring your agents</h3><p>Use Codex or Claude Code with your own CLI and sign-in. Choose the agent and permission mode for each conversation.</p></article>
+      <article><span class="mark" aria-hidden="true">±</span><h3>Check the work</h3><p>Open the diff, files, preview or terminal beside the chat. Select a line and send feedback while the change is in front of you.</p></article>
+      <article><span class="mark" aria-hidden="true">✓</span><h3>Clear the list</h3><p>Settle finished conversations. Choose <strong>Show settled</strong> in History to find one again, then <strong>Unsettle</strong> to pick up where you left off.</p></article>
+    </section>
+    <section class="beta" id="beta" aria-labelledby="beta-title">
+      <div><div class="product"><img src="mark.svg" alt="" width="35" height="35">codeQomposer</div><h2 id="beta-title">Windows <em>beta.</em></h2>
+      <p>Windows 10 or 11, x64 only. Bring Git and a signed-in coding agent. Your provider’s fees and usage limits apply.</p></div>
+      <div class="access">
+        <!-- RELEASE START -->
+        <h3>0.0.034b · Public beta</h3>
+        <p>Choose the x64 Setup file on GitHub. It’s unsigned, so Windows may warn you about an unknown publisher. Check the SHA-256 before you run it.</p>
+        <a class="button" href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/tag/v0.0.34-myharness-b">Get the Windows beta <span aria-hidden="true">↗</span></a>
+        <p><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/download/v0.0.34-myharness-b/codeQomposer-Setup-0.0.34-myharness-b-x64.exe">Setup.exe · 196 MiB</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.0.34-myharness-b/TESTING.md">Tester guide</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer">Source code</a></p>
+        <details><summary>Verify the installer</summary>
+          <p>Put the installer and <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/download/v0.0.34-myharness-b/SHA256SUMS.txt">SHA256SUMS.txt</a> in one folder. Open PowerShell there.</p>
+          <pre><code>Get-FileHash -Algorithm SHA256 .\codeQomposer-Setup-0.0.34-myharness-b-x64.exe
+Get-Content .\SHA256SUMS.txt</code></pre>
+          <p>Compare the installer’s hash with its line in the checksum file and the value below. Stop if they differ.</p>
+          <code class="digest">11769f91356c0ee235d9f2f58adf5a7f9f635618e87aa09dd0bb4eec9a8de759</code>
+          <p>A match confirms the file contents. Windows still can’t verify the publisher. Follow your organization’s software policy.</p>
+        </details>
+        <!-- RELEASE END -->
+      </div>
+    </section>
+    <section id="start" aria-labelledby="first">
+      <div class="start-head">
+        <h2 id="first">Your first <em>five minutes.</em></h2>
+        <p>Try a real fix on a throwaway project. The <a href="setlist.zip" download>Setlist starter ZIP</a> contains plain JavaScript, a timer and one failing test. No dependencies. Use Node.js 22 or newer for this exercise.</p>
+      </div>
+      <ol class="steps">
+        <li><h3>Start small</h3><p>Extract the ZIP. Open PowerShell inside the Setlist folder. Save the original files in Git, then run the tests. One failure is deliberate.</p><details class="baseline"><summary>Show commands</summary><pre><code>git init
+git add index.html timer.js timer.test.js README.md
+git -c user.name=Tester -c user.email=tester@example.invalid commit -m "Start Setlist"
+node --test</code></pre></details></li>
+        <li><h3>Ask first</h3><p>In the beta, open that folder and choose <strong>New chat</strong>. Pick a signed-in agent and select <strong>Supervised</strong> before sending anything. The default may be Full access. A real agent can use your allowance.</p></li>
+        <li><h3>Review one line</h3><p>Use the prompt below. Check the proposed edits and commands before approving. Run <code>node&nbsp;--test</code> again and open <strong>Changes</strong>. Only <code>timer.js</code> should change.</p></li>
+      </ol>
+      <div class="example">
+        <p id="example-text">The countdown can go below zero. Show me why and wait for my approval. Then fix only timer.js so the timer stops at zero. Leave the tests unchanged.</p>
+        <button id="copy" hidden>Copy prompt</button>
+        <span role="status" id="copied"></span>
+      </div>
+    </section>
+    <section id="questions" class="answers" aria-labelledby="faq-title">
+      <h2 id="faq-title">Before <em>you start.</em></h2>
+      <div>
+        <details><summary>Why does Windows say myHarness Preview?</summary><p>The installer keeps the old name in its file details and installation folder. Open <strong>codeQomposer</strong> from Start after installation. If you used an earlier preview, quit it and back up your projects and profile first. See the <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.0.34-myharness-b/docs/user/install.md">install guide</a>.</p></details>
+        <details><summary>Which download do I need?</summary><p>Use the Windows x64 Setup file to install the app. GitHub’s source archives include the app’s source code. The separate LGPL archive contains library sources. This beta has no Mac, Linux or phone app.</p></details>
+        <details><summary>Is this part of EffortKit?</summary><p>codeQomposer is a separate desktop workspace. The <a href="../effortkit/">four EffortKit tools</a> are optional and install separately.</p></details>
+        <details><summary>Does it include model access?</summary><p>No. Bring your own agent sign-in or provider account. Model availability, costs and usage limits depend on the provider.</p></details>
+        <details><summary>Where do my prompts and files go?</summary><p>Your project stays on your computer. A connected agent may send prompts, file contents and tool output to its provider. Use a disposable project first and keep secrets out of it.</p></details>
+        <details><summary>Can I work on two changes at once?</summary><p>Yes. Choose <strong>New worktree</strong> when tasks need separate Git branches and working folders. Chats in a shared checkout can edit the same files.</p></details>
+        <details><summary>How can I help test?</summary><p>Tell us the first step that confused you. Note the Windows and app versions, agent, expected result and what you saw. Leave out prompts, private paths, account details, keys and raw logs.</p><p><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/issues/new/choose">Give beta feedback</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/security/advisories/new">Report privately</a></p></details>
+      </div>
+    </section>
+  </main>
+  <footer><a href="../">← ExtraHighEffort Labs</a><a href="#main">Back to top ↑</a><div class="socials"><a href="https://x.com/ExtraHighEffort" aria-label="ExtraHighEffort on X"><img src="../x.svg" width="34" height="34" alt=""></a><a href="https://www.instagram.com/extrahigheffort/" aria-label="ExtraHighEffort on Instagram"><img src="../instagram.svg" width="34" height="34" alt=""></a></div></footer>
+</body></html>

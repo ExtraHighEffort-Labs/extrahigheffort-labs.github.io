@@ -1,16 +1,18 @@
 # ExtraHighEffort Labs website
 
-The [Labs home page](https://extrahigheffort-labs.github.io/), [myBurnRate](myburnrate/), [DeepSeek Harness ACP](deepseek-harness-acp/), [ZCode ACP](zcode-acp/), [CostWire](costwire/) and [EffortKit](effortkit/) share static HTML, CSS and a small amount of JavaScript. GitHub Pages publishes the root of `main`. There is no build step.
+The [Labs home page](https://extrahigheffort-labs.github.io/), [codeQomposer](codeqomposer/), [myBurnRate](myburnrate/), [DeepSeek Harness ACP](deepseek-harness-acp/), [ZCode ACP](zcode-acp/), [CostWire](costwire/) and [EffortKit](effortkit/) share static HTML, CSS and a small amount of JavaScript. GitHub Pages publishes the root of `main`. There is no build step.
 
 The home page and myBurnRate page check GitHub for the latest stable myBurnRate version. The myBurnRate page links to [GitHub Releases](https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest) by default. When the GitHub API confirms a stable release with the expected filenames and signatures, the links point straight to the installer and wheel. The page does not run downloads. The forecast uses sample data and runs locally.
 
 The DeepSeek review example runs entirely in the page. The buttons simulate decisions and never start a process. The stable commands and agent setup follow v0.0.104. ACP v2 remains a protocol preview. The steering, branching and usage examples depend on client support. The setup page copies commands only on request.
 
+codeQomposer is a standalone Windows x64 beta. The conversation example runs locally with sample data. Its Setlist ZIP contains a deliberate failing test. The 0.0.034b page links to the [tagged public beta](https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/tag/v0.0.34-myharness-b). Verify the exact installer against the published checksum and the build team’s digest before changing both version labels. Retest the timer and its ZIP whenever the tester guide changes.
+
 ## Updating the site
 
 - Keep the version labels on the project cards and product pages in sync for offline visitors. The DeepSeek label and release notes link follow the version in the install commands.
 - When updating the adapter, compare both install commands with the [published quick start](https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp#quick-start). Check the package name, tag and exact archive filename.
-- Check Effort’s shared case, keyboard focus and reduced motion on all six pages.
+- Check Effort’s shared case, keyboard focus and reduced motion on all seven pages.
 - Keep the default links usable with scripts disabled. Test direct downloads, an unavailable API and an unexpected asset name.
 - Check the narrow layout, keyboard navigation and the forecast at both ends of the slider.
 - Use only synthetic data in product images. The myBurnRate mark, social preview and mini monitor come from its [documentation assets](https://github.com/ExtraHighEffort-Labs/myBurnRate/tree/prod/docs/images). `native-desktop.png` is made for this site: `products.css` crops two 880 × 1280 windows at (40, 40) and (960, 40).
@@ -22,7 +24,7 @@ Website code is licensed under [Apache 2.0](LICENSE). See [notices](NOTICE) and 
 
 The third project uses the shared case, fonts and coin motion. The homepage and product page share `zcode-acp/release.js`. It validates a GitHub stable tag, repository, filenames, upload status, sizes and SHA-256 metadata before assigning any direct download. Keep the last verified version in the static markup and link to Releases first. Update the exact compatibility language, illustrated setup screen and commands after testing a new version. The budget example uses an in-memory counter only. Test both T3 configurations. With the Desktop runtime, Setup supplies only the executable. With a separate Node.js runtime it also supplies one launcher argument. The manual ZIP still requires Node.js 24+ x64. Check that the EffortKit guide and setup prompt include the ZCode instructions only when selected.
 
-Verify the six-page layout at phone, tablet and wide desktop widths. Test Tab focus, pointer motion, reduced motion and unavailable or malformed release data. Confirm the manual archive and installer each have their own checksum. This project distributes compiled builds separately from its development repository.
+Verify the seven-page layout at phone, tablet and wide desktop widths. Test Tab focus, pointer motion, reduced motion and unavailable or malformed release data. Confirm the manual archive and installer each have their own checksum. This project distributes compiled builds separately from its development repository.
 
 ## CostWire and EffortKit
 
