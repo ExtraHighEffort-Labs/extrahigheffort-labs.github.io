@@ -32,6 +32,10 @@ save.addEventListener('click', () => {
     const link = step.querySelector('a');
     const url = new URL(link.getAttribute('href'), document.querySelector('link[rel="canonical"]').href);
     guide.push('', link.textContent.replace(' →', ''), step.querySelector('span').textContent, url.href);
+    if (step.id === 'z') {
+      url.hash = 'compatibility';
+      guide.push('Check Desktop compatibility before updating', url.href);
+    }
     if (step.id === 'deep') {
       url.hash = 'interactive';
       guide.push('Steering, branching and usage', url.href);
