@@ -82,9 +82,9 @@ function negative(value) {
   }
 }
 
-function linesOf(row, source, item) {
+function linesOf(row, source, item, used) {
   const line = { day: row.day, source, item, unit: row.currency };
-  return [{ ...line, amount: row.cost_subtotal }, { ...line, kind: 'discount', amount: negative(row.cost_discount) }];
+  return [{ ...line, amount: row.cost_subtotal, ...used }, { ...line, kind: 'discount', amount: negative(row.cost_discount) }];
 }
 
 export default defineProvider({
@@ -120,7 +120,7 @@ export default defineProvider({
     name: 'invoiced', label: 'fal bills this account by invoice', env: 'FAL_INVOICED', kind: 'switch',
     help: 'Then credits can be zero without anything stopping, so it is no alarm.',
   }],
-  can: { spend: 'reported', splitBy: ['API key', 'model', 'app'], balance: true, quota: false, historyDays: 400, identity: true },
+  can: { spend: 'reported', splitBy: ['API key', 'model', 'app'], counts: ['seconds'], balance: true, quota: false, historyDays: 400, identity: true },
   limits: [
     'fal calls these figures an estimate that may still change once it is invoiced. Taxes are only on the invoice.',
     'Dedicated GPU instances (fal Compute) are not in these reports.',
@@ -184,12 +184,13 @@ export default defineProvider({
     for (const row of parts.flatMap(({ answer }) => answer.models.rows)) {
       const source = callerOf(row);
       if (source) sources.push(source);
-      entries.push(...linesOf(row, source, row.endpoint_id));
+      entries.push(...linesOf(row, source, row.endpoint_id)); // no quantity: one model can have several prices
     }
     for (const row of parts.flatMap(({ answer }) => answer.apps?.rows ?? [])) {
       const source = row.app ? { kind: 'app', id: row.app, name: row.app } : null;
       if (source) sources.push({ ...source, environment: ENVIRONMENTS.has(row.environment) ? row.environment : undefined });
-      entries.push(...linesOf(row, source, `Serverless ${row.machine_type}${row.is_surge ? ', surge price' : ''}`));
+      const used = row.unit === 'second' ? { quantity: row.quantity, measure: 'seconds' } : {}; // the only unit fal documents here
+      entries.push(...linesOf(row, source, `Serverless ${row.machine_type}${row.is_surge ? ', surge price' : ''}`, used));
     }
 
     const inPart = (reason) => ({ from, to }) => ({ from, to, state: 'partial', reason });

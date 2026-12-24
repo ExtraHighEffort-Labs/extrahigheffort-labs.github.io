@@ -4,7 +4,7 @@
 // know about projects or credits, and never decides what a missing number means: it hands over
 // what the provider said, says which days that covers, and lists what it could not read.
 
-import { abs, AmountError, LARGEST, parseAmount, parseDetailed } from '../engine/money.mjs';
+import { abs, AmountError, LARGEST, ONE, parseAmount, parseDetailed } from '../engine/money.mjs';
 import { isDay, isMoment } from '../engine/days.mjs';
 import { readUnit } from '../engine/units.mjs';
 
@@ -117,6 +117,8 @@ import { readUnit } from '../engine/units.mjs';
  * @property {'usage'|'fee'|'purchase'|'tax'|'discount'|'credit'|'refund'|'adjustment'|'memo'} [kind]
  *   fee: charged once a period, like a plan or a seat. purchase: charged once and not again
  * @property {'reported'|'allocated'|'estimated'} [class]
+ * @property {string|number} [quantity]   how much was used, when the provider says it for exactly this charge
+ * @property {string} [measure]   what `quantity` counts, in the plural: 'tokens', 'requests', 'GB hours'. The two belong together
  * @property {Basis} [basis]
  *
  * @typedef {object} Basis    how an amount was worked out, when the provider did not state it
@@ -262,12 +264,26 @@ export function readResult(result, { range, billing = 'prepaid' }) {
     }
   };
 
+  // How much was used is a help, not a charge. One that cannot be read is unknown, and the amount still counts.
+  const quantityOf = ({ quantity, measure }) => {
+    const name = typeof measure === 'string' ? measure.trim().slice(0, 40) : '';
+    if (!name || quantity === undefined || quantity === null || quantity === '') return null;
+    try {
+      const { amount } = parseDetailed(quantity);
+      return amount >= 0n ? { quantity: amount, measure: name } : null;
+    } catch (err) {
+      if (!(err instanceof AmountError)) throw err;
+      return null;
+    }
+  };
+
   const keeps = result.keeps ?? [];
   if (!keeps.every((kind) => KINDS.has(kind))) throw new TypeError(`Adapter wants to keep an unknown kind: ${keeps.join(', ')}`);
   const none = [];
 
   // Lines that share a day, source, item, unit, kind and class are one line of the ledger.
   const entries = new Map();
+  const free = []; // what was used and cost nothing: it counts toward what the rest of the same line used
   for (const e of result.entries ?? []) {
     if (!isDay(e?.day)) {
       reject('entry', 'has no readable date', e);
@@ -290,20 +306,33 @@ export function readResult(result, { range, billing = 'prepaid' }) {
       continue;
     }
     const item = String(e.item ?? '').trim() || 'Usage';
+    const used = quantityOf(e);
+    const keyOf = (source) => [e.day, source.kind, source.ref, item, unit, kind, cls].join('\n');
     if (parsed.amount === 0n) {
+      if (used) free.push([keyOf(e.source ? { kind: e.source.kind, ref: String(e.source.id) } : PLACEHOLDER), used]);
       if (keeps.includes(kind)) none.push({ day: e.day, source: e.source ? { kind: e.source.kind, ref: String(e.source.id) } : PLACEHOLDER, item });
       continue;
     }
     const source = sourceOf(e.source);
-    const key = [e.day, source.kind, source.ref, item, unit, kind, cls].join('\n');
+    const key = keyOf(source);
     const known = entries.get(key);
     if (known) {
       known.amount += parsed.amount;
+      known.used = addUsed(known.used, used);
       known.raw = null;
       if (e.basis && known.basis && !sameBasis(e.basis, known.basis)) known.basis = { ...known.basis, merged: (known.basis.merged ?? 1) + 1 };
     } else {
-      entries.set(key, { day: e.day, source, item, unit, amount: parsed.amount, kind, class: cls, raw: parsed.exact || typeof e.amount === 'bigint' ? null : String(e.amount), basis: e.basis ?? null });
+      entries.set(key, { day: e.day, source, item, unit, amount: parsed.amount, kind, class: cls, raw: parsed.exact || typeof e.amount === 'bigint' ? null : String(e.amount), basis: e.basis ?? null, used });
     }
+  }
+  for (const [key, used] of free) {
+    const known = entries.get(key);
+    if (known) known.used = addUsed(known.used, used);
+  }
+  for (const e of entries.values()) {
+    const { used } = e;
+    delete e.used;
+    Object.assign(e, storable(used));
   }
   dropTooLarge('entry', entries);
 
@@ -389,5 +418,26 @@ export function readResult(result, { range, billing = 'prepaid' }) {
     range,
   };
 }
+
+/**
+ * Whether an amount is its quantity times the price of a unit, to a thousandth. It is not when one of
+ * them was rounded or a discount was taken off, and a price worked out from the two would then be
+ * another one every day.
+ */
+export function isPriced({ quantity, price, amount }) {
+  try {
+    const [exact, billed] = [parseAmount(quantity) * parseAmount(price), parseAmount(amount) * ONE];
+    return abs(billed - exact) * 1000n <= abs(billed);
+  } catch (err) {
+    if (!(err instanceof AmountError)) throw err;
+    return false;
+  }
+}
+
+/** What two charges of one line used together, or null when that is not known of both. */
+export const addUsed = (a, b) => (a && b && a.measure === b.measure ? { quantity: a.quantity + b.quantity, measure: a.measure } : null);
+
+/** A quantity as it is stored. Nothing for a charge says nothing about its price, and one that is too large has no place. */
+export const storable = (used) => (used && used.quantity > 0n && used.quantity <= LARGEST ? { quantity: used.quantity, measure: used.measure } : { quantity: null, measure: null });
 
 const sameBasis = (a, b) => JSON.stringify(a) === JSON.stringify(b);

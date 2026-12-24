@@ -1,7 +1,7 @@
 // One line of a bill, explained: what it is, where it was read, how it was worked out, whose it
 // is, and what is not certain about it.
 import { useApp } from '../lib/app.js';
-import { ago, count, isZero, longDay, moment, money, percent, plain, shortDay, weekDay } from '../lib/format.js';
+import { ago, count, counted, isZero, longDay, moment, money, percent, plain, shortDay, weekDay } from '../lib/format.js';
 import { useData } from '../lib/hooks.js';
 import { html } from '../lib/html.js';
 import { href } from '../lib/router.js';
@@ -40,6 +40,7 @@ function Story({ r }) {
     <section><h2>Where it comes from</h2><dl class="facts-list">
       <dt>Service</dt><dd><a class="row" href=${href(`/accounts/${r.account.key}`)}><${Mark} provider=${r.provider.id} class="small" />${r.account.name}${r.account.name !== r.provider.name ? html` <span class="quiet">${r.provider.name}</span>` : ''}</a></dd>
       ${r.source.name && html`<dt>${sourceKind ?? 'Source'}</dt><dd>${r.source.name}${r.source.ref && r.source.ref !== r.source.name && html`<small><code>${r.source.ref}</code></small>`}</dd>`}
+      ${r.used && html`<dt>Used</dt><dd>${counted(r.used.quantity, r.used.measure)}<small>as the provider counts it</small></dd>`}
       <dt>How sure</dt><dd>${cls?.name}<small>${cls?.about}</small></dd>
       <dt>Origin</dt><dd>${ORIGIN[r.origin] ?? r.origin}${r.basis?.how && html`<small>${r.basis.how}</small>`}</dd>
       ${r.file && html`<dt>File</dt><dd>${r.file.file || 'Without a name'}<small>${r.file.lines > 1 ? `Line ${r.file.line} and ${count(r.file.lines - 1, 'more line')} that ${r.file.lines === 2 ? 'says' : 'say'} the same, added up` : `Line ${r.file.line}`}</small></dd>`}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Compare subscription fees with estimated API costs, forecast when you’ll hit a limit and track AI coding usage across tools and computers.">
+  <meta name="description" content="Compare AI subscription prices with estimated API costs, forecast limits, set project targets and see what changed across tools and computers.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ffa9d6">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/myburnrate/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="myBurnRate — Is your AI coding plan worth it?">
-  <meta property="og:description" content="Compare subscription fees with estimated API costs, forecast when you’ll hit a limit and track AI coding usage across tools and computers.">
+  <meta property="og:description" content="Compare AI subscription prices with estimated API costs, forecast limits, set project targets and see what changed across tools and computers.">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/myburnrate/">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/myburnrate/social-preview.png">
   <meta property="og:image:width" content="1280">
@@ -41,7 +41,7 @@
   <main id="main">
     <section class="intro" aria-labelledby="title">
       <div class="copy">
-        <div class="name"><img src="mark.svg" width="32" height="32" alt="">myBurnRate <span class="version" data-burnrate-version>v0.6.43</span></div>
+        <div class="name"><img src="mark.svg" width="32" height="32" alt="">myBurnRate <span class="version" data-burnrate-version>v0.6.44</span></div>
         <h1 id="title">Is your AI plan <br><em>worth it?</em></h1>
         <p>See whether your $200 plan covered $500 or $5,000 worth of usage at public API rates. Track AI costs across tools and computers, and see when you’re likely to run out.</p>
         <div class="actions" data-agent-setup="burn">
@@ -116,7 +116,7 @@
     <dl class="product-highlights">
       <div>
         <dt>Compare subscriptions</dt>
-        <dd>Compare each plan’s fee with the estimated API cost of the same work. Simulate dropping a plan to see when you’d lose your backup.</dd>
+        <dd>Compare your fee with the estimated API cost of the same work. Try another monthly price without changing your plan or assuming its limits.</dd>
       </div>
       <div>
         <dt>Stay ahead of limits</dt>
@@ -166,9 +166,10 @@
         <p>On Windows, the mini monitor floats above your editor as a small pill. Hover to see the next reset, a backup agent and which other plans are running low.</p>
         <img class="mini" loading="lazy" src="corner-pill.png" alt="Light and dark mini monitors with sample Claude, Codex and OpenCode Go forecasts." width="1720" height="744">
         <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/native-app.md">Desktop guide ↗</a>
-        <h3>How much did each project use?</h3>
-        <p>Compare projects, tools and models at the rates in effect when each request finished. Cache reads and writes have separate prices. Reasoning tokens count once as output.</p>
-        <p>API value is an estimate. Your subscription fee stays separate. A dash means the price is unknown.</p>
+        <h3 id="changes">What changed this month?</h3>
+        <p>See which projects, tools and models moved your estimated API cost. Separate changes in usage from changes in provider rates. Open <strong>What’s included?</strong> to check for missing prices, incomplete counts or offline computers.</p>
+        <p>Set a <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/native-app.md#monthly-usage-target">monthly project target</a> and see where you’re headed. Warnings appear on the computer where you set it. Work continues past the target.</p>
+        <p>API value uses historical rates, including cache costs. Reasoning tokens count once. Your subscription fee stays separate.</p>
         <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/pricing.md#methodology">How pricing works ↗</a>
       </div>
     </section>
@@ -191,9 +192,16 @@
         </div>
         <div class="text">
           <h3>Linux</h3>
-          <p>For now you get a basic window with tokens and API value. Forecasts, backups, Plans and the mini monitor need Windows. It runs in Python 3.12.</p>
+          <p>Python 3.12 gives you a basic window with tokens and estimated API value. Forecasts, plan comparisons, project targets and the mini monitor require Windows.</p>
           <a class="button" href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/install.md#linux">Python setup guide <span aria-hidden="true">↗</span></a>
           <p class="meta">Already set up Python 3.12? <a data-wheel href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest">Get the wheel</a></p>
+        </div>
+      </div>
+      <div class="step">
+        <h3>Updating?</h3>
+        <div class="text">
+          <p>Update your own hub first so <strong>What changed</strong> can include all your computers. In the installed Windows app on v0.6.41 or newer, open <strong>Settings → General → Check for updates</strong>.</p>
+          <p>On v0.6.40 or earlier, run the installer over your copy once. Update portable copies manually. For Python, install the wheel in your existing environment. <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/tag/v0.6.44">Read the v0.6.44 update guide ↗</a></p>
         </div>
       </div>
       <p class="next">Already installed? <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/providers.md#connecting-sources">Connect your first tool</a> or <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/troubleshooting.md">diagnose missing usage</a>.</p>

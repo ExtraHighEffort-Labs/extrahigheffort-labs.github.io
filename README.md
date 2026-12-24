@@ -14,7 +14,7 @@ The DeepSeek review example runs entirely in the page. The buttons simulate deci
 - Keep the default links usable with scripts disabled. Test direct downloads, an unavailable API and an unexpected asset name.
 - Check the narrow layout, keyboard navigation and the forecast at both ends of the slider.
 - Use only synthetic data in product images. The myBurnRate mark, social preview and mini monitor come from its [documentation assets](https://github.com/ExtraHighEffort-Labs/myBurnRate/tree/prod/docs/images). `native-desktop.png` is made for this site: `products.css` crops two 880 × 1280 windows at (40, 40) and (960, 40).
-- Keep links to the existing myBurnRate release location until the migration is complete.
+- Use the Labs myBurnRate release URLs. Check the static version, both signature files and the fallback paths. Keep hub-first and older Windows update instructions in the setup guide.
 
 Website code is licensed under [Apache 2.0](LICENSE). See [notices](NOTICE) and the [Inter license](OFL.txt).
 
@@ -26,6 +26,6 @@ Verify the six-page layout at phone, tablet and wide desktop widths. Test Tab fo
 
 ## CostWire and EffortKit
 
-CostWire links to GitHub releases only. Refresh the synthetic demo from the matching public tag with the demo-site script in the CostWire repository. Check the output in an empty folder before replacing the demo. Keep personal data and the private dashboard out of the site. EffortKit links to each project’s setup instructions. Its selection stays in the current page and never starts a download.
+CostWire links to GitHub releases only. Test the demo links to the Clayframe alert and the two-day comparison against the fixed sample clock. Run the browser comparison in the tagged `scripts/check-demo-site.mjs` when refreshing the demo. Keep the database backup warning in setup prompts that include CostWire. Refresh the synthetic demo from the matching public tag with the demo-site script in the CostWire repository. Check the output in an empty folder before replacing the demo. Keep personal data and the private dashboard out of the site. EffortKit links to each project’s setup instructions. Its selection stays in the current page and never starts a download.
 
 The primary setup action copies a plain-text request for a coding agent. The home prompt asks which tools to install. Each project limits it to its own repository. On EffortKit, check that the prompt follows the selected tools, clears on deselection and supports manual copying when clipboard access is blocked. With scripts disabled the installation links remain available.

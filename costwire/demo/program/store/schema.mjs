@@ -433,6 +433,35 @@ CREATE INDEX import_lines_by_source ON import_lines(source_id);
 CREATE TABLE locks (name TEXT PRIMARY KEY, owner TEXT NOT NULL, expires_at INTEGER NOT NULL) STRICT, WITHOUT ROWID;
 `,
   },
+  {
+    // How much was used, in billionths like the amounts, and what is counted: 'tokens', 'hours'. Both
+    // or neither. Without them nobody said how much it was, which is not the same as nothing.
+    name: 'quantities',
+    sql: `
+ALTER TABLE entries ADD COLUMN quantity INTEGER CHECK (quantity > 0);
+ALTER TABLE entries ADD COLUMN measure TEXT;
+`,
+  },
+  {
+    // 0.1.0 said it knew 90 days of Resend, which keeps 30. What came from there called the others days
+    // without an email (see KEEPS in legacy.mjs). A file may say more about them: countFilesAgain().
+    name: 'resend-history',
+    sql: `
+INSERT INTO meta (key, value)
+SELECT 'count_files', 'resend' WHERE EXISTS (SELECT 1 FROM imports i JOIN accounts a ON a.id = i.account_id WHERE a.provider = 'resend' AND i.kind = 'charges' AND i.undone_at IS NULL);
+DELETE FROM coverage
+WHERE reason IS NOT 'file'
+  AND account_id IN (SELECT id FROM accounts WHERE provider = 'resend')
+  AND checked_at <= (SELECT MAX(at) FROM imports WHERE kind = 'legacy')
+  AND day < date(checked_at, '-29 days')
+  AND NOT EXISTS (
+    SELECT 1 FROM entries e WHERE e.account_id = coverage.account_id AND e.origin <> 'import' AND e.day <= coverage.day
+      AND (e.day = coverage.day OR e.day >= date(coverage.checked_at, '-90 days')));
+UPDATE account_sync
+SET history_from = (SELECT MIN(c.day) FROM coverage c WHERE c.account_id = account_sync.account_id AND c.reason IS NOT 'file')
+WHERE history_from IS NOT NULL AND account_id IN (SELECT id FROM accounts WHERE provider = 'resend');
+`,
+  },
 ];
 
 export const SCHEMA_VERSION = MIGRATIONS.length;

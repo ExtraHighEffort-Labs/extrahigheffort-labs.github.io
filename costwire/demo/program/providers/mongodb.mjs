@@ -8,7 +8,7 @@ import { dayOf, isDay, maxDay, minDay } from '../engine/days.mjs';
 import { AmountError, parseAmount, sum } from '../engine/money.mjs';
 import { mapLimit, ProviderError } from '../sync/http.mjs';
 import { around, extras } from '../sync/parts.mjs';
-import { defineProvider } from './contract.mjs';
+import { defineProvider, isPriced } from './contract.mjs';
 
 const API = 'https://cloud.mongodb.com/api';
 const VERSION = 'application/vnd.atlas.2023-01-01+json';
@@ -126,6 +126,10 @@ const kindOf = (line) => {
   return Date.parse(line.endDate) - Date.parse(line.startDate) > DAY ? 'fee' : 'usage';
 };
 
+// Atlas bills whole cents, so a small amount says little about the price of a unit.
+const isCharged = ({ quantity, unitPriceDollars, totalPriceCents }) => isPriced({ quantity, price: unitPriceDollars, amount: Number(totalPriceCents) / 100 });
+const itemOf = (line) => [line.sku, line.clusterName].filter(Boolean).join(', ');
+
 // A payment that was undone. The same use has to be paid again in another way, so it still costs.
 const UNDONE = new Set(['REFUNDED', 'PENDING_REVERSAL']);
 
@@ -139,13 +143,18 @@ function otherCredit({ statusName, creditsCents, lineItems }) {
 
 /** Everything on an invoice: its lines, the sales tax, and money that came back. */
 function entriesOf(invoice) {
+  // What is on one line of CostWire has a quantity only if that is right for all of it.
+  const lineOf = (line) => [dayIn(line.startDate), line.groupId, itemOf(line)].join('\n');
+  const unclear = new Set(invoice.lineItems.filter((line) => !isCharged(line)).map(lineOf));
+  const isCounted = (line) => kindOf(line) === 'usage' && !/support/i.test(line.sku) && !unclear.has(lineOf(line));
   const entries = invoice.lineItems.map((line) => ({
     day: dayIn(line.startDate),
     source: line.groupId ? { kind: 'project', id: line.groupId, name: line.groupName } : null,
-    item: [line.sku, line.clusterName].filter(Boolean).join(', '),
+    item: itemOf(line),
     amount: dollars(line.totalPriceCents),
     unit: 'USD',
     kind: kindOf(line),
+    ...(isCounted(line) ? { quantity: line.quantity, measure: line.unit } : {}),
   }));
   // While the month runs, the tax still grows with it.
   if (invoice.statusName !== 'PENDING' && invoice.salesTaxCents != null) {
@@ -157,7 +166,7 @@ function entriesOf(invoice) {
   // was dropped says nothing about when it cost something, and Atlas may change that date again.
   if (invoice.statusName === 'FORGIVEN') {
     const known = entries.filter((e) => typeof e.amount === 'bigint');
-    return [...entries, ...known.map((e) => ({ ...e, item: 'Forgiven by MongoDB', kind: 'refund', amount: -e.amount }))];
+    return [...entries, ...known.map((e) => ({ ...e, item: 'Forgiven by MongoDB', kind: 'refund', amount: -e.amount, quantity: null }))];
   }
   const undone = new Set((invoice.payments ?? []).filter((p) => UNDONE.has(p.statusName)).map((p) => p.id));
   const refunds = (invoice.refunds ?? []).map((r) => ({
@@ -200,7 +209,7 @@ export default defineProvider({
     name: 'marketplace', label: 'Atlas is billed through AWS, Google Cloud, Azure or Vercel', env: 'MONGODB_MARKETPLACE', kind: 'switch',
     help: 'Turn this on if that bill is in CostWire too. The cost then counts once, on that bill, and here you still see what each project used.',
   }],
-  can: { spend: 'reported', splitBy: ['project', 'cluster', 'service'], balance: false, quota: false, historyDays: HISTORY, identity: true },
+  can: { spend: 'reported', splitBy: ['project', 'cluster', 'service'], counts: ['units the provider names'], balance: false, quota: false, historyDays: HISTORY, identity: true },
   limits: [
     'Atlas adds most charges the day after. Data transfer, private endpoints and backups can take a few days longer. CostWire adds sales tax once the month is over.',
     'If you pay for Atlas through AWS, Google Cloud, Azure or Vercel, the same cost is on that bill too. If you connect both, turn on the switch above, or it counts twice.',

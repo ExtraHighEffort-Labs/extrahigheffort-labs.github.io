@@ -1,6 +1,6 @@
 // GitHub: the billing usage report of one person or one organization, read a month at a time.
 
-import { defineProvider } from './contract.mjs';
+import { defineProvider, isPriced } from './contract.mjs';
 import { addMonths, isDay, maxDay } from '../engine/days.mjs';
 import { AmountError, parseAmount } from '../engine/money.mjs';
 import { ProviderError } from '../sync/http.mjs';
@@ -109,7 +109,7 @@ export default defineProvider({
     problem: ({ token }) => (/^gh[orsu]_/.test(token) ? 'This token was made for an app or a workflow. Create a personal access token for CostWire instead.' : null),
   },
   options: [{ name: 'org', label: 'Organization', env: 'GITHUB_BILLING_ORG', placeholder: 'harbor-tools', help: 'Leave this empty to read your personal account.' }],
-  can: { spend: 'reported', splitBy: ['repository', 'product'], balance: false, quota: false, historyDays: 730, identity: true },
+  can: { spend: 'reported', splitBy: ['repository', 'product'], counts: ['units the provider names'], balance: false, quota: false, historyDays: 730, identity: true },
   limits: [
     'GitHub reports everything it meters, such as Actions, Packages, Codespaces, Copilot, Models, Git LFS and metered licenses. Fixed plan prices such as GitHub Pro or Copilot Pro, Marketplace apps and taxes are not on its list of metered products.',
     'GitHub does not say how much of your included Actions usage is left. What it covered is shown as a discount, together with free runs in public repositories.',
@@ -159,6 +159,7 @@ export default defineProvider({
 
     const sources = [];
     const entries = [];
+    const unclear = new Set(); // lines with a charge whose quantity does not fit its amount
     for (const part of parts) {
       for (const row of part.answer) {
         const day = String(row.date ?? '').slice(0, 10); // some dates come with a time, always in UTC
@@ -173,9 +174,15 @@ export default defineProvider({
         // A forecast expects a fee again a month later and a discount every day, so a license has
         // both in one amount: what it costs.
         const [cost, discount] = isLicense(row) ? ['fee', 'fee'] : ['usage', 'discount'];
-        entries.push({ ...line, kind: cost, amount: row.grossAmount }, { ...line, kind: discount, amount: negative(row.discountAmount) });
+        // The quantity can be a rounded number while the amount is not, and without its SKU a line can
+        // have several prices.
+        const isClear = row.sku && isPriced({ quantity: row.quantity, price: row.pricePerUnit, amount: row.grossAmount });
+        if (cost === 'usage' && !isClear) unclear.add([day, source?.id, line.item].join('\n'));
+        const used = cost === 'usage' && isClear ? { quantity: row.quantity, measure: row.unitType } : {};
+        entries.push({ ...line, ...used, kind: cost, amount: row.grossAmount }, { ...line, kind: discount, amount: negative(row.discountAmount) });
       }
     }
+    for (const e of entries) if (e.quantity !== undefined && unclear.has([e.day, e.source?.id, e.item].join('\n'))) delete e.quantity;
     return { identity: account.identity, sources, entries, covered: parts.map((p) => ({ from: p.from, to: p.to })), unread, gaps };
   },
 });

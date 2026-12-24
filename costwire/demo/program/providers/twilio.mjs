@@ -81,6 +81,14 @@ async function readUsage(ctx, sid, report, query) {
   return { rows: rows.map((r) => (isUnused(r) ? { ...r, price: '0' } : r)), complete };
 }
 
+const RECORDED = ['recorded-minutes', 'minutes']; // what Twilio answers, and what its documentation says
+
+/**
+ * How many minutes were recorded. Every recorded minute has the same price. Messages and calls do
+ * not: texts are charged by segment and counted by message, and kinds of calls differ in price.
+ */
+const usedOf = (category, r) => (category === 'recordings' && RECORDED.includes(r.usage_unit) && exact(r.price) > 0n ? { quantity: r.usage, measure: 'minutes' } : {});
+
 /** The accounts these credentials open. An API key opens one. */
 async function listAccounts(ctx, gaps) {
   const { accountSid } = ctx.credentials;
@@ -207,7 +215,7 @@ export default defineProvider({
     help: 'Then an empty balance does not stop anything, so it is no alarm. Only matters with the Auth Token.',
   }],
   // The balance takes the Auth Token, which is not the key to ask for, so it is not promised here.
-  can: { spend: 'reported', splitBy: ['subaccount', 'category'], balance: false, quota: false, historyDays: 400, identity: true },
+  can: { spend: 'reported', splitBy: ['subaccount', 'category'], balance: false, quota: false, historyDays: 400, identity: true, counts: ['minutes'] },
   limits: [
     'A restricted key shows what all subaccounts cost together, but not each one. To split them, connect every subaccount with its own key, or use the Auth Token.',
     'A restricted key cannot read the balance: Twilio lists no permission for it.',
@@ -297,6 +305,7 @@ export default defineProvider({
         .map((r) => ({
           day: r.start_date, source, item: ITEMS[category], amount: r.price, unit: r.price_unit,
           kind: exact(r.price) < 0n ? 'adjustment' : FEES.has(category) ? 'fee' : 'usage',
+          ...usedOf(category, r),
         })));
       const all = [...lines, ...restOf(total.rows, lines, { source, item: OTHER }, to)];
       if (all.length) sources.push(source); // one that cost nothing should not turn into an empty app

@@ -69,7 +69,7 @@ function openReport({ http, credentials, now }, { from, to }, { groups, filter }
       const body = JSON.stringify({
         TimePeriod: { Start: from, End: addDays(to, 1) }, // the end is not included
         Granularity: 'DAILY',
-        Metrics: ['UnblendedCost'],
+        Metrics: ['UnblendedCost'], // not UsageQuantity: for a whole service AWS adds up hours and GB
         GroupBy: groups,
         Filter: filter,
         NextPageToken: token,

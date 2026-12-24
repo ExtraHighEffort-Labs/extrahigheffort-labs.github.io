@@ -26,6 +26,7 @@ export function Palette({ onClose }) {
       ['Connect an account', '/accounts/connect'], ['Read a file', '/accounts/import'], ['Add a fixed cost', '/costs?add=1'], ['Add a project', '/projects?add=1'], ['Add a budget', '/budgets?add=1'], ['Add a credit', '/accounts?view=credits&add=1'], ['Add revenue', '/revenue?add=1'],
     ].map(([name, to]) => ({ group: 'Do', name, to, icon: html`<${Icon} name="plus" />` })) : []),
     { group: 'Do', name: 'Assign costs to projects', to: '/projects/assign', icon: html`<${Icon} name="projects" />` },
+    { group: 'Do', name: 'What changed since last month', to: '/spend/changes', icon: html`<${Icon} name="spend" />` },
     { group: 'Do', name: 'Every line of this month', to: address('/spend', { view: 'lines' }), icon: html`<${Icon} name="receipt" />` },
   ], [state.showRevenue, projects, accounts, can]);
 

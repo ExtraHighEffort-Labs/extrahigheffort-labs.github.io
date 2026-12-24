@@ -50,7 +50,9 @@
   .content { --gutter: 1.5rem; --widest: 88rem; }
   .page, .head-row, .tabs { --margins: max(var(--gutter), (100% - var(--widest)) / 2); }
   @media (width < 62rem) { .head { position: static; } }
-  @container content (width < 40rem) { .page, .head, .banner { --gutter: 1rem; } .head .head-row { flex-wrap: wrap; } }
+  @container content (width < 40rem) { .page, .head, .banner { --gutter: 1rem; } .head .head-row { flex-wrap: wrap; } .head .head-end { flex: 0 1 auto; flex-wrap: wrap; } }
+  @container (width < 28rem) { .table.cause th { white-space: normal; } }
+  .compared-to { display: grid; gap: 1rem; }
   @container content (width < 26rem) { .if-room { display: none; } }
   .page { padding: 1.25rem var(--margins) 3rem; display: grid; gap: 1.5rem; align-content: start; }
   main:focus { outline: none; }

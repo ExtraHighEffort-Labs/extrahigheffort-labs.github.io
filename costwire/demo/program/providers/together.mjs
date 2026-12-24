@@ -54,12 +54,14 @@ function itemOf({ product_name: product, pricing_dimensions: dimensions }) {
 /** A line item as ledger lines: the charge, and the free credit that paid for it. */
 function lines(line) {
   const charge = { item: itemOf(line), amount: line.cost, kind: line.type === 'fixed' ? 'fee' : 'usage' };
+  // Together counts in "the product's native unit" and does not name it. The product mostly does.
+  const used = line.type === 'usage' ? { ...charge, quantity: line.quantity, measure: 'units' } : charge;
   // PREPAID and POSTPAID credit is money the organization paid or will pay. Only CREDIT is free.
-  if (line.applied_credit?.type !== 'CREDIT') return [charge];
+  if (line.applied_credit?.type !== 'CREDIT') return [used];
   try {
-    return [charge, { ...charge, kind: 'credit', amount: -parseAmount(line.cost) }];
+    return [used, { ...charge, kind: 'credit', amount: -parseAmount(line.cost) }];
   } catch {
-    return [charge]; // unreadable: the contract rejects the charge itself
+    return [used]; // unreadable: the contract rejects the charge itself
   }
 }
 
@@ -106,7 +108,7 @@ export default defineProvider({
     looksLike: (text) => /^tg[op]_v1_[\w-]{16,}$/.test(text),
     problem: ({ key }) => (/^tgp_v1_/.test(key ?? '') ? WRONG_KEY : null),
   },
-  can: { spend: 'reported', splitBy: ['project', 'product'], balance: false, quota: false, historyDays: HISTORY, identity: true },
+  can: { spend: 'reported', splitBy: ['project', 'product'], counts: ['units'], balance: false, quota: false, historyDays: HISTORY, identity: true },
   limits: [
     'Today is not shown. CostWire reads Together\'s figures per day, and those end yesterday (UTC).',
     'Your credit balance is only on Together\'s website. The API does not return it, so CostWire cannot warn you before it reaches $0, when Together refuses requests.',

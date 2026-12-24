@@ -56,7 +56,7 @@ function Month({ o, main }) {
   return html`<section class="now" aria-label="This month">
     <div class="now-main">
       <${Total} of=${main} />
-      <p class="now-words">${credited ? 'this month, after credits' : 'this month'} <${Compared} compare=${main.compare} unit=${unit} /></p>
+      <p class="now-words">${credited ? 'this month, after credits' : 'this month'} <${Compared} compare=${main.compare} unit=${unit} question=${{}} /></p>
     </div>
     <${Facts} list=${[
       [`Expected by ${shortDay(o.period.to)}`, rough(main.forecast?.net, unit)], credited && ['Before credits', money(main.total.gross, unit)],

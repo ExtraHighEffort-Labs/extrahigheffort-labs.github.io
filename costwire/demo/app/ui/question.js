@@ -17,6 +17,27 @@ export const questionOf = (query) => pick(query, [...PERIOD, ...FILTERS, 'method
 const NOTHING = { period: null, month: null, from: null, to: null, offset: null, line: null };
 const list = (value) => (value === undefined || value === null ? [] : [].concat(value));
 
+/** What a period is compared with: the one before it, a month, or any days. It is `against` in the address, and null here while the days are not known. */
+export function AgainstPicker({ against, period }) {
+  const { query } = useRoute();
+  const { today } = useApp();
+  const [from, setFrom] = useState('');
+  const [to, setTo] = useState('');
+  const months = Array.from({ length: 24 }, (_, i) => addMonths(monthStart(today), -i)).filter((m) => m !== monthStart(period.from));
+  const shown = against ?? period.before ?? period;
+  // What was typed for an earlier choice has nothing to do with the next one.
+  const choose = (close, against) => { setFrom(''); setTo(''); close(); ask({ against }); };
+  return html`<${Menu} class="button edge" align="end" button=${html`<span>${!query.against ? 'The time before' : against ? range(against.from, against.to, { today }) : 'Other days'}</span><${Icon} name="down" size=${12} />`}>${(close) => html`
+    <${Item} close=${close} onClick=${() => choose(close, null)} end=${!query.against && html`<${Icon} name="check" size=${14} />`}>The time before</${Item}>
+    <hr /><div class="period-own">
+      <label class="field"><span class="label">Compare with a month</span><span class="select"><select class="input" value=${/^\d{4}-\d\d$/.test(query.against ?? '') ? query.against : ''} onChange=${(e) => choose(close, e.target.value)}><option value="" disabled>Choose…</option>${months.map((m) => html`<option key=${m} value=${m.slice(0, 7)}>${monthName(m)}</option>`)}</select><${Icon} name="down" size=${14} /></span></label>
+      <form onSubmit=${(e) => { e.preventDefault(); choose(close, `${from || shown.from}..${to || shown.to}`); }}>
+        <label class="field"><span class="label">From</span><input class="input" type="date" max=${to || undefined} value=${from || shown.from} onInput=${(e) => setFrom(e.target.value)} /></label>
+        <label class="field"><span class="label">To</span><input class="input" type="date" min=${from || undefined} value=${to || shown.to} onInput=${(e) => setTo(e.target.value)} /></label>
+        <button class="button edge">Compare</button></form>
+    </div>`}</${Menu}>`;
+}
+
 /** Which days. Arrows go month by month when it is a whole month. */
 export function PeriodPicker({ period, only }) {
   const { query } = useRoute();
@@ -57,7 +78,7 @@ function useChoices(query) {
     return {
       project: ['Project', [...(projects?.projects ?? []).map((p) => ({ id: p.key, name: p.name, icon: html`<${Badge} project=${p} />`, old: p.status !== 'active' })), { id: 'none', name: 'Unassigned', icon: html`<${Badge} />` }]],
       provider: ['Service', [...providers].map(([id, name]) => ({ id, name, icon: html`<${Mark} provider=${id} />` })).sort((a, b) => a.name.localeCompare(b.name))],
-      account: ['Account', (accounts ?? []).map((a) => ({ id: a.uid, name: a.name, icon: html`<${Mark} provider=${a.provider} />`, old: a.status === 'archived' }))],
+      account: ['Account', (accounts ?? []).map((a) => ({ id: a.uid, name: a.name, icon: html`<${Mark} provider=${a.provider} />`, old: a.status === 'archived' })).concat(list(query.account).includes('fixed') ? [{ id: 'fixed', name: 'Fixed costs', icon: html`<${Mark} provider="fixed" />` }] : [])],
       environment: ['Environment', [...choices.environments, { id: 'none', name: 'Not set' }].map((x) => ({ id: x.id, name: x.name }))],
       class: ['How sure', choices.classes.map((x) => ({ id: x.id, name: x.name }))],
       // Lines for information are in no total. They are only ever listed.
@@ -66,7 +87,7 @@ function useChoices(query) {
       expense: ['Fixed cost', (expenses?.expenses ?? []).map((e) => ({ id: e.uid, name: e.name }))],
       unit: ['Counted in', []],
     };
-  }, [projects, accounts, mapping, expenses, choices, lines, query.kind]);
+  }, [projects, accounts, mapping, expenses, choices, lines, query.kind, query.account]);
 }
 
 /** Pick parts of the spend; what is picked stands next to it and can be taken off again. */

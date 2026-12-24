@@ -34,7 +34,7 @@ const plural = (n, one, more = `${one}s`) => `${n} ${n === 1 ? one : more}`;
 export const daysText = (days) => (days < 1 ? 'less than a day' : days < 2 ? 'about a day' : `about ${Math.floor(days)} days`);
 
 /** Everything the rules look at, read once. */
-function situation(app) {
+export function situation(app) {
   const now = app.now();
   const today = dayOf(now);
   const settings = readSettings(app);
@@ -165,7 +165,7 @@ function syncs(s) {
 const WEEKS = 35;
 
 /** Fully known days of an account in that time, newest first. */
-const knownDays = (s, a) => {
+export const knownDays = (s, a) => {
   const out = [];
   for (let i = 1; i <= WEEKS; i++) {
     const day = addDays(s.today, -i);
@@ -200,7 +200,7 @@ function quiet(s) {
 }
 
 /** Usage per project, unit and day over five weeks, before credits, and which days are known for all its accounts. */
-function patterns(s) {
+export function patterns(s) {
   const known = new Map(s.live.map((a) => [a.id, new Set(knownDays(s, a))]));
   const from = addDays(s.today, -WEEKS); // of an account that could not be read for long, the book has older ones too
   const recent = s.book.lately.filter((c) => isMoney(c.unit) && c.kind === 'usage' && c.day >= from);
@@ -234,24 +234,30 @@ const gross = (s) => (s.book.credits.length ? ', before credits' : '');
 
 const scopeOfProject = (book, id) => (id === null ? { project: 'none' } : { project: book.projects.get(id).uid });
 
-function spikes(s, list) {
-  const found = [];
-  for (const x of list) {
-    for (let i = 0; i <= 7; i++) {
-      const day = addDays(s.today, -i);
-      const amount = x.of(day);
-      const before = x.known.filter((d) => d < day && d >= addDays(day, -28)).map(x.of);
-      const hit = standsOut(amount, before, { total: x.total, unit: x.unit, sensitivity: s.settings.alerts.sensitivity });
-      // A day that was not read in full cost at least this much, and that is already too much.
-      if (hit) found.push({ ...x, day, amount, least: i > 0 && !x.known.includes(day), ...hit });
-    }
-  }
-  const out = [];
-  for (const [day, all] of Map.groupBy(found, (f) => f.day)) {
+/** A day of a project next to the four weeks before it: how far it stands out and what it was compared with, or null. */
+export function unusualDay(s, x, day) {
+  const compared = x.known.filter((d) => d < day && d >= addDays(day, -28));
+  const amount = x.of(day);
+  const hit = standsOut(amount, compared.map(x.of), { total: x.total, unit: x.unit, sensitivity: s.settings.alerts.sensitivity });
+  // A day that was not read in full cost at least this much, and that is already too much.
+  return hit && { ...x, day, amount, compared, least: day < s.today && !x.known.includes(day), ...hit };
+}
+
+/** The unusual days of the last week, one alert each. When it is more than three projects on a day, they are one alert together. */
+export function unusualDays(s, list) {
+  const found = list.flatMap((x) => Array.from({ length: 8 }, (_, i) => unusualDay(s, x, addDays(s.today, -i))).filter(Boolean));
+  return [...Map.groupBy(found, (f) => f.day)].flatMap(([day, all]) => {
     const most = all.sort((a, b) => (b.extra > a.extra ? 1 : -1));
-    if (most.length > 3) {
+    return most.length > 3 ? [{ key: `spike:many:${day}`, day, most }] : most.map((f) => ({ key: `spike:${f.project ?? 'none'}:${f.unit}:${day}`, day, most: [f] }));
+  });
+}
+
+function spikes(s, list) {
+  const out = [];
+  for (const { key, day, most } of unusualDays(s, list)) {
+    if (most.length > 1) {
       out.push({
-        kind: 'spike', key: `spike:many:${day}`, scope: {}, severity: 'info', title: `${most.length} projects used more than usual on ${longDay(day)}`,
+        kind: 'spike', key, scope: {}, severity: 'info', title: `${most.length} projects used more than usual on ${longDay(day)}`,
         detail: `${most.slice(0, 3).map((f) => nameOf(s.book, f.project)).join(', ')} and others.`,
         evidence: most.slice(0, 5).map((f) => money(nameOf(s.book, f.project), f.amount, f.unit)), action: { text: 'See what they have in common.', go: `spend?from=${day}&to=${day}&group=account` },
       });
@@ -260,7 +266,7 @@ function spikes(s, list) {
     for (const f of most) {
       const items = [...groupBy(f.cells.filter((c) => c.day === day), (c) => c.account)].map(([id, t]) => [id, t.unit(f.unit).gross]).sort((a, b) => (b[1] > a[1] ? 1 : -1));
       out.push({
-        kind: 'spike', key: `spike:${f.project ?? 'none'}:${f.unit}:${day}`, scope: scopeOfProject(s.book, f.project), severity: f.extra * 4n > f.total ? 'warning' : 'info', // a quarter of what four weeks cost
+        kind: 'spike', key, scope: scopeOfProject(s.book, f.project), severity: f.extra * 4n > f.total ? 'warning' : 'info', // a quarter of what four weeks cost
         title: `${nameOf(s.book, f.project)} used ${f.least ? 'at least ' : ''}${say(f.amount, f.unit)} on ${longDay(day)}${day === s.today ? ' so far' : ''}`,
         detail: `A usual day${f.sometimes ? ' it is used on' : ''} is ${say(f.usual, f.unit)}${gross(s)}. That is ${say(f.extra, f.unit)} more${items.length ? `, mostly from ${s.book.accounts.get(items[0][0]).name}` : ''}.`,
         evidence: [money(longDay(day), f.amount, f.unit), money('Usual day', f.usual, f.unit), ...items.slice(0, 3).map(([id, amount]) => money(s.book.accounts.get(id).name, amount, f.unit))],
@@ -271,19 +277,30 @@ function spikes(s, list) {
   return out;
 }
 
-function steps(s, list) {
-  const out = [];
-  for (const x of list) {
-    const recent = x.known.slice(0, 7).map(x.of);
-    const before = x.known.slice(7, 35).map(x.of);
+/** The projects that cost more than they did, one alert each: `woke` when they had cost nothing, `hit` when it is a higher level. */
+export function higherLevels(s, list) {
+  return list.flatMap((x) => {
+    const recent = x.known.slice(0, 7);
+    const before = x.known.slice(7, 35);
+    const context = { unit: x.unit, sensitivity: s.settings.alerts.sensitivity };
+    const name = `${x.project ?? 'none'}:${x.unit}`;
+    const woke = x.old ? wokeUp([s.today, ...recent].map(x.of), before.map(x.of), context) : null;
+    if (woke) return [{ key: `woke:${name}`, x, woke, hit: null, recent: [s.today, ...recent], compared: before }];
     // The days before something new began are no cheap days to compare with.
     const began = x.old ? null : x.known.filter((d) => x.of(d) > 0n).at(-1);
-    const context = { unit: x.unit, sensitivity: s.settings.alerts.sensitivity };
+    const compared = before.filter((d) => !began || d >= began);
+    const hit = movedUp(recent.map(x.of), compared.map(x.of), context);
+    return hit ? [{ key: `step:${name}`, x, woke: null, hit, recent, compared }] : [];
+  });
+}
+
+function steps(s, list) {
+  const out = [];
+  for (const { key, x, woke, hit, compared } of higherLevels(s, list)) {
     const link = `project=${x.project === null ? 'none' : s.book.projects.get(x.project).uid}`;
-    const woke = x.old ? wokeUp([x.of(s.today), ...recent], before, context) : null;
     if (woke) {
       out.push({
-        kind: 'step', key: `woke:${x.project ?? 'none'}:${x.unit}`, scope: scopeOfProject(s.book, x.project), severity: 'warning',
+        kind: 'step', key, scope: scopeOfProject(s.book, x.project), severity: 'warning',
         title: `${nameOf(s.book, x.project)} started costing money again`,
         detail: `${say(woke.total, x.unit)} on ${plural(woke.days, 'day')}${gross(s)}, after four weeks without any.`,
         evidence: [money('In the last days', woke.total, x.unit), fact('Weeks without spend before', 4)],
@@ -291,11 +308,8 @@ function steps(s, list) {
       });
       continue;
     }
-    const compared = x.known.slice(7, 35).filter((d) => !began || d >= began);
-    const hit = movedUp(recent, compared.map(x.of), context);
-    if (!hit) continue;
     out.push({
-      kind: 'step', key: `step:${x.project ?? 'none'}:${x.unit}`, scope: scopeOfProject(s.book, x.project), severity: 'warning',
+      kind: 'step', key, scope: scopeOfProject(s.book, x.project), severity: 'warning',
       title: `${nameOf(s.book, x.project)} costs more than it did`,
       detail: `${say(hit.perDay, x.unit)} a day this past week, up from ${say(hit.usual, x.unit)}${gross(s)}. At this level it adds ${say(hit.perMonth, x.unit)} a month.`,
       evidence: [money('Per day, last 7 full days', hit.perDay, x.unit), money(`Per day, the ${compared.length} days before`, hit.usual, x.unit)],
@@ -578,9 +592,9 @@ export function listAlerts(app) {
   };
 }
 
-const one = (app, id) => app.store.get('SELECT * FROM alerts WHERE id = ?', Number(id)) ?? (() => { throw notFound('This alert'); })();
+export const findAlert = (app, id) => app.store.get('SELECT * FROM alerts WHERE id = ?', Number(id)) ?? (() => { throw notFound('This alert'); })();
 
-export const alertHistory = (app, id) => app.store.all('SELECT at, state, severity, title FROM alert_history WHERE alert_id = ? ORDER BY id', one(app, id).id).map((h) => ({ ...h }));
+export const alertHistory = (app, id) => app.store.all('SELECT at, state, severity, title FROM alert_history WHERE alert_id = ? ORDER BY id', findAlert(app, id).id).map((h) => ({ ...h }));
 
 /** Hide it until it gets worse, or until the same thing happens again later. */
 export const dismissAlert = (app, id) => setState(app, id, 'dismissed');
@@ -593,7 +607,7 @@ export function snoozeAlert(app, id, days) {
 }
 
 function setState(app, id, state, until = null) {
-  const a = one(app, id);
+  const a = findAlert(app, id);
   if (a.state === 'resolved') throw new UserError('This is over already.', { code: 'conflict', status: 409 });
   const at = app.now().toISOString();
   app.store.write(() => {

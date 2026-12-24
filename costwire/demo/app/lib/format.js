@@ -1,7 +1,7 @@
 // How numbers and dates are written. Amounts arrive as exact text and are formatted by the same
 // code the command line and the exports use, so no two places round differently.
 import { abs, parseAmount, toNumber } from '/costwire/demo/program/engine/money.mjs';
-import { currencyDigits, formatAmount, isMoney } from '/costwire/demo/program/engine/units.mjs';
+import { counted as countedOf, currencyDigits, formatAmount, isMoney } from '/costwire/demo/program/engine/units.mjs';
 import { addDays, addMonths, diffDays, monthEnd, monthStart } from '/costwire/demo/program/engine/days.mjs';
 
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
@@ -26,6 +26,9 @@ export function money(text, unit, { sign = false, places } = {}) {
   const written = formatAmount(value, unit, places === undefined ? {} : { places }).replace(/^-/, '−');
   return sign && value > 0n ? `+${written}` : written;
 }
+
+/** How much was used: '1.93 million tokens'. */
+export const counted = (text, measure) => countedOf(amount(text), measure);
 
 /** A number that was worked out ahead of time. Nobody can expect a tenth of an email. */
 export function rough(text, unit) {

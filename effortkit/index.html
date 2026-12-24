@@ -7,12 +7,12 @@
   <meta name="theme-color" content="#b9abff">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>EffortKit — Choose your AI coding and cost tools · ExtraHighEffort Labs</title>
-  <meta name="description" content="Choose myBurnRate, CostWire, DeepSeek Harness ACP or ZCode ACP to compare plans, track app margins and manage coding agents. Get one setup prompt for your picks.">
+  <meta name="description" content="Choose myBurnRate, CostWire, DeepSeek Harness ACP or ZCode ACP to compare plans, explain spending spikes, track margins and manage coding agents. Get one setup prompt for your picks.">
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/effortkit/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/effortkit/">
   <meta property="og:title" content="EffortKit — Choose your AI coding and cost tools · ExtraHighEffort Labs">
-  <meta property="og:description" content="Choose myBurnRate, CostWire, DeepSeek Harness ACP or ZCode ACP to compare plans, track app margins and manage coding agents. Get one setup prompt for your picks.">
+  <meta property="og:description" content="Choose myBurnRate, CostWire, DeepSeek Harness ACP or ZCode ACP to compare plans, explain spending spikes, track margins and manage coding agents. Get one setup prompt for your picks.">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/effortkit/social-preview.png">
   <meta property="og:image:width" content="1500">
   <meta property="og:image:height" content="500">
@@ -52,13 +52,13 @@
       <div class="options">
         <article>
           <label><input type="checkbox" value="burn" checked hidden>myBurnRate</label>
-          <p><strong>Is my AI plan worth it?</strong> Compare your subscription with the same usage at API rates. See when you’ll run out and which tool can cover the gap.</p>
+          <p><strong>Is my AI plan worth it?</strong> Try a different plan price against the same usage. See which projects drove the change and when you’ll hit a limit.</p>
           <a href="../myburnrate/#forecast">Try the forecast →</a>
         </article>
         <article>
           <label><input type="checkbox" value="wire" checked hidden>CostWire</label>
-          <p><strong>Which apps pay for themselves?</strong> Split shared bills across products and see how much revenue remains after fees and tracked costs.</p>
-          <a href="../costwire/demo/revenue/">Explore sample margins →</a>
+          <p><strong>Which apps pay for themselves?</strong> Compare revenue with costs by app. See which project, model or key drove a spending spike.</p>
+          <a href="../costwire/demo/spend/changes/?from=2026-12-15&amp;to=2026-12-15&amp;against=2026-12-14">See why spending rose →</a>
         </article>
         <article>
           <label><input type="checkbox" value="deep" checked hidden>DeepSeek Harness ACP</label>
@@ -79,8 +79,8 @@
       </div>
       <p id="empty" hidden>Pick a tool above to see its requirements and install link.</p>
       <ol>
-        <li id="burn"><a href="../myburnrate/#install">Install myBurnRate →</a><span>Use Windows x64 for forecasts, plan comparisons and the floating monitor. Linux offers a basic view with Python 3.12.</span></li>
-        <li id="wire"><a href="../costwire/#install">Install CostWire →</a><span>Free and open source on Windows, macOS and Linux. Runs locally with no changes to your app.</span></li>
+        <li id="burn"><a href="../myburnrate/#install">Install myBurnRate →</a><span>Stable v0.6.44 adds project targets and plan price comparisons on Windows x64. Linux offers a basic view with Python 3.12. If you run a hub, update it first.</span></li>
+        <li id="wire"><a href="../costwire/#install">Install CostWire →</a><span>Stable v0.1.110 runs locally on Windows, macOS and Linux. Upgrading? Keep the automatic backup so you can restore your data in an older version.</span></li>
         <li id="deep"><a href="../deepseek-harness-acp/#install">Install DeepSeek Harness ACP →</a><span>Stable v0.0.104 pairs with Harness 0.3.0-rc.4. Use a supported Node.js version on Windows or Linux. Check billing before your first prompt. Steering, branching and per-turn usage require a compatible ACP v2 client.</span></li>
         <li id="z"><a href="../zcode-acp/#install">Install ZCode ACP →</a><span>Requires Windows x64, Node.js 24+ and T3 Code. Use your Z.ai Individual Coding Plan through ZCode Desktop without an extra API key. The installer is unsigned.</span></li>
       </ol>

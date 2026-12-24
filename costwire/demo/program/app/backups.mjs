@@ -3,6 +3,7 @@
 import { existsSync, mkdirSync, readdirSync, renameSync, statSync } from '../../node/fs.js';
 import path from '../../node/path.js';
 import { copyStore, isDamage, prepareRestore, putBack, unlessDamaged } from '../store/db.mjs';
+import { countFilesAgain } from '../store/ledger.mjs';
 import { BACKUP_NAME, nameOfTime } from './context.mjs';
 import { notFound, UserError } from './errors.mjs';
 import { keepTrack, knownKeys } from './keys.mjs';
@@ -101,6 +102,7 @@ export async function restoreBackup(app, file) {
       // Whatever is remembered about the old data has to be worked out again.
       app.store.setMeta('revision', Math.max(revision, Number(app.store.revision)));
       keepTrack(app, keys);
+      countFilesAgain(app.store, app.now());
     });
     app.damaged = false;
     return { ...prepared.about, ...before };

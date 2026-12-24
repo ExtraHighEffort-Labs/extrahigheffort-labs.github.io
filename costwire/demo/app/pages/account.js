@@ -179,13 +179,13 @@ function Spent({ a, spend, question, main: leads }) {
   const ahead = s.period.current && s.period.daysLeft > 0 && LIVE.has(a.status);
   const all = { ...question, account: a.uid };
   return html`${leads && html`<section class="now" aria-label=${s.period.name}>
-      <div class="now-main"><${Total} of=${main} /><p class="now-words">${words} <${Compared} compare=${main.compare} unit=${main.unit} /></p></div>
+      <div class="now-main"><${Total} of=${main} /><p class="now-words">${words} <${Compared} compare=${main.compare} unit=${main.unit} question=${all} /></p></div>
       <${Facts} list=${[
         ahead && [`Expected by ${shortDay(s.period.to)}`, rough(main.forecast?.net, main.unit)],
         credited && ['Before credits', money(main.total.gross, main.unit)], credited && ['Credits', money(main.total.credits, main.unit)],
       ]} />${foot}</section>`}
     <${Chart} a=${a} s=${s} main=${main} question=${all} old=${spend.old} />
-    <${Uses} a=${a} s=${s} unit=${main.unit} question=${all} old=${spend.old} lead=${!leads && html`<div class="uses-lead"><p class="soft"><strong class="num">${isUnknown(main) ? 'Unknown' : cameTo(main)}</strong> ${words} <${Compared} compare=${main.compare} unit=${main.unit} /></p>${foot}</div>`} />`;
+    <${Uses} a=${a} s=${s} unit=${main.unit} question=${all} old=${spend.old} lead=${!leads && html`<div class="uses-lead"><p class="soft"><strong class="num">${isUnknown(main) ? 'Unknown' : cameTo(main)}</strong> ${words} <${Compared} compare=${main.compare} unit=${main.unit} question=${all} /></p>${foot}</div>`} />`;
 }
 
 const Silent = ({ a, s }) => {
