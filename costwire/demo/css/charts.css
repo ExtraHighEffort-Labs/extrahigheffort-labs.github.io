@@ -1,0 +1,67 @@
+@layer charts {
+  .figure {
+    display: grid; gap: .5rem; min-width: 0;
+    & figcaption { display: flex; align-items: center; gap: .5rem; min-height: 1.75rem; flex-wrap: wrap; & h2 { font-size: var(--t-3); } }
+  }
+  .figure-table { max-height: 19rem; overflow: auto; scrollbar-width: thin; & th[scope="row"] { font-size: inherit; color: inherit; padding-block: .25rem; } & thead th { position: sticky; inset-block-start: 0; background: var(--page); z-index: 1; } }
+
+  .plot {
+    position: relative; min-width: 0; touch-action: pan-y; user-select: none;
+    & svg { position: absolute; inset: 0; overflow: visible; }
+    & text { font-size: var(--t-1); fill: var(--ink-3); font-variant-numeric: tabular-nums; }
+    &.pickable { cursor: pointer; }
+  }
+  .plot-keys { position: absolute; inset: 0; border-radius: var(--r); pointer-events: none; &:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; } }
+  .plot-lines line { stroke: var(--line); shape-rendering: crispEdges; &.ground { stroke: var(--line-2); } }
+
+  .line-main { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .line-dash { fill: none; stroke: var(--ink-2); stroke-width: 1.75; stroke-dasharray: 1.5 5; stroke-linecap: round; }
+  .line-thin { fill: none; stroke: light-dark(#b4b4ae, #55555e); stroke-width: 1.5; stroke-linejoin: round; }
+  .line-limit { stroke: var(--ink-3); stroke-dasharray: 5 4; shape-rendering: crispEdges; }
+  .cross { stroke: var(--line-2); shape-rendering: crispEdges; }
+  .column { fill: var(--wash); }
+  .dot-now { fill: var(--brand); stroke: var(--page); stroke-width: 2; }
+  .dot-open { fill: var(--page); stroke: var(--ink-2); stroke-width: 1.75; }
+  .dot-at { fill: var(--ink); stroke: var(--page); stroke-width: 2; }
+  .dot-put { fill: var(--page); stroke: var(--ink); stroke-width: 1.75; }
+  .gap { fill: light-dark(#d08a00, #efb23d); }
+  .plot .early { fill: var(--line-2); }
+  .plot .ahead { fill: light-dark(#e3e3df, #2c2c31); stroke: var(--field); stroke-width: 1; stroke-dasharray: 2 2; }
+
+  .plot-tip {
+    position: absolute; inset-block-start: 0; z-index: 2; pointer-events: none; min-width: 9.5rem; max-width: 17rem; padding: .4375rem .5625rem; border-radius: var(--r); background: var(--lift); box-shadow: var(--lift-shadow); font-size: var(--t-2);
+    & dl { display: grid; grid-template-columns: 1fr auto; gap: .0625rem .875rem; margin-block-start: .1875rem; }
+    & dt { display: flex; align-items: center; gap: .375rem; color: var(--ink-2); min-width: 0; }
+    & dd { text-align: end; font-variant-numeric: tabular-nums; font-weight: 600; }
+    & p { margin-block-start: .25rem; }
+    & .quiet { color: var(--ink-3); font-weight: 450; }
+  }
+
+  .legend {
+    display: flex; flex-wrap: wrap; gap: .1875rem .875rem; font-size: var(--t-2); color: var(--ink-2);
+    & li { display: inline-flex; align-items: center; gap: .375rem; }
+    & i { display: block; width: .875rem; height: 0; flex: none; border-block-start: 2px solid var(--ink); }
+    & .key-dash { border-block-start: 2px dotted var(--ink-2); }
+    & .key-thin { border-block-start: 1.5px solid light-dark(#b4b4ae, #55555e); }
+    & .key-limit { border-block-start: 1px dashed var(--ink-3); }
+    & .key-put { width: .5rem; height: .5rem; border: 1.75px solid var(--ink); border-radius: 99px; }
+    & .key-gap { border-block-start: 3px solid light-dark(#d08a00, #efb23d); }
+    & .key-early { border-block-start: 3px solid var(--line-2); }
+    & .key-fill { width: .5rem; height: .5rem; border: 0; border-radius: 2px; background: var(--c); }
+    & .key-ahead { width: .5rem; height: .5rem; border: 1px dashed var(--field); border-radius: 2px; background: light-dark(#e3e3df, #2c2c31); }
+  }
+
+  .spark { flex: none; & path { fill: var(--ink-3); } & line { stroke: var(--line-2); shape-rendering: crispEdges; } }
+
+  @media (forced-colors: active) {
+    .line-main, .line-dash, .line-thin, .line-limit, .plot-lines line, .cross { stroke: CanvasText; }
+    .plot text { fill: CanvasText; } .dot-now, .dot-at { fill: Highlight; stroke: Canvas; } .spark path { fill: CanvasText; } .plot-tip { border: 1px solid CanvasText; }
+    .legend i, .dot { forced-color-adjust: none; } .plot path { forced-color-adjust: none; }
+  }
+}
+@layer charts {
+  /* A part of the whole, next to its percentage */
+  @media (forced-colors: active) { .portion { border: 1px solid CanvasText; & i { background: CanvasText !important; } } }
+  @container (width >= 72rem) { .table .portion { width: 12rem; } }
+  .portion { display: inline-block; vertical-align: middle; width: 6.5rem; height: .3125rem; margin-inline-end: .5rem; border-radius: 9px; background: var(--wash); overflow: hidden; & i { display: block; height: 100%; min-width: 2px; border-radius: 9px; background: var(--ink-3); } & + .num { display: inline-block; min-width: 2.25rem; text-align: end; } }
+}

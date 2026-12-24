@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="See what each of your apps costs across OpenAI, Claude, AWS, Twilio and 21 more services, and how long your money will last. Free, open source and local-first.">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffda42">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>CostWire — Know what your apps cost</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://extrahigheffort-labs.github.io/costwire/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CostWire — Know what your apps cost">
+  <meta property="og:description" content="Track API spending, prepaid balances and fixed costs across 25 services. See which app spent it and how long your money will last.">
+  <meta property="og:url" content="https://extrahigheffort-labs.github.io/costwire/">
+  <meta property="og:image" content="https://extrahigheffort-labs.github.io/costwire/social-preview.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="640">
+  <meta property="og:image:alt" content="Effort, a smiling computer with a green accountant’s visor, prints a long receipt next to the words Know what your apps cost.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" as="font" href="../inter.woff2" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="../products.css">
+  <link rel="stylesheet" href="costwire.css">
+  <script src="../effort.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="product wire">
+  <a class="skip" href="#main">Skip to content</a>
+  <header>
+    <a class="brand" href="../"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path id="labs-star" fill="none" stroke="#151412" stroke-linecap="butt" stroke-width="6" d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"/></svg>ExtraHighEffort Labs</a>
+    <nav aria-label="Main">
+      <a href="#demo">Demo</a>
+      <a href="#install">Install</a>
+      <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/README.md">Docs</a>
+      <a class="github" href="https://github.com/ExtraHighEffort-Labs/costwire">GitHub ↗</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="intro" aria-labelledby="title">
+      <div class="copy">
+        <div class="name"><img src="icon.svg" width="32" height="32" alt="">CostWire <span class="version">v0.1.107</span></div>
+        <h1 id="title">Know what your <br>apps <em>cost.</em></h1>
+        <p>Track API spending, prepaid balances and fixed costs across 25 services. See which app spent it and how long your money will last.</p>
+        <div class="actions">
+          <a class="button" href="#demo">Try the demo <span aria-hidden="true">↓</span></a>
+          <a href="#install">Install</a>
+        </div>
+        <p class="meta">Apache 2.0 · Free · No account required · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/tag/v0.1.107">Release notes</a></p>
+      </div>
+      <div class="art">
+        <svg class="effort" viewBox="-80 0 720 470" aria-hidden="true" stroke-width="5">
+          <defs>
+            <image id="effort-case" x="120" y="60" width="285" height="250" href="../effort-case.svg"/>
+            <g id="effort-eyes" stroke="none" fill="#fff9e9">
+              <ellipse cx="268" cy="173" rx="11" ry="27"/><ellipse cx="322" cy="173" rx="11" ry="27"/>
+            </g>
+            <!-- The tilt reveals the reeded edge underneath the stamped face. -->
+            <g id="effort-coin" stroke-width="4">
+              <path d="M-36-6V6a36 36 0 0 0 72 0V-6Z" fill="#f59a32"/>
+              <path d="M-29 14v12m10-2v11m12-7v12m14-12v12m12-16v11m10-21v12" stroke-width="2.75"/>
+              <ellipse cy="-6" rx="36" ry="31" fill="#ffda42"/>
+              <ellipse cy="-6" rx="27" ry="23" stroke="#d4851b" stroke-width="2.5" fill="none"/>
+              <path d="M-28-15Q-22-29-5-31M3-31l4 1" stroke="#fff9e9" fill="none" stroke-width="4"/>
+              <use href="#labs-star" transform="translate(0 -6) scale(.84 .73) translate(-20 -20)"/>
+            </g>
+            <path id="glint" d="M0-34Q3-3 25 0Q3 3 0 34Q-4 3-25 0Q-3-3 0-34Z"/>
+          </defs>
+          <g aria-hidden="true">
+            <g transform="translate(16 92)">
+              <g class="coin far"><use href="#effort-coin" transform="rotate(-32) scale(.82 .73)"/></g>
+            </g>
+            <g transform="translate(23 364)">
+              <g class="coin near"><use href="#effort-coin" transform="rotate(34) scale(.95 .78)"/></g>
+            </g>
+            <g transform="translate(554 176)">
+              <g class="coin bright"><use href="#effort-coin" transform="rotate(-24) scale(1.15 1.12)"/></g>
+            </g>
+          </g>
+          <use href="#glint" transform="translate(28 225) scale(.76)" fill="#fff9e9"/>
+          <use href="#glint" transform="translate(367 44) scale(.6)" fill="#ffda42"/>
+          <use href="#glint" transform="translate(566 306) scale(.8)"/>
+          <ellipse cx="332" cy="429" rx="228" ry="12" fill="#151412"/>
+          <g transform="translate(76 26) scale(1.7)" stroke-width="3.6">
+            <defs>
+              <path id="receipt" d="M139 184C137 164 154 156 171 163C197 174 178 209 205 219C228 227 243 210 266 214C286 217 297 229 317 222"/>
+              <g id="typing-glove">
+                <rect x="40" y="166" width="19" height="32" rx="7" transform="rotate(-25 49 182)"/>
+                <path d="M55 195Q44 175 67 169Q90 156 104 183Q114 201 96 200Q90 209 79 203Q65 211 55 195Z"/>
+                <path d="M79 203l-4-11m21 8-5-11"/>
+              </g>
+            </defs>
+            <path d="M36 133Q-13 146 36 188" fill="none" stroke-width="15"/>
+            <g class="head">
+              <g transform="translate(112 100) rotate(-5) scale(.65) translate(-261 -185)" stroke-width="6">
+                <use href="#effort-case"/>
+                <g transform="translate(-2 5)"><g class="gaze"><use class="eyes" href="#effort-eyes"/></g></g>
+                <!-- The band goes around the bezel. The screen shows through the brim. -->
+                <path d="M124 80L178 96H399V114H178L124 97Z" fill="#151412"/>
+                <path d="M162 109Q288 88 414 109Q430 114 421 122Q288 163 155 122Q146 114 162 109Z" fill="#62dba1" fill-opacity=".9"/>
+                <path class="shine" d="M182 115Q288 100 384 112" stroke="#fff9e9" fill="none" stroke-width="6"/>
+              </g>
+            </g>
+            <path class="rays" d="M197 26l11-17m-3 29 16-6"/>
+            <path d="M193 124Q240 142 203 168" fill="none" stroke-width="15"/>
+            <!-- One path is the paper, its outline and the printed lines. -->
+            <g fill="none" stroke-linecap="butt">
+              <use href="#receipt" stroke-width="31"/>
+              <use href="#receipt" stroke="#fffdf6" stroke-width="24"/>
+              <use class="lines" href="#receipt" stroke-width="15" stroke-dasharray="1.8 3.8 1.8 3.8 1.8 8"/>
+              <use href="#receipt" stroke="#fffdf6" stroke-width="4"/>
+              <path transform="translate(317 222) rotate(-17)" d="M-1-15.500l5 5.5-5.5 5.5 5 5-6 5 4.5 5.5-6 4.5" fill="#fffdf6" stroke-linecap="round"/>
+            </g>
+            <path d="M34 225l13-41h104l13 41v9H34Z" fill="#ff7d99"/>
+            <path d="M34 225h130" fill="none"/>
+            <path d="M56 189h86l3 10H53Z" fill="#151412"/>
+            <text x="139" y="197.2" text-anchor="end" fill="#62dba1" stroke="none" font-family="Consolas,monospace" font-size="9.5" font-weight="700">477.46</text>
+            <g class="keys" stroke-width="2.6">
+              <path d="M53 204h17l-1.5 6H51Z"/><path d="M76 204h17v6H75Z"/><path d="M99 204h17l1 6H99Z"/>
+              <path d="M49 214h18.500l-1.5 7H47Z"/><path d="M74 214h19v7H73Z"/><path d="M99 214h18.500l1 7H99Z"/>
+              <path d="M123 204h17.500l5.5 17h-21Z" fill="#ffda42"/>
+            </g>
+            <g transform="translate(-20 3)"><use class="left-hand" href="#typing-glove"/></g>
+            <g>
+              <path d="M178 150Q186 139 198 144Q213 143 216 158Q219 171 205 177Q193 181 184 172Q174 164 178 150Z"/>
+              <path d="M182 157l13 3m-11 6 11 2" fill="none"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+    </section>
+    <div class="sources">
+      <span>OpenAI</span><span>Claude</span><span>AWS</span><span>Vercel</span><span>Twilio</span>
+      <a href="#services">All 25 services ↓</a>
+    </div>
+    <section class="try" id="demo" aria-labelledby="look">
+      <div class="pair">
+        <h2 id="look">Look around first.</h2>
+        <div class="text">
+          <p>This is CostWire itself, running in your browser with the costs of an invented developer. Change what you like. It stays in this tab and is gone when you close it.</p>
+        </div>
+      </div>
+      <div class="window">
+        <div class="bar"><i></i><i></i><i></i><strong>CostWire</strong><a href="demo/">Full page ↗</a></div>
+        <div class="view" id="view">
+          <picture>
+            <source media="(max-width:43rem) and (prefers-color-scheme:dark)" srcset="demo-small-dark.webp" width="780" height="1160">
+            <source media="(max-width:43rem)" srcset="demo-small.webp" width="780" height="1160">
+            <source media="(prefers-color-scheme:dark)" srcset="demo-dark.webp" width="2004" height="1200">
+            <img src="demo.webp" width="2004" height="1200" loading="lazy" alt="The overview of CostWire with sample data: $477.46 this month after credits, about $1,006 expected by December 31, a chart of the month, the cost of each project and service, what is left of six balances, and four budgets.">
+          </picture>
+          <a class="button" href="demo/">Start the demo</a>
+        </div>
+      </div>
+    </section>
+    <section class="pair demo" aria-label="Examples">
+      <div class="text">
+        <h2 id="which">Which app was it?</h2>
+        <p>December 15 cost $81 instead of the usual $22. Pick a day to see which app spent the money.</p>
+        <div class="panel">
+          <div class="between"><strong id="day">Tuesday, December 15</strong><span>Sample</span></div>
+          <div class="days" role="group" aria-label="Day in December">
+            <button type="button" disabled value="12"><b>$21</b> <svg viewBox="0 0 10 60" preserveAspectRatio="none" aria-hidden="true"><rect y="44.3" width="10" height="15.7"/></svg> Sat 12</button>
+            <button type="button" disabled value="13"><b>$19</b> <svg viewBox="0 0 10 60" preserveAspectRatio="none" aria-hidden="true"><rect y="46.3" width="10" height="13.7"/></svg> Sun 13</button>
+            <button type="button" disabled value="14"><b>$20</b> <svg viewBox="0 0 10 60" preserveAspectRatio="none" aria-hidden="true"><rect y="44.9" width="10" height="15.1"/></svg> Mon 14</button>
+            <button type="button" disabled value="15" aria-pressed="true"><b>$81</b> <svg viewBox="0 0 10 60" preserveAspectRatio="none" aria-hidden="true"><rect width="10" height="60"/></svg> Tue 15</button>
+            <button type="button" disabled value="16"><b>$25</b> <svg viewBox="0 0 10 60" preserveAspectRatio="none" aria-hidden="true"><rect y="41.5" width="10" height="18.5"/></svg> Wed 16</button>
+            <button type="button" disabled value="17"><b>$22</b> <svg viewBox="0 0 10 60" preserveAspectRatio="none" aria-hidden="true"><rect y="43.4" width="10" height="16.6"/></svg> Thu 17</button>
+          </div>
+          <ol class="apps" id="apps">
+            <li data-app="Clayframe">Clayframe <progress aria-hidden="true" max="66" value="65.47"></progress> <span>$65.47</span></li>
+            <li data-app="Inkwren">Inkwren <progress aria-hidden="true" max="66" value="8.56"></progress> <span>$8.56</span></li>
+            <li data-app="Kitebook">Kitebook <progress aria-hidden="true" max="66" value="3.38"></progress> <span>$3.38</span></li>
+            <li data-app="Mossgrid">Mossgrid <progress aria-hidden="true" max="66" value="2.94"></progress> <span>$2.94</span></li>
+            <li data-app="No app yet">No app yet <progress aria-hidden="true" max="66" value=".84"></progress> <span>$0.84</span></li>
+            <li data-app="Recipe box">Recipe box <progress aria-hidden="true" max="66" value=".16"></progress> <span>$0.16</span></li>
+          </ol>
+          <p id="who" role="status">Clayframe usually costs $7 a day. This time, $63.20 went to OpenAI.</p>
+        </div>
+      </div>
+      <div class="text">
+        <h2 id="last">Will it last?</h2>
+        <p>Prepaid credit runs out. Budgets run over. See both days before they come.</p>
+        <div class="panel forecast">
+          <div class="between"><strong>OpenRouter, $28.90 left</strong><span>Sample · December 18</span></div>
+          <div class="timer"><output id="left" for="pace">17 days</output> to go</div>
+          <p id="advice">Empty around January 5.</p>
+          <progress id="runway" aria-hidden="true" max="36" value="17.9"></progress>
+          <div class="between budget"><strong>Inkwren, $280 a month</strong><span>$127.87 so far</span></div>
+          <svg class="lane" viewBox="0 0 460 10" preserveAspectRatio="none" aria-hidden="true">
+            <defs><pattern id="stripes" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="skewX(-45)"><path d="M0 0h3.500v7H0z"/></pattern></defs>
+            <rect id="expected" x="127.87" width="188.83" height="10" fill="url(#stripes)"/>
+            <rect width="127.87" height="10"/>
+            <path d="M280 0v10" vector-effect="non-scaling-stroke"/>
+          </svg>
+          <p id="over">About $316.78 by December 31. That is $36.78 too much.</p>
+          <div id="control" hidden>
+            <div class="between"><label for="pace">Usage from now on</label><strong id="factor">1×</strong></div>
+            <input type="range" id="pace" min="50" max="200" step="5" value="100" aria-describedby="advice over">
+            <div class="between axis"><span>Half</span><span>Double</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="pair tour" aria-label="Where the numbers come from">
+      <div class="text">
+        <h2 id="known">Reported or estimated?</h2>
+        <p>Most services report what you spent. A few only show a balance going down. CostWire says which is which, and a day it could not read is missing, never $0.</p>
+        <div class="receipt"><div>
+          <table>
+            <caption>December 1 to 18</caption>
+            <thead><tr><th scope="col">Service</th><th scope="col">How we know</th><th scope="col">Cost</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">OpenAI</th><td>reported</td><td>264.41</td></tr>
+              <tr><th scope="row">Vast.ai</th><td>reported</td><td>31.02</td></tr>
+              <tr><th scope="row">4 more</th><td>reported</td><td>142.23</td></tr>
+              <tr><th scope="row">DeepSeek</th><td>from its balance</td><td>≈ 27.71</td></tr>
+              <tr><th scope="row">AWS</th><td>read to Dec 14</td><td>12.09</td></tr>
+              <tr><th scope="row">Claude</th><td>reported</td><td>90.31</td></tr>
+              <tr><th scope="row">Credit</th><td>you entered it</td><td>−90.31</td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row" colspan="2">Total</th><td>$477.46</td></tr></tfoot>
+          </table>
+          <p>95% reported, 5% estimated. AWS is not complete.</p>
+        </div></div>
+      </div>
+      <div class="text">
+        <h2 id="opens">Every amount opens.</h2>
+        <p>Click any number to see where it came from, how sure it is and which app it belongs to.</p>
+        <div class="slip"><img src="line.webp" width="992" height="1390" loading="lazy" alt="A cost of $2.00 at DeepSeek, opened. It is estimated, and a table shows what the balance was each time it was read that day."><a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/accounting.md">How the numbers are made ↗</a></div>
+      </div>
+    </section>
+    <section class="services" id="services" aria-labelledby="all">
+      <h2 id="all">25 services, one place.</h2>
+      <dl>
+        <div><dt>AI</dt><dd>OpenAI, Claude, xAI, DeepSeek, OpenRouter, Together AI, ElevenLabs, Deepgram, MiniMax, fal.ai, Replicate</dd></div>
+        <div><dt>Cloud</dt><dd>Google Cloud and Gemini, AWS, Cloudflare, DigitalOcean, Vercel, Railway, Supabase, MongoDB Atlas, Vast.ai, Runpod</dd></div>
+        <div><dt>Messages, payments, code</dt><dd>Twilio, Resend, Stripe, GitHub</dd></div>
+        <div><dt>Anything else</dt><dd>Import the bill as a file, or enter a fixed cost</dd></div>
+      </dl>
+      <p>We’ve tested OpenAI, Claude, Twilio, OpenRouter, DeepSeek, ElevenLabs and Resend with live accounts. We used sample responses for the other 18 services.</p>
+      <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/providers.md">What each service reports ↗</a>
+    </section>
+    <section class="pair privacy" aria-labelledby="private">
+      <h2 id="private">Your keys stay home.</h2>
+      <div class="text">
+        <p>CostWire runs on your computer and keeps your data there. Your keys go where your system keeps its own secrets, and each one is sent only to its own service. There is no account, no telemetry and no check for updates.</p>
+        <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/privacy.md">What leaves your computer ↗</a>
+      </div>
+    </section>
+    <section class="setup" id="install" aria-labelledby="get">
+      <h2 id="get">Install CostWire</h2>
+      <div class="step">
+        <h3>Download CostWire</h3>
+        <div class="text">
+          <p>Pick your Windows, macOS or Linux archive on GitHub. Each includes Node.js. Compare the file with <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.107/SHA256SUMS">SHA256SUMS</a> before opening it.</p>
+          <a class="button" href="https://github.com/ExtraHighEffort-Labs/costwire/releases/tag/v0.1.107">Get v0.1.107 ↗</a>
+          <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/installation.md">Choose a build and verify it ↗</a>
+        </div>
+      </div>
+      <div class="step">
+        <h3>Open the dashboard</h3>
+        <div class="text">
+          <p>Extract the archive. On Windows, open <code>CostWire.cmd</code>. On macOS and Linux, run <code>./costwire/costwire</code> from the folder you extracted into. Choose <strong>Open the demo</strong> to explore with sample data.</p>
+          <a href="https://github.com/ExtraHighEffort-Labs/costwire#let-your-coding-agent-set-it-up">Setup instructions for your coding agent ↗</a>
+        </div>
+      </div>
+      <div class="step">
+        <h3>Connect a service</h3>
+        <div class="text">
+          <p>CostWire shows you which key to make and what that key can do. If a service has no key you want on your computer, import its bill as a file.</p>
+          <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/installation.md">Docker, updates and starting with your computer ↗</a>
+        </div>
+      </div>
+    </section>
+    <section class="pair faq" aria-labelledby="help">
+      <h2 id="help">Good to know</h2>
+      <div>
+        <details>
+          <summary>Can I trust the numbers?</summary>
+          <p>They come from each service’s own billing data, and every amount shows its source. Balance changes give estimates. Compare a full month with your invoice before relying on the totals. If they differ, <a href="https://github.com/ExtraHighEffort-Labs/costwire/issues">tell me what you see ↗</a></p>
+        </details>
+        <details>
+          <summary>Can it change anything in my accounts?</summary>
+          <p>It only asks for billing and usage. Some services have no key that can only read, though. CostWire tells you what a key could do before you connect it. <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/privacy.md#your-keys">Which key to use ↗</a></p>
+        </details>
+        <details>
+          <summary>What does it cost?</summary>
+          <p>Nothing. It is open source under Apache 2.0. There is no paid version and nothing to sign up for.</p>
+        </details>
+        <details>
+          <summary>Can I open it on my phone?</summary>
+          <p>By default only the computer it runs on can open it. You can let your other devices in with Tailscale or a tunnel. <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/configuration.md#from-another-computer">From another computer ↗</a></p>
+        </details>
+        <details>
+          <summary>How is it different from myBurnRate?</summary>
+          <p><a href="../myburnrate/">myBurnRate</a> watches the limits of your coding plans. CostWire adds up what your apps cost at the services you pay. Each works without the other.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a href="../effortkit/">← EffortKit</a>
+    <nav aria-label="Project links">
+      <a href="https://github.com/ExtraHighEffort-Labs/costwire">Source</a>
+      <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases">Releases</a>
+      <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/LICENSE">Apache 2.0</a>
+    </nav>
+    <div class="socials">
+      <a href="https://x.com/ExtraHighEffort" title="ExtraHighEffort on X"><img src="../x.svg" width="34" height="34" alt="ExtraHighEffort on X"></a>
+      <a href="https://www.instagram.com/extrahigheffort/" title="ExtraHighEffort on Instagram"><img src="../instagram.svg" width="34" height="34" alt="ExtraHighEffort on Instagram"></a>
+    </div>
+  </footer>
+</body>
+</html>

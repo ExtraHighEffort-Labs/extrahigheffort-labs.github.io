@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Developer tools by Kamol Nazarov. Track plan limits with myBurnRate or bring DeepSeek Harness and ZCode into T3 Code.">
+  <meta name="description" content="Developer tools by Kamol Nazarov. Explore EffortKit with myBurnRate, CostWire, DeepSeek Harness ACP and ZCode ACP.">
   <meta name="referrer" content="no-referrer">
   <title>ExtraHighEffort Labs</title>
   <link rel="icon" type="image/svg+xml" href="effort.svg">
@@ -20,6 +20,7 @@
   <header>
     <a class="brand" href="./"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path id="labs-star" fill="none" stroke="#151412" stroke-linecap="butt" stroke-width="6" d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"/></svg>ExtraHighEffort Labs</a>
     <nav aria-label="Main">
+      <a href="effortkit/">EffortKit</a>
       <a href="#projects">Projects</a>
       <a href="#about">About</a>
       <a class="github" href="https://github.com/ExtraHighEffort-Labs">GitHub ↗</a>
@@ -29,8 +30,8 @@
     <section class="intro" aria-label="Introduction">
       <div class="copy">
         <h1>Small tools.<br>Big <em>effort.</em></h1>
-        <p>Fixes for the little things that bug me when I code with AI.</p>
-        <a class="button" href="#projects">Browse projects <span aria-hidden="true">↓</span></a>
+        <p>Four tools for coding with AI, tracking plan limits and finding out what each app costs.</p>
+        <a class="button" href="effortkit/">Explore EffortKit <span aria-hidden="true">→</span></a>
       </div>
       <div class="art">
         <svg class="effort" viewBox="-80 0 720 470" role="img" aria-label="Effort, a smiling computer in yellow sneakers, gives a thumbs-up" stroke-width="5">
@@ -106,7 +107,7 @@
       </div>
     </section>
     <section id="projects">
-      <h2>Projects <sup>03</sup></h2>
+      <h2>Projects <sup>04</sup></h2>
       <div class="shelf">
         <a class="project" href="myburnrate/">
           <div class="preview burn">
@@ -234,6 +235,55 @@
             <h3>ZCode ACP <span aria-hidden="true">↗</span></h3>
             <p>Connect ZCode Desktop to T3 Code. Set a request budget for each thread on your Z.ai Individual Coding Plan.</p>
             <small>Windows x64 · T3 Code <span class="version" data-z-version>v0.1.3</span></small>
+          </div>
+        </a>
+        <a class="project" href="costwire/">
+          <div class="preview wire">
+            <svg class="effort buddy" aria-hidden="true" viewBox="0 0 320 240" stroke-width="4.25">
+              <defs>
+                <path id="receipt" d="M139 184C137 164 154 156 171 163C197 174 178 209 205 219C228 227 245 210 268 213S300 220 310 218"/>
+              </defs>
+              <path d="M36 133Q-13 146 36 188" fill="none" stroke-width="15"/>
+              <g class="head">
+                <g transform="translate(112 100) rotate(-5) scale(.65) translate(-261 -185)" stroke-width="6">
+                  <use href="#effort-case"/>
+                  <g transform="translate(-2 5)"><use class="eyes" href="#effort-eyes"/></g>
+                  <!-- The band goes around the bezel. The screen shows through the brim. -->
+                  <path d="M124 80L178 96H399V114H178L124 97Z" fill="#151412"/>
+                  <path d="M162 109Q288 88 414 109Q430 114 421 122Q288 163 155 122Q146 114 162 109Z" fill="#62dba1" fill-opacity=".9"/>
+                  <path class="shine" d="M182 115Q288 100 384 112" stroke="#fff9e9" fill="none" stroke-width="6"/>
+                </g>
+              </g>
+              <path class="rays" d="M197 26l11-17m-3 29 16-6"/>
+              <path d="M193 124Q240 142 203 168" fill="none" stroke-width="15"/>
+              <!-- One path is the paper, its outline and the printed lines. -->
+              <g fill="none" stroke-linecap="butt">
+                <use href="#receipt" stroke-width="31"/>
+                <use href="#receipt" stroke="#fffdf6" stroke-width="24"/>
+                <use class="lines" href="#receipt" stroke-width="15" stroke-dasharray="1.8 3.8 1.8 3.8 1.8 8"/>
+                <use href="#receipt" stroke="#fffdf6" stroke-width="4"/>
+              </g>
+              <path d="M34 225l13-41h104l13 41v9H34Z" fill="#ff7d99"/>
+              <path d="M34 225h130" fill="none"/>
+              <path d="M56 189h86l3 10H53Z" fill="#151412"/>
+              <text x="139" y="197.2" text-anchor="end" fill="#62dba1" stroke="none" font-family="Consolas,monospace" font-size="9.5" font-weight="700">477.46</text>
+              <g class="keys" stroke-width="2.6">
+                <path d="M53 204h17l-1.5 6H51Z"/><path d="M76 204h17v6H75Z"/><path d="M99 204h17l1 6H99Z"/>
+                <path d="M49 214h18.500l-1.5 7H47Z"/><path d="M74 214h19v7H73Z"/><path d="M99 214h18.500l1 7H99Z"/>
+                <path d="M123 204h17.500l5.5 17h-21Z" fill="#ffda42"/>
+              </g>
+              <g transform="translate(-20 3)"><use class="left-hand" href="#typing-glove"/></g>
+              <g>
+                <path d="M178 150Q186 139 198 144Q213 143 216 158Q219 171 205 177Q193 181 184 172Q174 164 178 150Z"/>
+                <path d="M182 157l13 3m-11 6 11 2" fill="none"/>
+              </g>
+            </svg>
+            <img class="sheet" src="costwire/month.webp" width="1504" height="786" alt="A month of sample costs: $477.46 so far, about $1,006 expected by December 31">
+          </div>
+          <div class="details">
+            <h3>CostWire <span aria-hidden="true">↗</span></h3>
+            <p>See what each of your apps costs across 25 services, and how long your prepaid money will last.</p>
+            <small>Windows · macOS · Linux <span class="version">v0.1.107</span></small>
           </div>
         </a>
       </div>

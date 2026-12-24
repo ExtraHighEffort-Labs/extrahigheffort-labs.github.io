@@ -1,3 +1,12 @@
+CostWire
+Copyright 2026 CostWire contributors
+
+costwire/demo/ is a copy of CostWire, licensed under the Apache License,
+Version 2.0. It includes Preact, HTM, icons of Lucide, Manrope and SQLite.
+See costwire/demo/NOTICE and costwire/demo/THIRD-PARTY-NOTICES.md. The names
+of the services on its page are trademarks of their owners and only say which
+service is meant. CostWire is not affiliated with these companies.
+
 ExtraHighEffort Labs website
 Copyright 2026 ExtraHighEffort Labs contributors
 

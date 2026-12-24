@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#b9abff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>EffortKit — ExtraHighEffort Labs</title>
+  <meta name="description" content="Pick your developer toolkit. Connect coding agents with DeepSeek Harness ACP and ZCode ACP, track your limits with myBurnRate and follow app costs with CostWire.">
+  <link rel="canonical" href="https://extrahigheffort-labs.github.io/effortkit/">
+  <link rel="icon" href="../effort.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="kit.css">
+  <script src="kit.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#choose">Skip to the toolkit</a>
+  <header>
+    <a class="brand" href="../"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path id="labs-star" fill="none" stroke="#151412" stroke-linecap="butt" stroke-width="6" d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"/></svg>ExtraHighEffort Labs</a>
+    <nav aria-label="Main">
+      <a href="../#projects">Projects</a>
+      <a href="#choose">Choose tools</a>
+      <a class="github" href="https://github.com/ExtraHighEffort-Labs">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="family" aria-labelledby="title">
+      <div>
+        <h1 id="title">Effort<em>Kit</em></h1>
+        <p>Four tools. One extremely<br> hardworking little computer.</p>
+      </div>
+      <img src="family.svg" width="1060" height="285" alt="Effort with his stopwatch, headset, yellow sneakers, cable plugs and calculator.">
+    </section>
+    <section id="choose" aria-labelledby="heading">
+      <div class="row">
+        <h2 id="heading">Build your toolkit</h2>
+        <button id="toggle" type="button" hidden>Clear all</button>
+      </div>
+      <p>Pick the tools you want. Each installs separately, so you can start with one and add more later.</p>
+      <div class="options">
+        <article>
+          <label><input type="checkbox" value="burn" checked hidden>myBurnRate</label>
+          <p>Find out when your coding plan will run out and which agent can cover the gap.</p>
+          <a href="../myburnrate/#forecast">Try the forecast →</a>
+        </article>
+        <article>
+          <label><input type="checkbox" value="wire" checked hidden>CostWire</label>
+          <p>Trace a surprise charge back to the app that spent it across 25 AI and cloud services.</p>
+          <a href="../costwire/demo/">Open the sample dashboard →</a>
+        </article>
+        <article>
+          <label><input type="checkbox" value="deep" checked hidden>DeepSeek Harness ACP</label>
+          <p>Review a plan and its code changes in T3 Code or another ACP client.</p>
+          <a href="../deepseek-harness-acp/#demo">Try a code review →</a>
+        </article>
+        <article>
+          <label><input type="checkbox" value="z" checked hidden>ZCode ACP</label>
+          <p>Connect ZCode Desktop to T3 Code and set a request budget for each thread.</p>
+          <a href="../zcode-acp/#demo">Try a request budget →</a>
+        </article>
+      </div>
+    </section>
+    <section id="setup" aria-labelledby="steps">
+      <div class="row">
+        <h2 id="steps">Your setup guide</h2>
+        <span id="count" role="status">4 tools selected</span>
+      </div>
+      <p id="empty" hidden>Pick a tool above to see its requirements and install link.</p>
+      <ol>
+        <li id="burn"><a href="../myburnrate/#install">Install myBurnRate →</a><span>Windows x64 for the full desktop. Linux has a basic window with Python 3.12.</span></li>
+        <li id="wire"><a href="../costwire/#install">Install CostWire →</a><span>Windows, macOS or Linux. Try the demo before adding credentials.</span></li>
+        <li id="deep"><a href="../deepseek-harness-acp/#install">Install DeepSeek Harness ACP →</a><span>Windows or Linux verified. Requires a supported Node.js version, Harness and an ACP client. Check your billing settings before prompting.</span></li>
+        <li id="z"><a href="../zcode-acp/#install">Install ZCode ACP →</a><span>Windows x64, Node.js 24+, T3 Code, ZCode Desktop and a Z.ai Individual Coding Plan. The installer is unsigned.</span></li>
+      </ol>
+      <button type="button" class="button" id="save" hidden>Save setup guide <span aria-hidden="true">↓</span></button>
+    </section>
+  </main>
+  <footer>
+    <a href="../">← ExtraHighEffort Labs</a>
+    <div class="socials">
+      <a href="https://x.com/ExtraHighEffort" title="ExtraHighEffort on X"><img src="../x.svg" width="34" height="34" alt="ExtraHighEffort on X"></a>
+      <a href="https://www.instagram.com/extrahigheffort/" title="ExtraHighEffort on Instagram"><img src="../instagram.svg" width="34" height="34" alt="ExtraHighEffort on Instagram"></a>
+    </div>
+  </footer>
+</body>
+</html>

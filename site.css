@@ -122,6 +122,14 @@ footer {font-size:.9rem; flex-wrap:wrap; gap:.25rem .75rem}
   :is(.project:hover,.project:focus-visible,.product .art) .left-hand {animation:type .32s 5}
   :is(.project:hover,.project:focus-visible,.product .art) .right-hand {animation:type .32s .16s 5}
   .project:is(:hover, :focus-visible) .prompt span {animation:flash .6s steps(2) 3}
+  /* The accountant: a key goes down under each tap, and the paper moves on. */
+  :is(.project:hover,.project:focus-visible,.product .art) .keys :nth-child(2) {animation:press .64s .28s 3 backwards}
+  :is(.project:hover,.project:focus-visible,.product .art) .keys :nth-child(5) {animation:press .64s .6s 2}
+  :is(.project:hover,.project:focus-visible,.product .art) .lines {animation:print 1.7s steps(16)}
+  .art .shine {
+    transform:translateX(calc(12px * var(--x,0)));
+    transition:transform .3s ease-out;
+  }
 }
 @keyframes hop {50% {transform:translateY(-14px)}}
 @keyframes kick {50% {transform:rotate(11deg)}}
@@ -136,3 +144,5 @@ footer {font-size:.9rem; flex-wrap:wrap; gap:.25rem .75rem}
 @keyframes sweat {65% {transform:translateY(12px); opacity:0} 66% {transform:translateY(-5px); opacity:0}}
 @keyframes flash {50% {opacity:0}}
 @keyframes type {50% {transform:translateY(-10px)}}
+@keyframes press {from,22% {transform:translateY(2.5px)} 36% {transform:none}}
+@keyframes print {from {stroke-dashoffset:63}}

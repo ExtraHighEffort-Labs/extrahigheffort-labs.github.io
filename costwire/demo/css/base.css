@@ -1,0 +1,131 @@
+/* Order of the layers: what comes later wins, however specific what came before was. */
+@layer base, parts, charts, pages, print;
+
+/* Manrope, bundled: one variable file per part of the alphabet covers every weight. Names in other
+   scripts use the font of the system. */
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/costwire/demo/fonts/manrope-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url(/costwire/demo/fonts/manrope-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+@layer base {
+  :root {
+    color-scheme: light dark;
+    /* The switch in Settings writes to the meta element; without it the system decides. */
+    &:has(> head > meta[name="color-scheme"][content="dark"]) { color-scheme: dark; }
+    &:has(> head > meta[name="color-scheme"][content="light"]) { color-scheme: light; }
+
+    /* Surfaces */
+    --page: light-dark(#ffffff, #111113);
+    --side: light-dark(#f7f7f5, #0b0b0d);
+    --lift: light-dark(#ffffff, #1b1b1e);
+    --wash: light-dark(#f4f4f2, #19191c);
+    --pick: light-dark(#eaeae7, #26262b);
+    --line: light-dark(#e8e8e5, #252529);
+    --line-2: light-dark(#d3d3ce, #3b3b42);
+    --field: light-dark(#8d8d86, #70707a);
+    --shade: light-dark(rgb(20 20 25 / .28), rgb(0 0 0 / .55));
+
+    /* Text. Every one of them reads at 4.5:1 on every surface above. */
+    --ink: light-dark(#17171a, #ededf0);
+    --ink-2: light-dark(#55555c, #aaaab3);
+    --ink-3: light-dark(#696970, #8f8f99);
+    --on-ink: light-dark(#ffffff, #111113);
+
+    /* The wire of the logo ends in a dot of this color. So does the line of the month: at today. */
+    --brand: light-dark(#e11d48, #f43f5e);
+
+    /* States, always next to an icon or a word */
+    --bad: light-dark(#bf2a2f, #ff7b7b);
+    --warn: light-dark(#8a5a00, #efb23d);
+    --good: light-dark(#17753a, #56c98f);
+    --bad-wash: light-dark(#fdf0f0, #2a1618);
+    --warn-wash: light-dark(#fdf6e7, #28200f);
+
+    /* Colors that tell things apart. The first eight are the order charts take them in; it was
+       checked for color blindness against both backgrounds. */
+    --c-blue: light-dark(#257de0, #338ced);
+    --c-orange: light-dark(#f47230, #e76624);
+    --c-teal: light-dark(#00b894, #00a888);
+    --c-yellow: light-dark(#f2a600, #d28e05);
+    --c-pink: light-dark(#ee7fac, #e24d8b);
+    --c-green: light-dark(#008a17, #0aac23);
+    --c-purple: light-dark(#6a4ce2, #9887ef);
+    --c-red: light-dark(#ec4647, #eb6263);
+    --c-indigo: light-dark(#4355c9, #7083f2);
+    --c-lime: light-dark(#6f9a00, #83ad1c);
+    --c-brown: light-dark(#85441e, #9c5426);
+    --c-gray: light-dark(#7c7c85, #8f8f99);
+    --c-rest: light-dark(#c4c4be, #55555e);
+
+    --font: "Manrope", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+    --mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, Consolas, monospace;
+    /* 11 · 12 · 13 · 15 pixels, for a browser that is set to 16 */
+    --t-1: .6875rem;
+    --t-2: .75rem;
+    --t-3: .8125rem;
+    --t-4: .9375rem;
+
+    --r: 6px;
+    --r-2: 9px;
+    --lift-shadow: 0 0 0 1px light-dark(rgb(20 20 25 / .08), rgb(255 255 255 / .1)), 0 8px 28px light-dark(rgb(20 20 25 / .14), rgb(0 0 0 / .5));
+    --ease: cubic-bezier(.2, .8, .3, 1);
+    --side-width: 13rem;
+    --head-height: 3.25rem;
+  }
+
+  @media (prefers-contrast: more) {
+    :root { --line: light-dark(#b9b9b4, #55555e); --line-2: light-dark(#8d8d86, #70707a); --ink-2: light-dark(#3c3c42, #cfcfd6); --ink-3: light-dark(#4b4b52, #bcbcc5); }
+  }
+
+  /* A column of a grid is as wide as its place, however long a name in it is. */
+  *, ::before, ::after { box-sizing: border-box; grid-auto-columns: minmax(0, 1fr); }
+  html { font-size: 100%; scrollbar-gutter: stable; scrollbar-color: var(--line-2) transparent; -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 450 var(--t-3)/1.45 var(--font); font-optical-sizing: auto; -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure, fieldset, blockquote { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  fieldset { border: 0; min-width: 0; }
+  legend { padding: 0; }
+  h1, h2, h3, h4 { font-size: inherit; font-weight: 650; text-wrap: balance; }
+  strong, b { font-weight: 650; }
+  small { font-size: inherit; }
+  a { color: inherit; text-underline-offset: .2em; text-decoration-color: var(--line-2); }
+  a:hover { text-decoration-color: currentColor; }
+  button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+  button { background: none; border: 0; padding: 0; text-align: start; cursor: pointer; }
+  code, kbd, pre { font-family: var(--mono); font-size: .92em; }
+  table { border-collapse: collapse; border-spacing: 0; width: 100%; }
+  th { font-weight: 500; text-align: start; }
+  td, th { padding: 0; }
+  svg { display: block; flex: none; }
+  hr { border: 0; border-block-start: 1px solid var(--line); margin: 0; }
+  summary { cursor: pointer; }
+  ::selection { background: light-dark(#ffd9e1, #5c1a2b); }
+  ::placeholder { color: var(--ink-3); opacity: 1; }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; border-radius: 3px; }
+  :where(h1, main):focus { outline: none; } /* moved there after a page change, for screen readers */
+  [hidden] { display: none !important; }
+
+  /* Fingers need room, and iPhones zoom into fields with small text */
+  @media (pointer: coarse) { input, select, textarea { font-size: max(1rem, 1em); } }
+}
+
+@layer parts {
+  .num { font-variant-numeric: tabular-nums; }
+  .quiet { color: var(--ink-3); }
+  .soft { color: var(--ink-2); }
+  .strong { font-weight: 650; }
+  .bad { color: var(--bad); }
+  .warn { color: var(--warn); }
+  .good { color: var(--good); }
+  .nowrap { white-space: nowrap; }
+  .cut { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+  .prose { max-width: 68ch; text-wrap: pretty; }
+  .prose > * + * { margin-block-start: .6em; }
+  .hear { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .row { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+  .row.wrap { flex-wrap: wrap; }
+  .push { margin-inline-start: auto; }
+  .stack { display: grid; gap: .75rem; align-content: start; }
+}
