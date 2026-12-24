@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="See what each of your apps costs across OpenAI, Claude, AWS, Twilio and 21 more services, and how long your money will last. Free, open source and local-first.">
+  <meta name="description" content="Track AI and cloud bills, subscriptions, revenue and margins by app. CostWire is free, open source and runs on your computer. No code changes required.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ffda42">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>CostWire — Know what your apps cost</title>
+  <title>CostWire — Know what every app costs to run</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/costwire/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="CostWire — Know what your apps cost">
-  <meta property="og:description" content="Track API spending, prepaid balances and fixed costs across 25 services. See which app spent it and how long your money will last.">
+  <meta property="og:title" content="CostWire — Know what every app costs to run">
+  <meta property="og:description" content="Track AI and cloud bills, subscriptions, revenue and margins by app. CostWire is free, open source and runs on your computer. No code changes required.">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/costwire/">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/costwire/social-preview.png">
   <meta property="og:image:width" content="1280">
@@ -42,13 +42,13 @@
     <section class="intro" aria-labelledby="title">
       <div class="copy">
         <div class="name"><img src="icon.svg" width="32" height="32" alt="">CostWire <span class="version">v0.1.107</span></div>
-        <h1 id="title">Know what your <br>apps <em>cost.</em></h1>
-        <p>Track API spending, prepaid balances and fixed costs across 25 services. See which app spent it and how long your money will last.</p>
+        <h1 id="title">Know what every <br>app costs <em>to run.</em></h1>
+        <p>Track AI usage, cloud bills, subscriptions and revenue in one dashboard. See what each app earns, where the money goes and how much is left.</p>
         <div class="actions" data-agent-setup="wire">
           <a class="button" href="#demo">Try the demo <span aria-hidden="true">↓</span></a>
           <a href="#install">Install</a>
         </div>
-        <p class="meta">Apache 2.0 · Free · No account required · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/tag/v0.1.107">Release notes</a></p>
+        <p class="meta">Free · Open source · Runs locally · <span>No code changes required</span> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/tag/v0.1.107">Release notes</a></p>
       </div>
       <div class="art">
         <svg class="effort" viewBox="-80 0 720 470" aria-hidden="true" stroke-width="5">
@@ -131,15 +131,29 @@
         </svg>
       </div>
     </section>
+    <dl class="product-highlights">
+      <div>
+        <dt>Bring bills together</dt>
+        <dd>Connect the services you use, from OpenAI to AWS. Add subscriptions and domains as recurring costs or import a CSV.</dd>
+      </div>
+      <div>
+        <dt>Split costs by app</dt>
+        <dd>Map API keys and accounts to each app. Share a server? Split its bill by percentage across the products that use it.</dd>
+      </div>
+      <div>
+        <dt>Track revenue and margins</dt>
+        <dd>Connect Stripe or enter sales yourself. See what’s left after fees and tracked costs, and how much each app needs to break even.</dd>
+      </div>
+    </dl>
     <div class="sources">
       <span>OpenAI</span><span>Claude</span><span>AWS</span><span>Vercel</span><span>Twilio</span>
       <a href="#services">All 25 services ↓</a>
     </div>
     <section class="try" id="demo" aria-labelledby="look">
       <div class="pair">
-        <h2 id="look">Look around first.</h2>
+        <h2 id="look">Which apps <em>pay for themselves?</em></h2>
         <div class="text">
-          <p>This is CostWire itself, running in your browser with the costs of an invented developer. Change what you like. It stays in this tab and is gone when you close it.</p>
+          <p>Explore the dashboard with sample data or <a href="demo/revenue/">open the Revenue view</a> to compare sales and costs by app. Changes stay in this tab and disappear when you close it.</p>
         </div>
       </div>
       <div class="window">
@@ -244,9 +258,9 @@
       <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/providers.md">What each service reports ↗</a>
     </section>
     <section class="pair privacy" aria-labelledby="private">
-      <h2 id="private">Your keys stay home.</h2>
+      <h2 id="private">Your data stays <em>with you.</em></h2>
       <div class="text">
-        <p>CostWire runs on your computer and keeps your data there. Your keys go where your system keeps its own secrets, and each one is sent only to its own service. There is no account, no telemetry and no check for updates.</p>
+        <p>CostWire runs on your computer. Each key goes only to its own provider. You can also import bills without connecting an account. There’s no CostWire login, telemetry or paid tier.</p>
         <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/privacy.md">What leaves your computer ↗</a>
       </div>
     </section>
@@ -279,6 +293,10 @@
       <h2 id="help">Good to know</h2>
       <div>
         <details>
+          <summary>What counts toward my margin?</summary>
+          <p>CostWire subtracts fees and recorded costs from revenue and shows the amount left as a share of sales. Expenses you haven’t entered, such as salaries or taxes, won’t be included. <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/using-costwire.md#revenue">How revenue works ↗</a></p>
+        </details>
+        <details>
           <summary>Can I trust the numbers?</summary>
           <p>They come from each service’s own billing data, and every amount shows its source. Balance changes give estimates. Compare a full month with your invoice before relying on the totals. If they differ, <a href="https://github.com/ExtraHighEffort-Labs/costwire/issues">tell me what you see ↗</a></p>
         </details>
@@ -296,7 +314,7 @@
         </details>
         <details>
           <summary>How is it different from myBurnRate?</summary>
-          <p><a href="../myburnrate/">myBurnRate</a> watches the limits of your coding plans. CostWire adds up what your apps cost at the services you pay. Each works without the other.</p>
+          <p><a href="../myburnrate/">myBurnRate</a> compares your AI coding subscriptions with the value of your usage and predicts when you’ll hit a limit. CostWire tracks the operating costs and revenue of the products you build. You can use either on its own.</p>
         </details>
       </div>
     </section>

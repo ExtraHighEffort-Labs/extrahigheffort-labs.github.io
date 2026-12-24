@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Connect ZCode Desktop and T3 Code on Windows x64. See requirements, test a sample request budget and verify your download.">
+  <meta name="description" content="Run ZCode agents in T3 Code with your existing Z.ai Coding Plan. Control requests, verify edits and recover interrupted work without an extra API key.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#b9abff">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <meta property="og:title" content="ZCode ACP · ExtraHighEffort Labs">
+  <meta property="og:title" content="ZCode ACP — Turn your Z.ai plan into a coding team">
+  <meta property="og:description" content="Run ZCode agents in T3 Code with your existing Z.ai Coding Plan. Control requests, verify edits and recover interrupted work without an extra API key.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/zcode-acp/">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/zcode-acp/social.png">
   <meta property="og:image:alt" content="Effort connects two plugs. ZCode ACP for T3 Code on Windows x64.">
   <meta name="twitter:card" content="summary_large_image">
-  <title>ZCode ACP — ExtraHighEffort Labs</title>
+  <title>ZCode ACP — Turn your Z.ai plan into a coding team</title>
   <link rel="icon" href="../adapter.svg" type="image/svg+xml">
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/zcode-acp/">
   <link rel="preload" as="font" href="../inter.woff2" type="font/woff2" crossorigin>
@@ -41,8 +42,8 @@
     <section class="intro" aria-labelledby="title">
       <div class="copy">
         <div class="name"><img src="../adapter.svg" width="32" height="32" alt="">ZCode ACP <span class="version" data-z-version>v0.1.3</span></div>
-        <h1 id="title">ZCode meets<br><em>T3 Code.</em></h1>
-        <p>Use your Z.ai Individual Coding Plan in T3 Code. ZCode runs the coding agent. This local adapter connects the two.</p>
+        <h1 id="title">Turn your Z.ai plan <br>into <em>a coding team.</em></h1>
+        <p>Make your Z.ai Individual Coding Plan go further. Run ZCode agents in parallel, cap their requests and verify their work in T3 Code. Use your existing ZCode Desktop login without an extra API key.</p>
         <div class="actions" data-agent-setup="z">
           <a class="button" href="#install">Get Windows Setup <span aria-hidden="true">↓</span></a>
           <a href="#demo">Try a budget ↓</a>
@@ -108,14 +109,30 @@
 </g></svg>
       </div>
     </section>
+    <dl class="product-highlights">
+      <div>
+        <dt>Stretch your allowance</dt>
+        <dd>Cap requests per thread or worker. Route simpler tasks to lighter models with adaptive routing. Trim repeated context with <code>/context optimize</code>.</dd>
+      </div>
+      <div>
+        <dt>Run a team of agents</dt>
+        <dd>Assign separate tasks to coders and reviewers. Enable isolated Git worktrees to keep edits apart, or use the shared workspace.</dd>
+      </div>
+      <div>
+        <dt>Verify changes automatically</dt>
+        <dd>Enable <code>/verify strict</code> on a verified ZCode build to run the available build, lint, typecheck and test scripts after edits.</dd>
+      </div>
+    </dl>
     <div class="sources">
       <span>Node.js 24+</span><span>ZCode Desktop</span><span>T3 Code</span><a href="#account">Plan rules &amp; privacy ↓</a>
     </div>
     <section class="pair demo" id="demo" aria-labelledby="try">
       <div class="text">
-        <h2 id="try">One prompt.<br><em>How many requests?</em></h2>
-        <p>A coding task can take several trips to the model. Workers and retries draw from the same thread budget. Try spending five requests on a sample fix.</p>
+        <h2 id="try">Stop <em>runaway agents.</em></h2>
+        <p>Try a five-request budget. The lead agent, workers and retries all draw from it. At zero, the adapter blocks the next request. Loop detection can also pause repeated attempts that make no progress.</p>
         <p class="meta">Local simulation · No sign-in or model calls. Real requests use your plan allowance.</p>
+        <h3>Recover interrupted work</h3>
+        <p>Save a checkpoint before a risky edit. If a task stops, check the execution history with <code>/journal</code>, review the diff and preview which files a restore would change.</p>
       </div>
       <div class="panel" id="budget">
         <div class="between"><code>/budget 5</code><span>Sample thread</span></div>
@@ -137,7 +154,7 @@
       </div>
       <div class="text">
         <h3>Local bridge, remote models</h3>
-        <p>ACP is the protocol T3 Code uses to talk to a coding agent on your PC. ZCode ACP uses your Desktop OAuth sign-in for local authorization and checks plan allowance before generation. You don’t paste an API key into T3 Code.</p>
+        <p>ZCode runs the coding agents on your PC. ZCode ACP connects them to T3 Code, checks your plan allowance and enforces the request limits you set. It uses your existing ZCode Desktop sign-in.</p>
         <p>Z.ai runs the models. Prompts, selected project context, enabled notes and tool results can leave your PC. Check permissions before working with sensitive files.</p>
       </div>
     </section>
@@ -192,7 +209,7 @@
     </section>
     <section class="pair compat" id="compatibility">
       <div class="text"><h2>Will it <em>work?</em></h2>
-        <p><strong>Tested on Windows x64.</strong> Use Node.js 24 or later. The adapter supports ACP v1 and preview v2 initialization. Client features vary.</p>
+        <p><strong>Tested on Windows x64.</strong> Use Node.js 24 or later. ZCode ACP supports ACP v1 and v2 preview initialization. The controls available in other ACP editors depend on the client.</p>
         <p><strong>Models.</strong> GLM-5.4, GLM-5.3 and GLM-5.3-Flash appear only if present in the approved Desktop catalog. Manual selection is the default. Optional routing can choose among available models.</p>
         <p><strong>Limited mode.</strong> The exact Desktop CLI build matters. On an unverified build, advanced worker controls, automatic verification and replay protection are unavailable. A mismatched catalog or account can block startup.</p>
       </div>
@@ -209,7 +226,7 @@
         <details><summary>Setup failed or a model is missing</summary>
         <p>Choose a 64-bit Node 24+ executable, check the Desktop account and individual plan, then use Check again. Restart the provider after a Desktop update. Run <code>/compatibility</code> and <code>/diagnose</code>. Leave Variables empty. If T3 shows Needs attention, check that Desktop is installed and signed in, then refresh the provider. Restart T3 Code if the warning persists. If v0.1.2 reports a restore on first install, check Desktop and retry. If that updater cannot extract to a temporary path containing non-English characters, install the new Setup manually for the same channel. There is no previous build to restore on a fresh profile.</p></details>
         <details><summary>What if a task disconnects?</summary>
-        <p>Review <code>/journal</code> and <code>/recover</code>. Inspect actual files and external effects before retrying. An interrupted command may already have run.</p></details>
+        <p>Use <code>/recover</code> to find interrupted commands and saved checkpoints. Review <code>/journal</code> and <code>/changes</code> before retrying. An interrupted command may already have run. Restoring eligible files requires your confirmation.</p></details>
         <details><summary>How do updates and rollback work?</summary>
         <p>Opt in for a background check at startup at most daily. The launcher verifies downloads and tests startup. If a new launcher fails its startup check, the prior selection stays available. Restart the provider after updating. From v0.1.2, use the installed launcher in PowerShell.</p>
         <pre><code>$app = "$HOME\.zcode-acp\installs\stable\launch.mjs"
