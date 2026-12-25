@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffda42">
-  <meta name="description" content="Manage multiple coding agents in one Windows workspace. Answer questions, review diffs and preview changes right beside the chat.">
+  <meta name="description" content="Set up DeepSeek Harness or ZCode in codeQomposer. Run coding agents in parallel, review diffs and preview changes in one Windows workspace.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <title>codeQomposer — Five agents. As easy as one.</title>
@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/codeqomposer/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="codeQomposer — Five agents. As easy as one.">
-  <meta property="og:description" content="Manage multiple coding agents in one Windows workspace. Answer questions, review diffs and preview changes right beside the chat.">
+  <meta property="og:description" content="Set up DeepSeek Harness or ZCode in codeQomposer. Run coding agents in parallel, review diffs and preview changes in one Windows workspace.">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/codeqomposer/">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/codeqomposer/social.png">
   <meta property="og:image:alt" content="Effort the Conductor directs three chat windows with a baton. Three chats. One needs you.">
@@ -32,9 +32,9 @@
   <main id="main">
     <section class="opening" aria-labelledby="title">
       <div class="pitch">
-        <div class="product"><img src="mark.svg" width="38" height="38" alt="">codeQomposer <span class="version">0.0.034b beta</span></div>
+        <div class="product"><img src="mark.svg" width="38" height="38" alt="">codeQomposer <span class="version">0.0.034c beta</span></div>
         <h1 id="title">Five agents.<br>As easy as <em>one.</em></h1>
-        <p>One click shows you which coding agents need an answer. Review the diff and preview the result right beside the chat while your other agents keep working.</p>
+        <p>Set up DeepSeek Harness or ZCode right in the app. See which agent needs an answer, review the diff and preview the result without leaving the chat.</p>
         <div class="actions"><a href="#demo" class="button">Try the demo <span aria-hidden="true">↓</span></a><a href="#beta">Get the beta</a></div>
         <small>Windows x64 · Bring your own agent account</small>
       </div>
@@ -67,26 +67,27 @@
         <div id="state" role="status" aria-live="polite">Example only. Turn on JavaScript to try it.</div>
       </div>
     </section>
-    <section class="tools" aria-label="What you can do">
-      <article><span class="mark" aria-hidden="true">&gt;_</span><h3>Start with the agents you use</h3><p>Bring your existing Codex or Claude Code sign-in. Pick an agent and its permissions when you start a chat.</p></article>
-      <article><span class="mark" aria-hidden="true">±</span><h3>Go from edit to preview</h3><p>Review a diff, run tests in the terminal and preview your app in the same window. Select a line to tell your agent what to change.</p></article>
+    <section class="tools" id="agents" aria-label="What you can do">
+      <article><span class="mark" aria-hidden="true">&gt;_</span><h3>Choose your agent</h3><p>Use your Codex or Claude Code sign-in. For DeepSeek Harness or ZCode, choose <strong>Set up</strong> on the Welcome screen and sign in. No config files to edit.</p></article>
+      <article><span class="mark" aria-hidden="true">±</span><h3>Keep edits separate</h3><p>Choose <strong>New worktree</strong> for each parallel task to give it its own Git branch and folder. Review each diff before you bring the changes together.</p></article>
       <article><span class="mark" aria-hidden="true">✓</span><h3>Pick up where you left off</h3><p>Settle finished chats to keep active work in view. To return to one, choose <strong>Show settled</strong> in History, then <strong>Unsettle</strong>.</p></article>
     </section>
     <section class="beta" id="beta" aria-labelledby="beta-title">
       <div><div class="product"><img src="mark.svg" alt="" width="35" height="35">codeQomposer</div><h2 id="beta-title">Windows <em>beta.</em></h2>
-      <p>Windows 10 or 11, x64 only. Bring Git and a signed-in coding agent. Your provider’s fees and usage limits apply.</p></div>
+      <p>You’ll need Windows 10 or 11 (x64), Git and an agent account. Your provider’s fees and usage limits apply.</p>
+      <p>Upgrading? Quit the app and back up your projects and profile first. <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.0.34-myharness-c/docs/user/install.md">Read the install guide</a>.</p></div>
       <div class="access">
         <!-- RELEASE START -->
-        <h3>0.0.034b · Public beta</h3>
+        <h3>0.0.034c · Public beta</h3>
         <p>Choose the x64 Setup file on GitHub. It’s unsigned, so Windows may warn you about an unknown publisher. Check the SHA-256 before you run it.</p>
-        <a class="button" href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/tag/v0.0.34-myharness-b">Get the Windows beta <span aria-hidden="true">↗</span></a>
-        <p><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/download/v0.0.34-myharness-b/codeQomposer-Setup-0.0.34-myharness-b-x64.exe">Setup.exe · 196 MiB</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.0.34-myharness-b/TESTING.md">Tester guide</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer">Source code</a></p>
+        <a class="button" href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/tag/v0.0.34-myharness-c">Get the Windows beta <span aria-hidden="true">↗</span></a>
+        <p><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/download/v0.0.34-myharness-c/codeQomposer-Setup-0.0.34-myharness-c-x64.exe">Setup.exe · 196 MiB</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.0.34-myharness-c/TESTING.md">Tester guide</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/tree/v0.0.34-myharness-c">Source code</a></p>
         <details><summary>Verify the installer</summary>
-          <p>Put the installer and <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/download/v0.0.34-myharness-b/SHA256SUMS.txt">SHA256SUMS.txt</a> in one folder. Open PowerShell there.</p>
-          <pre><code>Get-FileHash -Algorithm SHA256 .\codeQomposer-Setup-0.0.34-myharness-b-x64.exe
+          <p>Put the installer and <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/download/v0.0.34-myharness-c/SHA256SUMS.txt">SHA256SUMS.txt</a> in one folder. Open PowerShell there.</p>
+          <pre aria-label="Verify the Windows installer in PowerShell" role="region" tabindex="0"><code>Get-FileHash -Algorithm SHA256 .\codeQomposer-Setup-0.0.34-myharness-c-x64.exe
 Get-Content .\SHA256SUMS.txt</code></pre>
           <p>Compare the installer’s hash with its line in the checksum file and the value below. Stop if they differ.</p>
-          <code class="digest">11769f91356c0ee235d9f2f58adf5a7f9f635618e87aa09dd0bb4eec9a8de759</code>
+          <code class="digest">9a6a46f51f960237307e3218986b343755e5251564987c2b7cf1078177c18b49</code>
           <p>A match confirms the file contents. Windows still can’t verify the publisher. Follow your organization’s software policy.</p>
         </details>
         <!-- RELEASE END -->
@@ -102,8 +103,8 @@ Get-Content .\SHA256SUMS.txt</code></pre>
 git add index.html timer.js timer.test.js README.md
 git -c user.name=Tester -c user.email=tester@example.invalid commit -m "Start Setlist"
 node --test</code></pre></details></li>
-        <li><h3>Ask first</h3><p>In the beta, open that folder and choose <strong>New chat</strong>. Pick a signed-in agent and select <strong>Supervised</strong> before sending anything. The default may be Full access. A real agent can use your allowance.</p></li>
-        <li><h3>Review one line</h3><p>Use the prompt below. Check the proposed edits and commands before approving. Run <code>node&nbsp;--test</code> again and open <strong>Changes</strong>. Only <code>timer.js</code> should change.</p></li>
+        <li><h3>Ask first</h3><p>Open the Setlist folder in codeQomposer. Choose <strong>New chat</strong>, pick your agent and select <strong>Supervised</strong> before sending a prompt. DeepSeek commands can still read files and use the network without asking.</p></li>
+        <li><h3>Review one line</h3><p>Send the prompt below. Review the proposed fix, then run <code>node&nbsp;--test</code> again. All three tests should pass. Open <strong>Changes</strong> and check that only <code>timer.js</code> changed.</p></li>
       </ol>
       <div class="example">
         <p id="example-text">The countdown can go below zero. Show me why and wait for my approval. Then fix only timer.js so the timer stops at zero. Leave the tests unchanged.</p>
@@ -114,12 +115,13 @@ node --test</code></pre></details></li>
     <section id="questions" class="answers" aria-labelledby="faq-title">
       <h2 id="faq-title">Before <em>you start.</em></h2>
       <div>
-        <details><summary>Why does Windows say myHarness Preview?</summary><p>The executable still uses the name <code>myHarness Preview.exe</code>. Fresh installs default to <code>%LOCALAPPDATA%\Programs\codeQomposer</code>. Upgrades keep the existing folder. Open <strong>codeQomposer</strong> from Start. If you used an earlier preview, quit it and back up your projects and profile first. See the <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/prod/docs/user/install.md">install guide</a>.</p></details>
+        <details><summary>How do I set up DeepSeek Harness or ZCode?</summary><p id="providers">On the Welcome screen or in <strong>Settings → Providers &amp; models</strong>, choose <strong>Set up</strong> next to the agent you want. You can skip the separate ACP installer.</p><p><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.0.34-myharness-c/docs/user/providers-deepseek.md">DeepSeek Harness</a> uses your DeepSeek account. API key billing is off unless you enable it. Even in <strong>Supervised</strong>, commands can read files and use the network without asking.</p><p>For <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.0.34-myharness-c/docs/user/providers-zcode.md">ZCode</a>, sign in to your Individual Coding Plan in ZCode Desktop. Setup installs it if needed. Z.ai hasn’t confirmed coverage for use through other editors. Check <a href="https://docs.z.ai/legal-agreement/subscription-terms">Z.ai’s plan terms</a> before signing in.</p></details>
+        <details><summary>Why does Windows say myHarness Preview?</summary><p>The executable still uses the name <code>myHarness Preview.exe</code>. Fresh installs default to <code>%LOCALAPPDATA%\Programs\codeQomposer</code>. Upgrades keep the existing folder. Open <strong>codeQomposer</strong> from Start.</p></details>
         <details><summary>Which download do I need?</summary><p>Use the Windows x64 Setup file to install the app. GitHub’s source archives include the app’s source code. The separate LGPL archive contains library sources. This beta has no Mac, Linux or phone app.</p></details>
-        <details><summary>Is this part of EffortKit?</summary><p>codeQomposer is a separate desktop workspace. The <a href="../effortkit/">four EffortKit tools</a> are optional and install separately.</p></details>
+        <details><summary>Is this part of EffortKit?</summary><p>codeQomposer is a separate Windows app. You can use it on its own or pair it with any of the <a href="../effortkit/">four EffortKit tools</a>.</p></details>
         <details><summary>Does it include model access?</summary><p>No. Bring your own agent sign-in or provider account. Model availability, costs and usage limits depend on the provider.</p></details>
         <details><summary>Where do my prompts and files go?</summary><p>Your project stays on your computer. A connected agent may send prompts, file contents and tool output to its provider. Use a disposable project first and keep secrets out of it.</p></details>
-        <details><summary>Can I work on two changes at once?</summary><p>Yes. Choose <strong>New worktree</strong> when tasks need separate Git branches and working folders. Chats in a shared checkout can edit the same files.</p></details>
+        <details><summary>Can I work on two changes at once?</summary><p>Yes. Choose <strong>New worktree</strong> when tasks need separate Git branches and working folders. Chats in a shared checkout can edit the same files. To try one task with two models, choose <strong>Compare → Use both</strong>. Each model gets a separate worktree.</p></details>
         <details><summary>How can I help test?</summary><p>Tell us the first step that confused you. Note the Windows and app versions, agent, expected result and what you saw. Leave out prompts, private paths, account details, keys and raw logs.</p><p><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/issues/new/choose">Give beta feedback</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/security/advisories/new">Report privately</a></p></details>
       </div>
     </section>
