@@ -11,10 +11,10 @@ button:focus-visible,.screen :focus-visible,.beta :focus-visible,.example :focus
 .product,.actions,.chrome,.dots,.example,#filters,.row,.busy,.rail,.label,.again{display:flex;align-items:center;gap:.65rem}
 .product{font-size:clamp(1.4rem,2.05vw,2.1rem);letter-spacing:-.055em;font-weight:750;line-height:1.15;flex-wrap:wrap}
 .product .version{margin-left:.15rem;background:var(--green);font:650 .86rem/1.4 Inter,system-ui,sans-serif;letter-spacing:-.02em;padding:.05rem .6rem}
-h1{font-size:clamp(2rem,6.14vw,8.4rem);line-height:.99;letter-spacing:-.058em;margin:.28em 0 .23em;font-weight:720}
+h1{font-size:clamp(2.4rem,.3rem + 5.2vw,7.5rem);line-height:1.03;letter-spacing:-.058em;margin:.28em 0 .23em;font-weight:720;text-wrap:balance}
 h1 em{font-size:1.06em;letter-spacing:-.042em;white-space:nowrap}
 p{letter-spacing:-.025em;line-height:1.45}
-.pitch p{font-size:clamp(1.05rem,1.46vw,1.58rem);max-width:40ch}
+.pitch p{font-size:clamp(1.05rem,1.46vw,1.58rem);max-width:43ch;text-wrap:pretty}
 .actions{gap:.85rem 1.5rem;margin:1.2rem 0 .9rem;font-weight:570;flex-wrap:wrap}
 .button{min-height:48px}
 small,.credit{font-size:clamp(.84rem,1vw,1rem);font-weight:500;letter-spacing:-.014em}
@@ -32,6 +32,7 @@ h2{font-size:clamp(2.5rem,4.5vw,5.7rem);font-weight:680;line-height:1.01;word-sp
 h3{font-size:clamp(1.25rem,1.6vw,1.95rem);letter-spacing:-.045em;line-height:1.1}
 .demo-copy p,.start-head p,.beta p{font-size:clamp(1rem,1.3vw,1.45rem);max-width:43ch;margin-top:.8rem}
 .demo-copy small{display:block;margin-top:1.5rem}
+#demo-title{font-size:clamp(2rem,.2rem + 4.15vw,5.7rem)}
 #cue{min-height:2.95em}
 .screen{background:#1b1b20;color:#fffdf6;border:var(--line);border-radius:16px;box-shadow:6px 6px var(--ink);overflow:hidden;letter-spacing:-.02em}
 .screen button{background:none;border:none}
@@ -120,11 +121,12 @@ h2 em{letter-spacing:-.04em}
  .opening,.demo,.beta,.start-head,.answers{grid-template-columns:1fr}
  .opening{position:static}
  .pitch{padding:1.3rem var(--pad)}
- h1{font-size:clamp(2.75rem,11.2vw,5rem);margin:.27em 0}
+ h1{font-size:clamp(2.35rem,.4rem + 11vw,5rem);margin:.27em 0}
  .pitch p{max-width:50ch}
  .stage{border-left:0;border-top:var(--line);max-height:none}
  .stage img,.stage canvas{width:100%;max-height:365px;object-fit:contain}
  .stage{background:linear-gradient(to bottom,#ffda42 72%,#ffadd6 72%)}
+ #demo-title{font-size:clamp(2.3rem,.4rem + 10vw,4rem)}
  #cue{min-height:0}
  .demo-copy small{margin-top:.65rem}
  .demo-copy small br{display:none}

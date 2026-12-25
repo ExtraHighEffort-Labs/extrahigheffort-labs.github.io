@@ -43,11 +43,18 @@ em {font-family:Georgia,"Times New Roman",serif; font-weight:400; font-size:1.13
 .effort {fill:#fff9e9; stroke:var(--ink); stroke-linejoin:round; stroke-linecap:round}
 h2 {font-size:clamp(2rem,3vw,3rem); font-weight:640; line-height:1; letter-spacing:-.055em}
 footer {font-size:.9rem; flex-wrap:wrap; gap:.25rem .75rem}
+.signature {display:flex; flex-wrap:wrap; align-items:baseline; align-content:center; gap:0 .32em; line-height:1.2}
+.signature em {letter-spacing:-.025em}
+a.signature {text-decoration:none}
+a.signature:hover strong {text-decoration:underline}
+@media(max-width:38rem) {
+  .signature {max-width:calc(100% - 6.5rem)}
+}
 .socials {display:flex; align-items:center}
 .socials a {width:44px; place-items:center; border-radius:50%}
 .socials a:hover img,.socials a:focus-visible img {box-shadow:2px 2px var(--ink); border-radius:50%}
 @media(max-width:38rem) {
-  footer > :nth-child(2) {order:1; width:100%}
+  footer > :nth-child(2):not(.socials) {order:1; width:100%}
 }
 @media(max-width:43rem) {
   header {flex-wrap:wrap; gap:.5rem; padding-block:.75rem}

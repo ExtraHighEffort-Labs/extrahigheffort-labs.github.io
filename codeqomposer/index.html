@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffda42">
-  <meta name="description" content="One Windows workspace for your coding agents. Find the chat that needs a decision, inspect the diff and pick up where you left off.">
+  <meta name="description" content="Manage multiple coding agents in one Windows workspace. Answer questions, review diffs and preview changes right beside the chat.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
-  <title>codeQomposer — One workspace for your coding agents</title>
+  <title>codeQomposer — Five agents. As easy as one.</title>
   <link rel="icon" href="mark.svg">
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/codeqomposer/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="codeQomposer — Three chats. One needs you.">
-  <meta property="og:description" content="Bring your coding agents into one Windows workspace. Answer questions, review changes and settle finished chats.">
+  <meta property="og:title" content="codeQomposer — Five agents. As easy as one.">
+  <meta property="og:description" content="Manage multiple coding agents in one Windows workspace. Answer questions, review diffs and preview changes right beside the chat.">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/codeqomposer/">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/codeqomposer/social.png">
   <meta property="og:image:alt" content="Effort the Conductor directs three chat windows with a baton. Three chats. One needs you.">
@@ -33,8 +33,8 @@
     <section class="opening" aria-labelledby="title">
       <div class="pitch">
         <div class="product"><img src="mark.svg" width="38" height="38" alt="">codeQomposer <span class="version">0.0.034b beta</span></div>
-        <h1 id="title">Three chats.<br>One <em>needs you.</em></h1>
-        <p>Bring your coding agents into one Windows workspace. See which chat is waiting on you, answer it and review the changes right there.</p>
+        <h1 id="title">Five agents.<br>As easy as <em>one.</em></h1>
+        <p>One click shows you which coding agents need an answer. Review the diff and preview the result right beside the chat while your other agents keep working.</p>
         <div class="actions"><a href="#demo" class="button">Try the demo <span aria-hidden="true">↓</span></a><a href="#beta">Get the beta</a></div>
         <small>Windows x64 · Bring your own agent account</small>
       </div>
@@ -48,8 +48,8 @@
     <section id="demo" class="demo" aria-labelledby="demo-title">
       <div class="demo-copy">
         <span class="small-label">Interactive example</span>
-        <h2 id="demo-title">Who’s <em>waiting?</em></h2>
-        <p>You’ve got a rehearsal timer, a ticket page and a playlist in progress. One agent has a question.</p>
+        <h2 id="demo-title">Three chats.<br>One <em>needs you.</em></h2>
+        <p>Two agents are working on a ticket page and a playlist. The third has a question about your rehearsal timer.</p>
         <p id="cue">Choose <strong>Needs you</strong> to find it.</p>
         <small>Illustrated workflow · Sample projects.<br> No account, file changes or model calls.</small>
       </div>
@@ -68,9 +68,9 @@
       </div>
     </section>
     <section class="tools" aria-label="What you can do">
-      <article><span class="mark" aria-hidden="true">&gt;_</span><h3>Bring your agents</h3><p>Use Codex or Claude Code with your own CLI and sign-in. Choose the agent and permission mode for each conversation.</p></article>
-      <article><span class="mark" aria-hidden="true">±</span><h3>Check the work</h3><p>Open the diff, files, preview or terminal beside the chat. Select a line and send feedback while the change is in front of you.</p></article>
-      <article><span class="mark" aria-hidden="true">✓</span><h3>Clear the list</h3><p>Settle finished conversations. Choose <strong>Show settled</strong> in History to find one again, then <strong>Unsettle</strong> to pick up where you left off.</p></article>
+      <article><span class="mark" aria-hidden="true">&gt;_</span><h3>Start with the agents you use</h3><p>Bring your existing Codex or Claude Code sign-in. Pick an agent and its permissions when you start a chat.</p></article>
+      <article><span class="mark" aria-hidden="true">±</span><h3>Go from edit to preview</h3><p>Review a diff, run tests in the terminal and preview your app in the same window. Select a line to tell your agent what to change.</p></article>
+      <article><span class="mark" aria-hidden="true">✓</span><h3>Pick up where you left off</h3><p>Settle finished chats to keep active work in view. To return to one, choose <strong>Show settled</strong> in History, then <strong>Unsettle</strong>.</p></article>
     </section>
     <section class="beta" id="beta" aria-labelledby="beta-title">
       <div><div class="product"><img src="mark.svg" alt="" width="35" height="35">codeQomposer</div><h2 id="beta-title">Windows <em>beta.</em></h2>
@@ -114,7 +114,7 @@ node --test</code></pre></details></li>
     <section id="questions" class="answers" aria-labelledby="faq-title">
       <h2 id="faq-title">Before <em>you start.</em></h2>
       <div>
-        <details><summary>Why does Windows say myHarness Preview?</summary><p>The installer keeps the old name in its file details and installation folder. Open <strong>codeQomposer</strong> from Start after installation. If you used an earlier preview, quit it and back up your projects and profile first. See the <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.0.34-myharness-b/docs/user/install.md">install guide</a>.</p></details>
+        <details><summary>Why does Windows say myHarness Preview?</summary><p>The executable still uses the name <code>myHarness Preview.exe</code>. Fresh installs default to <code>%LOCALAPPDATA%\Programs\codeQomposer</code>. Upgrades keep the existing folder. Open <strong>codeQomposer</strong> from Start. If you used an earlier preview, quit it and back up your projects and profile first. See the <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/prod/docs/user/install.md">install guide</a>.</p></details>
         <details><summary>Which download do I need?</summary><p>Use the Windows x64 Setup file to install the app. GitHub’s source archives include the app’s source code. The separate LGPL archive contains library sources. This beta has no Mac, Linux or phone app.</p></details>
         <details><summary>Is this part of EffortKit?</summary><p>codeQomposer is a separate desktop workspace. The <a href="../effortkit/">four EffortKit tools</a> are optional and install separately.</p></details>
         <details><summary>Does it include model access?</summary><p>No. Bring your own agent sign-in or provider account. Model availability, costs and usage limits depend on the provider.</p></details>
@@ -124,5 +124,5 @@ node --test</code></pre></details></li>
       </div>
     </section>
   </main>
-  <footer><a href="../">← ExtraHighEffort Labs</a><a href="#main">Back to top ↑</a><div class="socials"><a href="https://x.com/ExtraHighEffort" aria-label="ExtraHighEffort on X"><img src="../x.svg" width="34" height="34" alt=""></a><a href="https://www.instagram.com/extrahigheffort/" aria-label="ExtraHighEffort on Instagram"><img src="../instagram.svg" width="34" height="34" alt=""></a></div></footer>
+  <footer><a class="signature" href="../"><strong>ExtraHighEffort Labs.</strong> <em>Effortless development.</em></a><a href="#main">Back to top ↑</a><div class="socials"><a href="https://x.com/ExtraHighEffort" aria-label="ExtraHighEffort on X"><img src="../x.svg" width="34" height="34" alt=""></a><a href="https://www.instagram.com/extrahigheffort/" aria-label="ExtraHighEffort on Instagram"><img src="../instagram.svg" width="34" height="34" alt=""></a></div></footer>
 </body></html>
