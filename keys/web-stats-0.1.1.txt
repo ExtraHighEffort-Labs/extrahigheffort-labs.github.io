@@ -1,0 +1,7 @@
+ExtraHighEffort Labs · web/stats v0.1.1
+
+Our release signing key has this SHA-256 fingerprint (DER SPKI).
+
+3c735b56f67150f9fd86429eb52dd82b09af37c59e81fc9aa9f1a64fbf35882f
+
+Check it before verifying the signed manifest. Stop if it differs.
