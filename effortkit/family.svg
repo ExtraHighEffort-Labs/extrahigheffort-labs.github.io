@@ -1,5 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="220 135 1060 285" fill="#fff9e9" stroke="#151412" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
-<defs>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="229 154 1035 260" fill="#fff9e9" stroke="#151412" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"><defs>
             <!-- All poses use the same case and face. Only the gaze and costume change. -->
             <g id="effort-case" stroke-width="5">
   <defs>
@@ -37,10 +36,7 @@
               <use xlink:href="#labs-star" transform="translate(0 -6) scale(.84 .73) translate(-20 -20)"/>
             </g>
             <path id="glint" d="M0-34Q3-3 25 0Q3 3 0 34Q-4 3-25 0Q-3-3 0-34Z"/>
-          </defs>
-<g transform="translate(70 52) scale(.775)"><ellipse cx="380" cy="409" rx="92" ry="9" stroke="none" fill="#151412"/><ellipse cx="583" cy="409" rx="92" ry="9" stroke="none" fill="#151412"/><ellipse cx="826" cy="433" rx="124" ry="9" stroke="none" fill="#151412"/><ellipse cx="1092" cy="409" rx="92" ry="9" stroke="none" fill="#151412"/><ellipse cx="1322" cy="409" rx="92" ry="9" stroke="none" fill="#151412"/>
-<g transform="translate(273 190) scale(0.92)" stroke-width="3.8">
-            <g class="head">
+          </defs><ellipse cx="339" cy="366" rx="71" ry="7" fill="#151412" opacity=".9" stroke="none"/><ellipse cx="503" cy="366" rx="71" ry="7" fill="#151412" opacity=".9" stroke="none"/><ellipse cx="666" cy="366" rx="71" ry="7" fill="#151412" opacity=".9" stroke="none"/><ellipse cx="834" cy="366" rx="71" ry="7" fill="#151412" opacity=".9" stroke="none"/><ellipse cx="1001" cy="366" rx="71" ry="7" fill="#151412" opacity=".9" stroke="none"/><ellipse cx="1165" cy="366" rx="71" ry="7" fill="#151412" opacity=".9" stroke="none"/><rect x="298" y="292" width="82" height="51" rx="18" fill="#151412" stroke-width="3"/><rect x="462" y="292" width="82" height="51" rx="18" fill="#151412" stroke-width="3"/><rect x="625" y="292" width="82" height="51" rx="18" fill="#151412" stroke-width="3"/><rect x="793" y="292" width="82" height="51" rx="18" fill="#151412" stroke-width="3"/><rect x="960" y="292" width="82" height="51" rx="18" fill="#151412" stroke-width="3"/><rect x="1124" y="292" width="82" height="51" rx="18" fill="#151412" stroke-width="3"/><g transform="translate(252 193) scale(.717)" stroke-width="4.5"><g class="head">
               <g transform="translate(120 114) rotate(9) scale(.65) translate(-261 -185)" stroke-width="6">
                 <use xlink:href="#effort-case"/>
                 <g transform="translate(-9 3)"><g class="gaze"><use class="eyes" xlink:href="#effort-eyes"/></g></g>
@@ -51,7 +47,7 @@
                 <path class="drop" d="M110 144Q78 178 101 186Q126 191 110 144Z" fill="#98e4ff"/>
               </g>
             </g>
-            <path class="rays" d="M199 37l12-18m1 32 17-6M179 29l-1-16"/>
+            <path class="rays" d="M184 22l8-13m8 31 13-5"/>
             <path d="M199 151Q248 221 168 218L116 214" fill="none" stroke-width="15"/>
             <g class="watch">
               <g transform="translate(58 175) rotate(-16)">
@@ -66,8 +62,7 @@
               <rect x="111" y="197" width="15" height="34" rx="6" fill="#ff7d99" transform="rotate(-10 118 214)"/>
             </g>
           </g>
-<g transform="translate(475 194) scale(0.9)" stroke-width="3.8">
-            <defs>
+<g transform="translate(417 197) scale(.721)" stroke-width="4.5"><defs>
               <g id="typing-glove">
                 <rect x="40" y="166" width="19" height="32" rx="7" transform="rotate(-25 49 182)"/>
                 <path d="M55 195Q44 175 67 169Q90 156 104 183Q114 201 96 200Q90 209 79 203Q65 211 55 195Z"/>
@@ -93,36 +88,7 @@
             <use class="left-hand" xlink:href="#typing-glove"/>
             <g transform="translate(240 0) scale(-1 1)"><use class="right-hand" xlink:href="#typing-glove"/></g>
           </g>
-<g transform="translate(659 135) scale(0.668)" stroke-width="5.5"><g class="hop">
-            <!-- Rubber hose legs and high tops -->
-            <path d="M237 282Q222 370 151 338M299 279Q308 367 376 372" fill="none" stroke-width="27"/>
-            <g transform="translate(141 338) rotate(76) scale(.78)">
-              <use class="back-shoe" xlink:href="#high-top"/>
-            </g>
-            <g transform="translate(374 368) rotate(-16)">
-              <use class="front-shoe" xlink:href="#high-top"/>
-            </g>
-            <g transform="rotate(-9 270 190)">
-              <use xlink:href="#effort-case"/>
-              <g class="gaze"><use class="eyes" xlink:href="#effort-eyes"/></g>
-            </g>
-            <!-- Gloves -->
-            <path d="M136 222Q26 248 76 286M398 215Q469 222 458 171" fill="none" stroke-width="23"/>
-            <g transform="translate(76 286) rotate(-22)">
-              <rect x="-22" y="-20" width="44" height="18" rx="8"/>
-              <path d="M-21-3Q-41 7-32 33Q-25 44-15 39Q-4 49 5 40Q28 44 23 18Q44 28 38 10Q35-4 19-4Z"/>
-              <path d="M-15 39l-3-13M5 40V27"/>
-            </g>
-            <g class="thumb">
-              <g transform="translate(457 167) rotate(12)">
-                <rect x="-25" y="-7" width="53" height="19" rx="8"/>
-                <path d="M-19-7Q-42-33-19-52Q-8-63-10-87Q-7-104 7-93Q22-82 12-56H34Q52-54 43-39Q52-30 41-22Q45-7 25-7Z"/>
-                <path d="M43-39H26m15 17H27M12-56Q4-45 1-32" fill="none"/>
-              </g>
-            </g>
-          </g>
-        </g>
-<g transform="translate(961 210) scale(0.495)" stroke-width="6.8"><defs><g id="cuff">
+<g transform="translate(719 195) scale(.438)" stroke-width="7.5"><defs><g id="cuff">
  <rect x="112" y="324" width="31" height="53" rx="10" transform="rotate(5 128 350)"/>
  <path d="M137 331Q144 311 174 310L194 314Q207 319 203 332Q218 336 211 351Q219 365 205 372Q206 387 188 388L154 384Q137 381 136 366Z"/>
  <path d="M202 332L181 329M210 351L185 348M205 372L183 369" fill="none"/>
@@ -163,9 +129,32 @@
  <g class="spark"><path d="M264 282Q267 308 294 314Q267 318 264 343Q259 318 234 314Q260 309 264 282Z" fill="#ffda42" stroke-width="4"/>
  <path d="M228 303l-12-8M298 303l13-8" fill="none"/></g>
 </g></g>
-<g transform="translate(1213 184) scale(0.93)" stroke-width="3.8">
-            <defs>
-              <path id="receipt" d="M139 184C137 164 154 156 171 163C197 174 178 209 205 219C228 227 245 210 268 212"/>
+<g transform="translate(661 257)" stroke-width="3.5"><path d="M-53 25Q-111 60-51 86M52 14Q93 17 78 66" stroke="#151412" fill="none" stroke-width="12"/><g transform="rotate(-4) scale(.505) translate(-261 -185)" stroke-width="6.8"><use xlink:href="#effort-case" transform="translate(0 0)"/><use xlink:href="#effort-eyes" transform="translate(4 -2)"/></g>
+<path d="M-3 58L-28 47Q-39 45-38 59L-37 75Q-35 82-25 77L-2 69 23 79Q34 82 34 72L35 54Q33 43 23 48L0 59Z" fill="#ff76ad"/><rect x="-9" y="55" width="16" height="16" rx="5" fill="#ffda42" stroke-width="3"/><path d="M-85 106l17-32 67 7 60-7 15 32-70 7Z"/><path d="M-1 83l4 27m-56-22 38 4m-43 5 34 4m35-12 22-3m-23 13 38-5" stroke="#151412" fill="none" stroke-width="2.5"/><g transform="translate(-52 83) rotate(-17) scale(.56)" stroke-width="6">              <rect x="-22" y="-20" width="44" height="18" rx="8"/>
+              <path d="M-21-3Q-41 7-32 33Q-25 44-15 39Q-4 49 5 40Q28 44 23 18Q44 28 38 10Q35-4 19-4Z"/>
+              <path d="M-15 39l-3-13M5 40V27"/>
+            </g>
+<path d="M65 70L103 -55" stroke="#151412" fill="none" stroke-width="5"/><circle cx="103" cy="-55" r="5" fill="#ffda42" stroke-width="3"/><rect x="49" y="48" width="38" height="33" rx="13" fill="#fff9e9" stroke-width="3.5"/><path d="M73 59l13 3m-14 6 11 3" stroke="#151412" fill="none" stroke-width="3"/></g>
+<path d="M1116 275Q1073 299 1098 333M1221 264Q1264 309 1218 340" stroke="#151412" fill="none" stroke-width="11"/><g transform="translate(1160 256) rotate(13) scale(.489) translate(-242 -185)" stroke-width="6.8"><g transform="rotate(-7 248 184) translate(-17 -3)">
+    <use xlink:href="#effort-case"/>
+    <g class="gaze"><g class="eyes" fill="#fff9e9" stroke="none"><ellipse cx="273" cy="169" rx="10" ry="24"/><ellipse cx="347" cy="169" rx="10" ry="24"/></g></g>
+    <g stroke="#fffaf0" stroke-width="5" fill="none">
+      <circle cx="264" cy="170" r="35"/><circle cx="339" cy="170" r="35"/>
+      <path d="M295 156Q301 151 308 156M227 161l-20 -3m166 4 5-1"/>
+      <path d="M241 165q3-12 14-16m61 16q3-12 14-16" stroke-width="3.5"/>
+    </g>
+    <path d="M210 155l-70-28" fill="none" stroke-width="7"/>
+    <path d="M205 300l40 32 32-26 34 27 26-34" fill="#fff9e9"/>
+    <path d="M254 315l23-11 19 16-12 17h-18zM266 337h18l9 28-16 16-22-16z" fill="#ff8067"/>
+    <path d="M122 78Q138 36 201 42Q250 17 302 43Q336 48 351 81Q234 70 180 95Z" fill="#86deb4"/>
+    <path d="M206 46Q228 45 261 77M188 49Q174 61 176 85" fill="none" stroke-width="3.5"/>
+    <ellipse cx="222" cy="39" rx="13" ry="7" fill="#ffda42"/>
+    <path d="M179 91Q293 66 380 89C414 100 400 115 369 111L192 107Z" fill="#86deb4"/>
+    <path d="M180 94Q282 87 383 107" fill="none" stroke-width="3"/>
+  </g>
+  </g>
+<g transform="translate(921 198) scale(.721)" stroke-width="4.5"><defs>
+              <path id="receipt" d="M139 184C137 164 154 156 171 163C197 174 178 209 205 219C228 227 245 210 268 212 C320 218 316 190 355 202S420 215 441 185"/>
               <g id="accountant-glove">
                 <rect x="40" y="166" width="19" height="32" rx="7" transform="rotate(-25 49 182)"/>
                 <path d="M55 195Q44 175 67 169Q90 156 104 183Q114 201 96 200Q90 209 79 203Q65 211 55 195Z"/>
@@ -191,7 +180,7 @@
               <use xlink:href="#receipt" stroke="#fffdf6" stroke-width="24"/>
               <use class="lines" xlink:href="#receipt" stroke-width="15" stroke-dasharray="1.8 3.8 1.8 3.8 1.8 8"/>
               <use xlink:href="#receipt" stroke="#fffdf6" stroke-width="4"/>
-              <path transform="translate(268 212) rotate(4)" d="M-1-15.500l5 5.5-5.5 5.5 5 5-6 5 4.5 5.5-6 4.5" fill="#fffdf6" stroke-linecap="round"/>
+              <path transform="translate(441 185) rotate(-31)" d="M-1-15.500l5 5.5-5.5 5.5 5 5-6 5 4.5 5.5-6 4.5" fill="#fffdf6" stroke-linecap="round"/>
             </g>
             <path d="M34 225l13-41h104l13 41v9H34Z" fill="#ff7d99"/>
             <path d="M34 225h130" fill="none"/>
@@ -207,8 +196,6 @@
               <path d="M178 150Q186 139 198 144Q213 143 216 158Q219 171 205 177Q193 181 184 172Q174 164 178 150Z"/>
               <path d="M182 157l13 3m-11 6 11 2" fill="none"/>
             </g></g>
-<use xlink:href="#glint" transform="translate(244 150) rotate(0) scale(0.8)" fill="#ffda42"/>
-<use xlink:href="#glint" transform="translate(704 210) rotate(0) scale(0.6)" fill="#fff9e9"/>
-<use xlink:href="#glint" transform="translate(941 198) rotate(0) scale(0.53)" fill="#ffda42"/>
-<use xlink:href="#glint" transform="translate(1504 185) rotate(0) scale(0.75)" fill="#fff9e9"/>
-</g></svg>
+<g transform="translate(1213 340) rotate(12) scale(.64) translate(-76 -182)" stroke-width="5"><use xlink:href="#typing-glove" transform="translate(0 0)"/></g>
+<g transform="translate(1149 313) rotate(-8)" stroke-width="4"><path d="M-26 31L-53 63" stroke="#151412" fill="none" stroke-width="15"/><path d="M-27 32L-51 60" stroke="#ff846d" fill="none" stroke-width="8"/><circle cx="0" cy="0" r="43" fill="#ffda42" stroke-width="4"/><circle cx="0" cy="0" r="35" fill="#b6eeff" stroke-width="3"/><path d="M-23 13L-10 0L0 10L19 -10" stroke="#151412" fill="none" stroke-width="4"/><circle cx="19" cy="-10" r="5" fill="#ff846d" stroke-width="3"/><path d="M-23-9Q-20-21-10-24" stroke="#fff9e9" fill="none" stroke-width="4"/><rect x="-59" y="36" width="27" height="25" rx="8" fill="#fff9e9" stroke-width="3"/><path d="M-54 43l-7 2m11 5-8 4" stroke="#151412" fill="none" stroke-width="2.4"/></g>
+</svg>

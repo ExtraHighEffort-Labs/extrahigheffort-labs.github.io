@@ -11,6 +11,7 @@
     wire: ['CostWire', 'costwire'],
     deep: ['DeepSeek Harness ACP', 'deepseek-harness-acp'],
     z: ['ZCode ACP', 'zcode-acp'],
+    stats: ['web/stats', 'Web-Stats'],
   };
   const origin = 'https://github.com/ExtraHighEffort-Labs/';
   const kit = mode === 'kit';
@@ -21,9 +22,10 @@
     const first = all
       ? 'Help me set up EffortKit. Ask which tools I want (' + list(ids) + ') and install only those.'
       : 'Set up ' + list(ids) + ' on this computer.';
-    const sources = ids.map(id => origin + tools[id][1] + (id === 'deep' ? '/releases/latest' : '')).join('\n');
+    const sources = ids.map(id => origin + tools[id][1] + (id === 'stats' ? '/releases/tag/v0.1.1' : id === 'deep' ? '/releases/latest' : '')).join('\n');
     return first + '\n' + sources + '\n\n' +
       'Check my OS and follow each official README. Use the latest stable GitHub release and verify its checksum. ' +
+      (ids.includes('stats') ? 'If web/stats is selected, use v0.1.1. Verify the release key against the Labs fingerprint at https://extrahigheffort-labs.github.io/keys/web-stats-0.1.1.txt and check the signed manifest and all five files. Stop on a mismatch. Start with a local sample demo on Node 24.16+ (24.x). Ask before upgrading or connecting real sites. Keep codes private. ' : '') +
       (ids.includes('burn') ? 'If I use a myBurnRate hub, remind me to update it first. ' : '') +
       (ids.includes('wire') ? 'Before upgrading CostWire, ask me first and verify a backup. Older versions cannot read a converted database. ' : '') +
       (ids.includes('z') ? 'For ZCode ACP, prefer Windows x64 Setup. Use the runtime it finds. Add an argument in T3 only if Setup shows one. Check /compatibility locally. ' : '') +

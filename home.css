@@ -91,3 +91,19 @@ h3 {font-size:clamp(1.25rem,2.1vw,2.25rem); letter-spacing:-.05em; line-height:1
 .feature:is(:hover,:focus-visible){box-shadow:5px 5px var(--ink)}
 .toolset{margin-top:clamp(1.4rem,2.4vw,2.6rem)}
 @media(max-width:43rem){.feature{grid-template-columns:1fr}.feature>img{border:0;border-bottom:var(--line);height:auto}.feature h3{font-size:clamp(2.1rem,8vw,3rem)}}
+
+/* A full row for the fifth tool. */
+.analyst{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,36fr) minmax(0,64fr)}
+.analyst .stats{background:#b9abff;aspect-ratio:auto;border:0;border-right:var(--line);min-height:12rem;position:relative}
+.analyst .stats img{position:absolute;width:92%;height:92%;object-fit:contain}
+.analyst .details{gap:.7rem;padding:clamp(1.1rem,2vw,2rem)}
+.analyst .details p{max-width:50ch}
+.analyst .version{background:#b9abff}
+@media(prefers-reduced-motion:no-preference){
+  .analyst .stats img{transition:transform .3s ease}
+  .analyst:is(:hover,:focus-visible) .stats img{transform:rotate(-3deg) scale(1.04)}
+}
+@media(max-width:43rem){
+  .analyst{display:flex}
+  .analyst .stats{min-height:0;aspect-ratio:2.5;border-right:0;border-bottom:var(--line)}
+}
