@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffda42">
-  <meta name="description" content="Set up DeepSeek Harness or ZCode in codeQomposer. Run coding agents in parallel, review diffs and preview changes in one Windows workspace.">
+  <meta name="description" content="Give Claude and Codex the same prompt in codeQomposer. Compare two websites, pin your favorite details and review the next draft before you send it.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <title>codeQomposer — Five agents. As easy as one.</title>
@@ -12,39 +12,136 @@
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/codeqomposer/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="codeQomposer — Five agents. As easy as one.">
-  <meta property="og:description" content="Set up DeepSeek Harness or ZCode in codeQomposer. Run coding agents in parallel, review diffs and preview changes in one Windows workspace.">
+  <meta property="og:description" content="Give Claude and Codex the same prompt in codeQomposer. Compare two websites, pin your favorite details and review the next draft before you send it.">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/codeqomposer/">
-  <meta property="og:image" content="https://extrahigheffort-labs.github.io/codeqomposer/social.png">
-  <meta property="og:image:alt" content="Effort the Conductor directs three chat windows with a baton. Three chats. One needs you.">
+  <meta property="og:image" content="https://extrahigheffort-labs.github.io/codeqomposer/side-b/cover.jpg">
+  <meta property="og:image:alt" content="One prompt. Two websites. A split vinyl record pairs Claude’s pool with Codex’s record shop.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="../inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="page.css">
+  <link rel="stylesheet" href="compare.css">
+  <script src="compare.js" defer></script>
   <script src="conductor.js" defer></script>
-  <script src="demo.js" defer></script>
+  <script src="demo.js?v=side-b" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header>
     <a class="brand" href="../"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="6" d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"/></svg>ExtraHighEffort Labs</a>
-    <nav aria-label="Main"><a href="#demo">Try it</a><a href="#start">First project</a><a href="#questions">FAQ</a><a class="github" href="#beta">Windows beta ↓</a></nav>
+    <nav aria-label="Main"><a href="#compare">Compare</a><a href="#challenge">Challenge</a><a href="#demo">Chats</a><a href="#questions">FAQ</a><a class="github" href="#beta">Windows beta ↓</a></nav>
   </header>
   <main id="main">
     <section class="opening" aria-labelledby="title">
       <div class="pitch">
         <div class="product"><img src="mark.svg" width="38" height="38" alt="">codeQomposer <span class="version">0.0.034c beta</span></div>
         <h1 id="title">Five agents.<br>As easy as <em>one.</em></h1>
-        <p>Set up DeepSeek Harness or ZCode right in the app. See which agent needs an answer, review the diff and preview the result without leaving the chat.</p>
-        <div class="actions"><a href="#demo" class="button">Try the demo <span aria-hidden="true">↓</span></a><a href="#beta">Get the beta</a></div>
+        <p>Give Claude and Codex the same brief. Compare their designs side by side, pin the parts you love and review the next draft before you send it.</p>
+        <div class="actions"><a href="#compare" class="button">Try Compare <span aria-hidden="true">↓</span></a><a href="#beta">Get the Windows beta</a></div>
         <small>Windows x64 · Bring your own agent account</small>
       </div>
-      <div class="stage">
-        <img src="effort.png" width="1680" height="1140" alt="Effort in a pink bow tie, conducting three floating chat windows with a baton.">
-        <canvas width="1680" height="1140" data-conductor aria-hidden="true"></canvas>
-        <button type="button" data-motion hidden>Pause motion</button>
+      <figure class="session" id="film">
+        <div class="player">
+          <video id="session-video" src="side-b/claude-vs-codex.mp4" width="1280" height="720" controls playsinline preload="none" poster="side-b/cover.webp" aria-label="Claude vs Codex, the vinyl shop challenge">
+            <track kind="captions" src="side-b/english.vtt" srclang="en" label="English">
+          </video>
+          <button hidden type="button" id="play-session" aria-label="Play Claude vs Codex, 30 seconds">
+            <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M10 5.8v20.4L26.7 16z"/></svg>
+          </button>
+        </div>
+        <figcaption>
+          <span><b>B-Side Session 01</b> · 0:30</span>
+          <details>
+            <summary>Transcript</summary>
+            <p>Wait… why are we still arguing about Claude versus Codex, when you can make them compete? Same prompt. Same commit. Separate worktrees.</p>
+            <p>Claude made this. <i>A swimmer circles a blue vinyl record.</i> Codex made this! <i>A sunset sleeve sits under “Fresh wax.”</i></p>
+            <p>Okay, but… I want both! So I pin the pool from this one, the headline from that one, and both go in a new draft. Nothing runs till I hit send.</p>
+            <p>It’s called codeQomposer! So… who wins? A, or B?</p>
+            <p>The two sites were built separately from one brief. The video illustrates Compare with sample data. AI voice and sound effects by ElevenLabs. <a href="side-b/claude-vs-codex.mp4">Open the MP4</a>.</p>
+          </details>
+          <p id="play-help" role="status" hidden>Playback unavailable. <a href="side-b/claude-vs-codex.mp4">Open the video</a> or read the transcript above.</p>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="compare" aria-labelledby="compare-title">
+      <div class="compare-copy">
+        <span class="small-label">Interactive demo · Compare</span>
+        <h2 id="compare-title">A, B or <em>both?</em></h2>
+        <p>Claude turned a record into a swimming pool. Codex came up with “Fresh wax.” Which parts would you keep?</p>
+      </div>
+      <div class="decks">
+        <div class="deck-switch" role="group" aria-label="Choose a preview" hidden>
+          <button type="button" data-split="100" aria-pressed="false"><b>A</b> Claude</button>
+          <button type="button" data-split="50" aria-pressed="true">Slider</button>
+          <button type="button" data-split="0" aria-pressed="false"><b>B</b> Codex</button>
+        </div>
+        <div class="sleeves">
+          <figure class="sleeve a">
+            <img src="side-b/claude-640.webp" srcset="side-b/claude-640.webp 640w, side-b/claude-1200.webp 1200w" sizes="(max-width: 49rem) 92vw, (max-width: 95rem) 40vw, 600px" alt="Claude’s pink Side B shop with a blue vinyl swimming pool and a Deep End sleeve." width="640" height="640" loading="lazy">
+            <span class="marker" aria-hidden="true" hidden></span>
+          </figure>
+          <figure class="sleeve b">
+            <img src="side-b/codex-640.webp" srcset="side-b/codex-640.webp 640w, side-b/codex-1200.webp 1200w" sizes="(max-width: 49rem) 92vw, (max-width: 95rem) 40vw, 600px" alt="Codex’s cream Side B shop with the headline Fresh wax. above the Solar Drift sunset cover." width="640" height="640" loading="lazy">
+            <span class="marker" aria-hidden="true" hidden></span>
+          </figure>
+          <div class="divider" aria-hidden="true" hidden>
+            <svg viewBox="0 0 32 24"><path d="m10 5-7 7 7 7m12-14 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <input type="range" id="mix" min="0" max="100" value="50" aria-label="Compare Claude and Codex designs" aria-describedby="mix-help" hidden>
+        </div>
+        <label for="mix" id="mix-help" hidden>Drag the divider or use the arrow keys.</label>
+      </div>
+      <div class="combine">
+        <div id="parts" hidden>
+          <h3>Combine parts</h3>
+          <div class="pin-list">
+            <button type="button" data-pin="pool" aria-pressed="false">
+              <span class="sample pool" aria-hidden="true"></span>
+              <span><small>A · Claude</small>Keep the pool</span>
+              <span class="pin-action" aria-hidden="true">+ Pin</span>
+            </button>
+            <button type="button" data-pin="headline" aria-pressed="false">
+              <span class="sample headline" aria-hidden="true"></span>
+              <span><small>B · Codex</small>Keep the headline</span>
+              <span class="pin-action" aria-hidden="true">+ Pin</span>
+            </button>
+          </div>
+          <div class="mix-actions">
+            <button type="button" id="review" class="button" disabled>Review draft <span aria-hidden="true">→</span></button>
+            <small id="pin-count" role="status">Pin one or both to start.</small>
+          </div>
+        </div>
+        <div id="draft" hidden>
+          <h3 tabindex="-1">Review draft <span>Unsent</span></h3>
+          <p id="draft-text"></p>
+          <div class="mix-actions">
+            <button type="button" class="button" data-copy="draft-text" hidden>Copy draft</button>
+            <button type="button" id="edit-pins">Edit pins</button>
+            <span role="status"></span>
+          </div>
+        </div>
+        <noscript><p>Claude made the pool. Codex wrote the headline. Turn on JavaScript to slide between them and pin details in a sample draft.</p></noscript>
+        <small class="local-note">Two separately built examples. This demo runs in your browser without calling an agent.</small>
+        <a class="to-brief" href="#challenge">Try the same prompt ↓</a>
       </div>
     </section>
-    <div class="credit">An independent, unofficial fork of <a href="https://github.com/pingdotgg/t3code">T3 Code</a>. No affiliation with or endorsement by T3 Tools, Inc.</div>
+    <section id="challenge" aria-labelledby="challenge-title">
+      <div class="brief-head">
+        <h2 id="challenge-title">Try the <em>vinyl shop</em> challenge.</h2>
+        <a href="#beta">Get the Windows beta ↓</a>
+      </div>
+      <div class="example">
+        <p id="shop-brief">Build a mobile homepage for Side B, an indie vinyl shop. Feature one record with an original cover and a clear buy button.</p>
+        <button type="button" data-copy="shop-brief" hidden>Copy prompt</button>
+        <span role="status"></span>
+      </div>
+      <ol class="steps">
+        <li><h3>Start in Git</h3><p>Open a practice project with at least one commit in codeQomposer. Connect Claude Code and Codex, or use two models you already have. Each uses its own allowance.</p></li>
+        <li><h3>Give both the brief</h3><p>In a new chat, open the model picker. Choose <strong>Compare</strong>, pick a second model and select <strong>Use both</strong>. Send the prompt once. Each model starts from the same commit in its own worktree.</p></li>
+        <li><h3>Keep your favorites</h3><p>Use <strong>Slider</strong> to compare snapshots. Choose <strong>Combine parts</strong>, pin a detail from each and add notes. <strong>Review draft</strong> lets you read the next prompt before you send it.</p></li>
+      </ol>
+      <div class="brief-links"><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/prod/docs/user/thread-sidebar.md#compare-models">Read the Compare guide ↗</a><a href="#start">Only have one agent? Try the timer ↓</a></div>
+    </section>
     <section id="demo" class="demo" aria-labelledby="demo-title">
       <div class="demo-copy">
         <span class="small-label">Interactive example</span>
@@ -68,6 +165,11 @@
       </div>
     </section>
     <section class="tools" id="agents" aria-label="What you can do">
+      <div class="stage">
+        <img src="effort.png" loading="lazy" width="1680" height="1140" alt="Effort in a pink bow tie, conducting three floating chat windows with a baton.">
+        <canvas width="1680" height="1140" data-conductor aria-hidden="true"></canvas>
+        <button type="button" data-motion hidden>Pause motion</button>
+      </div>
       <article><span class="mark" aria-hidden="true">&gt;_</span><h3>Choose your agent</h3><p>Use your Codex or Claude Code sign-in. For DeepSeek Harness or ZCode, choose <strong>Set up</strong> on the Welcome screen and sign in. No config files to edit.</p></article>
       <article><span class="mark" aria-hidden="true">±</span><h3>Keep edits separate</h3><p>Choose <strong>New worktree</strong> for each parallel task to give it its own Git branch and folder. Review each diff before you bring the changes together.</p></article>
       <article><span class="mark" aria-hidden="true">✓</span><h3>Pick up where you left off</h3><p>Settle finished chats to keep active work in view. To return to one, choose <strong>Show settled</strong> in History, then <strong>Unsettle</strong>.</p></article>
@@ -108,7 +210,7 @@ node --test</code></pre></details></li>
       </ol>
       <div class="example">
         <p id="example-text">The countdown can go below zero. Show me why and wait for my approval. Then fix only timer.js so the timer stops at zero. Leave the tests unchanged.</p>
-        <button id="copy" hidden>Copy prompt</button>
+        <button type="button" id="copy" data-copy="example-text" hidden>Copy timer prompt</button>
         <span role="status" id="copied"></span>
       </div>
     </section>
@@ -125,6 +227,7 @@ node --test</code></pre></details></li>
         <details><summary>How can I help test?</summary><p>Tell us the first step that confused you. Note the Windows and app versions, agent, expected result and what you saw. Leave out prompts, private paths, account details, keys and raw logs.</p><p><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/issues/new/choose">Give beta feedback</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/security/advisories/new">Report privately</a></p></details>
       </div>
     </section>
+    <div class="credit">An independent, unofficial fork of <a href="https://github.com/pingdotgg/t3code">T3 Code</a>. No affiliation with or endorsement by T3 Tools, Inc.</div>
   </main>
   <footer><a class="signature" href="../"><strong>ExtraHighEffort Labs.</strong> <em>Effortless development.</em></a><a href="#main">Back to top ↑</a><div class="socials"><a href="https://x.com/ExtraHighEffort" aria-label="ExtraHighEffort on X"><img src="../x.svg" width="34" height="34" alt=""></a><a href="https://www.instagram.com/extrahigheffort/" aria-label="ExtraHighEffort on Instagram"><img src="../instagram.svg" width="34" height="34" alt=""></a></div></footer>
 </body></html>

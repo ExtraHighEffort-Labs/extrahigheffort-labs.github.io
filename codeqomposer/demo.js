@@ -93,19 +93,23 @@
     show(true);
   });
   show(false);
-  const copy = el('copy'), hint = el('copied'), prompt = el('example-text');
-  copy.hidden = false;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(prompt.textContent);
-      hint.textContent='Copied.';
-    } catch {
-      const selected=window.getSelection();
-      selected.removeAllRanges();
-      const range=document.createRange();
-      range.selectNodeContents(prompt);
-      selected.addRange(range);
-      hint.textContent='Text selected. Copy it manually.';
-    }
-  });
+  for (const copy of document.querySelectorAll('[data-copy]')) {
+    const prompt = el(copy.dataset.copy);
+    const hint = copy.parentElement.querySelector('[role=status]');
+    copy.hidden = false;
+    copy.addEventListener('click', async () => {
+      hint.textContent = '';
+      try {
+        await navigator.clipboard.writeText(prompt.textContent);
+        hint.textContent = 'Copied.';
+      } catch {
+        const selected = window.getSelection();
+        const range = document.createRange();
+        range.selectNodeContents(prompt);
+        selected.removeAllRanges();
+        selected.addRange(range);
+        hint.textContent = 'Text selected. Copy it manually.';
+      }
+    });
+  }
 })();

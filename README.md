@@ -6,7 +6,11 @@ The home page and myBurnRate page check GitHub for the latest stable myBurnRate 
 
 The DeepSeek review example runs entirely in the page. The buttons simulate decisions and never start a process. The stable commands and agent setup follow v0.0.104. ACP v2 remains a protocol preview. The steering, branching and usage examples depend on client support. The setup page copies commands only on request.
 
-codeQomposer is a standalone Windows x64 beta. The conversation example runs locally with sample data. Its Setlist ZIP contains a deliberate failing test. The 0.0.034c page links to the [tagged public beta](https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/tag/v0.0.34-myharness-c). Verify the exact installer against the published checksum and the build team’s digest before changing both version labels. Retest the timer and its ZIP whenever the tester guide changes.
+## codeQomposer
+
+The chat walkthrough and the Side B comparison run locally with sample data. The B-Side Session video illustrates Compare using two sites made separately from the same prompt. The native video player waits for a click. Keep the transcript, caption track and artwork in sync with the edit. Test slider keys, both pin orders, draft edits and manual copying when clipboard access is blocked. The challenge links to the [Compare guide](https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/prod/docs/user/thread-sidebar.md#compare-models).
+
+codeQomposer is a standalone Windows x64 beta. The Setlist ZIP contains a deliberate failing test. The 0.0.034c page links to the [tagged public beta](https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/tag/v0.0.34-myharness-c). Verify the exact installer against the published checksum and the build team’s digest before changing both version labels. Retest the timer and its ZIP whenever the tester guide changes.
 
 ## Updating the site
 
