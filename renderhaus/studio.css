@@ -1,0 +1,75 @@
+.intro .copy {background:#ff936e; min-width:0}
+h1 {display:flex; align-items:center; gap:.45rem .7rem; flex-wrap:wrap; font-size:clamp(1.4rem,2vw,2.1rem); letter-spacing:-.05em; font-weight:780}
+.copy .pitch {font-size:clamp(2.7rem,5.75vw,6.8rem); max-width:none; line-height:1; letter-spacing:-.065em; font-weight:690; margin:1.15rem 0}
+.copy p {max-width:42ch}
+.art {background:#ffda42; overflow:hidden}
+.art > svg {height:91%; width:96%}
+.clap {transform:rotate(-18deg); transform-origin:8px 0}
+@media (prefers-reduced-motion:no-preference) {
+  .clap {animation:slate .9s .35s both}
+  .art:hover .clap {animation:take-two .9s}
+  @keyframes slate {0%,100%{transform:rotate(-18deg)} 33%{transform:rotate(-28deg)} 46%,53%{transform:rotate(0deg)} 68%{transform:rotate(-22deg)}}
+  @keyframes take-two {0%,100%{transform:rotate(-18deg)} 22%{transform:rotate(-27deg)} 44%,53%{transform:rotate(0deg)}}
+}
+.watch {display:inline-flex; gap:.55rem; align-items:center; min-height:44px; font-weight:630}
+.watch span {font-size:.9em}
+#demo,#install,.steps {border-bottom:var(--line)}
+#demo,#install {display:grid; gap:1rem 4vw; padding:clamp(1.35rem,2.7vw,3.1rem) var(--pad); align-items:center}
+#demo {grid-template-columns:minmax(0,29fr) minmax(0,71fr); row-gap:.5rem}
+.demo-copy h2 {font-size:clamp(2.35rem,4.35vw,5rem)}
+.demo-copy p,#install p,.steps p {margin:.9rem 0; max-width:48ch; font-size:clamp(1rem,1.22vw,1.22rem); letter-spacing:-.02em; line-height:1.45; text-wrap:pretty}
+small,figcaption span {font:600 .85rem/1.45 Consolas,monospace}
+.players {display:grid; grid-template-columns:minmax(0,256fr) minmax(0,81fr); gap:1.45vw; align-items:center}
+figure {margin:0; min-width:0}
+video {display:block; width:100%; height:auto; background:#ffa8d1; border:var(--line); border-radius:12px; box-shadow:4px 4px var(--ink)}
+video:focus-visible {outline:4px solid #3434cc; outline-offset:4px}
+figcaption {display:flex; gap:.5rem; flex-wrap:wrap; align-items:baseline; justify-content:space-between; font-weight:650; margin-top:.25rem}
+figcaption a,summary {display:inline-flex; align-items:center; min-height:44px}
+details {grid-column:1/-1}
+summary {cursor:pointer; font-weight:580; text-decoration:underline; text-underline-offset:.2em}
+summary::before {content:"+"; margin-right:.5rem}
+details[open] summary::before {content:"−"}
+details p {max-width:72ch}
+.steps {display:grid; grid-template-columns:repeat(3,minmax(0,1fr))}
+.steps article {padding:clamp(1.3rem,2vw,2rem) var(--pad); background:#98e4ff}
+.steps article + article {border-left:var(--line); background:#b9abff}
+.steps article:last-child {background:#88ddb7}
+.steps h2 {font-size:clamp(1.65rem,2.3vw,2.7rem)}
+.steps p {margin-bottom:0}
+#install {grid-template-columns:minmax(0,45fr) minmax(0,55fr); align-items:start}
+#install .button {display:inline-flex; margin:.2rem .45rem .45rem 0}
+#install h3 {font-size:1.45rem; letter-spacing:-.045em}
+#install ol {padding-left:1.3em; margin:.6rem 0}
+#install li+li {margin-top:.6rem}
+.links {font-size:.97rem; font-weight:610; line-height:2; margin-top:.4rem}
+code {font:.98em Consolas,monospace; overflow-wrap:anywhere}
+@media(max-width:61rem){
+  #demo {grid-template-columns:1fr}
+  .demo-copy h2 br {display:none}
+  .demo-copy h2 em {margin-left:.1em}
+  .demo-copy p {max-width:65ch; margin:.5rem 0}
+  .players {gap:1rem; margin-top:.7rem}
+  .steps article {padding-inline:1.25rem}
+  .intro {grid-template-columns:55% 45%}
+  .copy .pitch {font-size:5.8vw}
+}
+@media(max-width:49rem){
+  header nav a:not(.github):not(:first-child) {display:none}
+  .steps,#install {grid-template-columns:1fr}
+  .steps article {padding:1rem var(--pad)}
+  .steps p,#install p {max-width:60ch}
+  .steps article + article {border:0; border-top:var(--line)}
+}
+@media(max-width:43rem){
+  .intro {grid-template-columns:1fr}
+  .intro .art {position:relative; inset:auto; width:auto; height:clamp(12rem,51vw,20rem); border-top:var(--line); border-left:none}
+  .copy .pitch {font-size:clamp(2.2rem,10.5vw,4rem); margin:.7rem 0}
+  .copy {padding-bottom:.75rem}
+  h1 {font-size:1.35rem}
+  .version {font-size:.76rem}
+  .players {grid-template-columns:1fr}
+  figure:last-child {justify-self:center; width:min(78%,17rem)}
+  figure:first-child {width:100%}
+  .demo-copy h2 {font-size:clamp(1.85rem,7.6vw,2.6rem)}
+}
+@media(max-width:33rem){header nav a:not(.github){display:none}}

@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ff936e">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>RenderHaus – Make your launch video · ExtraHighEffort Labs</title>
+  <meta name="description" content="Give your coding agent a screen recording. Edit the cut in your browser, then export wide and vertical video at up to 60 fps. Free, open source and self-hosted.">
+  <link rel="canonical" href="https://extrahigheffort-labs.github.io/renderhaus/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RenderHaus · You built it. Now show it off.">
+  <meta property="og:description" content="Make a launch video with your coding agent and keep every edit. Free, open source and self-hosted.">
+  <meta property="og:url" content="https://extrahigheffort-labs.github.io/renderhaus/">
+  <meta property="og:image" content="https://extrahigheffort-labs.github.io/renderhaus/cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="RenderHaus. You built it. Now show it off. Effort in a director’s beret holds a clapperboard.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ExtraHighEffort">
+  <link rel="icon" href="../effort.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="studio.css">
+  <script defer src="../effort.js"></script>
+  <script defer src="../agent-setup.js?v=rh-120a"></script>
+</head>
+<body>
+  <a class="skip" href="#install">Skip to setup</a>
+  <header>
+    <a class="brand" href="../"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path id="labs-star" fill="none" stroke="#151412" stroke-linecap="butt" stroke-width="6" d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"/></svg>ExtraHighEffort Labs</a>
+    <nav aria-label="Main">
+      <a href="../effortkit/">EffortKit</a>
+      <a href="#demo">Watch</a>
+      <a href="#install">Setup</a>
+      <a class="github" href="https://github.com/ExtraHighEffort-Labs/RenderHaus">GitHub ↗</a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="title">
+      <div class="copy">
+        <h1 id="title">RenderHaus <span class="version">v1.2.0a public beta</span></h1>
+        <p class="pitch">You built it.<br>Now <em>show it off.</em></p>
+        <p>Give your coding agent a screen recording. Open its first cut in your browser, tweak a zoom or a caption, then export your launch video.</p>
+        <div data-agent-setup="render">
+          <a class="button" data-ws-direct href="https://github.com/ExtraHighEffort-Labs/RenderHaus/releases/download/v1.2.0a/RenderHaus-1.2.0a.zip">Download source ZIP <span aria-hidden="true">↓</span></a>
+        </div>
+        <a class="watch" href="#demo"><span aria-hidden="true">▶</span> Watch the example</a>
+      </div>
+      <div class="art">
+        <svg class="effort" role="img" aria-label="Effort in a coral beret, ready to snap his clapperboard" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 456" fill="#fff9e9" stroke="#151412" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><defs>
+            <!-- All poses use the same case and face. Only the gaze and costume change. -->
+            <g id="effort-case" stroke-width="5">
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" stroke="none" fill="#151412"/></pattern>
+  </defs>
+  <path d="M127 105Q127 79 154 77L307 66Q324 64 345 78L383 103L350 288L185 303L136 280Q125 275 125 255Z" fill="#ffda42"/>
+  <path d="M127 105Q127 100 129 95L186 120V301L136 280Q125 275 125 255Z" fill="url(#dots)" stroke="none"/>
+  <path d="M128 96L181 113" stroke-width="3"/>
+  <path d="M141 134v46m12-41v46m12-41v46" stroke-width="6"/>
+  <rect x="177" y="98" width="220" height="205" rx="26"/>
+  <rect x="196" y="116" width="182" height="139" rx="26" fill="#151412"/>
+  <path d="M259 211Q294 251 331 211" stroke="#fff9e9" stroke-width="6" fill="none"/>
+  <path d="M226 203l-6 10m17-10-6 10m124-10-6 10m17-10-6 10" stroke="#ffa8d5" stroke-width="4"/>
+  <circle cx="206" cy="278" r="7" fill="#62dba1"/>
+  <path d="M301 277h69" stroke-width="9"/>
+</g>
+<path id="director-star" fill="none" stroke="#151412" stroke-linecap="butt" stroke-width="6" d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"/>
+            <g id="effort-eyes" stroke="none" fill="#fff9e9">
+              <ellipse cx="268" cy="173" rx="11" ry="27"/><ellipse cx="322" cy="173" rx="11" ry="27"/>
+            </g>
+            <g id="high-top">
+              <path d="M-24-10Q-21-27-8-24L12-21Q25-53 56-51Q96-48 91 20L-22 23Q-31 16-24-10Z" fill="#ffda42"/>
+              <path d="M43 19Q43-41 67-48Q97-40 91 20Z"/>
+              <rect x="-30" y="15" width="125" height="16" rx="7"/>
+              <path d="M-27-19Q-10-35 8-23L4 6Q-16 10-28 1Z"/>
+              <path d="M19-25l13 9m-4-19 12 8"/>
+            </g>
+            <!-- The tilt reveals the reeded edge underneath the stamped face. -->
+            <g id="effort-coin" stroke-width="4">
+              <path d="M-36-6V6a36 36 0 0 0 72 0V-6Z" fill="#f59a32"/>
+              <path d="M-29 14v12m10-2v11m12-7v12m14-12v12m12-16v11m10-21v12" stroke-width="2.75"/>
+              <ellipse cy="-6" rx="36" ry="31" fill="#ffda42"/>
+              <ellipse cy="-6" rx="27" ry="23" stroke="#d4851b" stroke-width="2.5" fill="none"/>
+              <path d="M-28-15Q-22-29-5-31M3-31l4 1" stroke="#fff9e9" fill="none" stroke-width="4"/>
+              <use xlink:href="#director-star" transform="translate(0 -6) scale(.84 .73) translate(-20 -20)"/>
+            </g>
+            <path id="glint" d="M0-34Q3-3 25 0Q3 3 0 34Q-4 3-25 0Q-3-3 0-34Z"/>
+          </defs>
+<g id="director" stroke-width="5">
+  <ellipse cx="317" cy="408" rx="203" ry="13" fill="#151412" stroke="none"/>
+  <path d="M246 298Q240 335 199 374M322 290Q343 329 350 370" fill="none" stroke-width="21"/>
+  <use xlink:href="#high-top" transform="translate(201 373) rotate(-3) scale(-.93 .93)"/>
+  <use xlink:href="#high-top" transform="translate(356 373) rotate(4) scale(.96)"/>
+  <path d="M182 198C72 242 129 334 206 302M427 197Q603 187 588 333" fill="none" stroke-width="19"/>
+  <g transform="rotate(-6 286 185) translate(38 3)">
+    <use xlink:href="#effort-case"/>
+    <g class="gaze"><use class="eyes" xlink:href="#effort-eyes"/></g>
+    <path fill="#151412" d="M138 82C107 60 157 41 220 41C247 43 252 23 267 29C294 37 339 31 351 56Q366 88 138 82Z"/>
+    <path fill="#ff846d" d="M139 77C101 52 156 29 205 31Q253 28 277 35C316 44 353 38 362 65Q368 87 316 86L178 95Z"/>
+    <path fill="none" d="M248 31Q232 17 239 10" stroke-width="10"/>
+    <path fill="none" d="M154 56Q165 46 195 45" stroke-width="7" stroke="#fff9e9"/>
+    <use xlink:href="#director-star" transform="translate(286 47) scale(.78)"/>
+    <path d="M148 84L324 73L324 89L174 102Z" fill="#151412"/>
+  </g>
+  <g transform="translate(380 275) rotate(-5)">
+    <rect x="7" y="7" width="211" height="125" rx="8" fill="#151412"/>
+    <rect width="211" height="125" rx="8" fill="#fff9e9"/>
+    <rect width="211" height="30" rx="4" fill="#151412"/>
+    <path d="M8 2h25l22 26H30ZM63 2h25l22 26H85ZM118 2h25l22 26h-25ZM173 2h25l12 15v11h-15Z" stroke="none"/>
+    <path d="M14 58H197M14 95H197M132 59v35" stroke-width="4" fill="none"/>
+    <rect x="15" y="41" width="68" height="8" rx="4" stroke="none" fill="#ff846d"/>
+    <path d="M22 75H95m55 0h29" stroke-width="9"/>
+    <circle cx="23" cy="109" r="5" stroke="none" fill="#151412"/>
+    <g class="clap">
+      <rect x="0" y="-28" width="211" height="30" rx="4" fill="#151412"/>
+      <path d="M8 0h25l22-26H30ZM63 0h25l22-26H85ZM118 0h25l22-26h-25ZM173 0h25l12-15v-11h-15Z" stroke="none"/>
+      <circle cx="8" cy="-10" r="6" fill="#ffda42" stroke-width="2"/>
+    </g>
+    <path d="M218 74Q243 55 226 44Q214 39 203 51Q173 61 182 75Q170 88 188 95Q188 110 208 107Q244 110 243 81Q243 71 233 62" />
+    <path d="M181 75l23-3m-17 23 21-4" fill="none" stroke-width="4"/>
+  </g>
+  <g transform="translate(199 290) rotate(-16)">
+    <rect x="-52" y="-17" width="16" height="42" rx="7" fill="#ff846d"/>
+    <path d="M-36 20Q-15 39 15 30Q33 29 31 14Q46 10 37-6Q48-20 32-27L12-27Q14-47 2-47Q-10-46-14-32Q-31-29-36-13Z"/>
+    <path d="M8-8h28M11 12h21" stroke-width="4" fill="none"/>
+  </g>
+</g>
+  <g transform="translate(84 133) scale(.95)"><g class="coin far"><use xlink:href="#effort-coin"/></g></g>
+  <g transform="translate(591 85) scale(1.12)"><g class="coin near"><use xlink:href="#effort-coin"/></g></g>
+  <g transform="translate(60 342) scale(.65)"><g class="coin bright"><use xlink:href="#effort-coin"/></g></g>
+  <use xlink:href="#glint" transform="translate(89 242) scale(.65)"/>
+  <use xlink:href="#glint" transform="translate(455 68) scale(.57)"/>
+  <use xlink:href="#glint" transform="translate(642 332) scale(.76)"/>
+  <path d="M558 146l12-20m2 33 25-11m-14 28 23 1" fill="none"/>
+</svg>
+      </div>
+    </section>
+    <section id="demo" aria-labelledby="demo-title">
+      <div class="demo-copy">
+        <h2 id="demo-title">One project. <br>Two <em>cuts.</em></h2>
+        <p>Watch where the record lands. On a wide screen it sits beside the headline. On a phone it spins above it.</p>
+        <p>We made both versions of this fictional record shop ad in RenderHaus. Each has its own layout and camera controls.</p>
+        <small>Side B Records · 4.8 seconds · Silent · 60 fps</small>
+      </div>
+      <div class="players">
+        <figure>
+          <video controls playsinline preload="none" width="1920" height="1080" poster="wide.jpg" src="wide.mp4" aria-label="Wide cut of the silent Side B Records ad" aria-describedby="action"></video>
+          <figcaption><a href="wide.mp4">Wide ↗</a> <span>16:9</span></figcaption>
+        </figure>
+        <figure>
+          <video controls playsinline preload="none" width="1080" height="1920" poster="vertical.jpg" src="vertical.mp4" aria-label="Vertical cut of the silent Side B Records ad" aria-describedby="action"></video>
+          <figcaption><a href="vertical.mp4">Vertical ↗</a> <span>9:16</span></figcaption>
+        </figure>
+      </div>
+      <details><summary>Video description</summary><p id="action">A black record slides out of the Night Swim sleeve. A yellow $24 sticker pops into place beside the words “Fresh wax.” A pointer clicks “Add to crate” and the button turns green with “In the crate!”</p></details>
+    </section>
+    <section class="steps" aria-label="How it works">
+      <article>
+        <h2>Record it.</h2>
+        <p>Capture a browser walkthrough or share a window. Bring your own clips, hide private details and save your colors, fonts and mascot for next time.</p>
+      </article>
+      <article>
+        <h2>Direct the cut.</h2>
+        <p>Let RenderHaus follow a click to the result. Move a keyframe, adjust a reading pause or time a highlight to your narration. Your agent can work on the same project through 58 MCP tools.</p>
+      </article>
+      <article>
+        <h2>Show it off.</h2>
+        <p>Replace a shot without starting over. Export video and subtitles or a clickable HTML walkthrough. Making a film? The studio also lets you plan shots, compare takes and assemble a rough cut.</p>
+      </article>
+    </section>
+    <section id="install" aria-labelledby="get">
+      <div>
+        <h2 id="get">Get <em>RenderHaus.</em></h2>
+        <p>Free and self-hosted under <a href="https://github.com/ExtraHighEffort-Labs/RenderHaus/blob/v1.2.0a/LICENSE">AGPL-3.0-only</a>. Local editing and export work without an account. Optional AI services may charge you and receive content you send.</p>
+        <a class="button" data-ws-direct href="https://github.com/ExtraHighEffort-Labs/RenderHaus/releases/download/v1.2.0a/RenderHaus-1.2.0a.zip">Download source ZIP <span aria-hidden="true">↓</span></a>
+        <div class="links"><a data-ws-direct href="https://github.com/ExtraHighEffort-Labs/RenderHaus/releases/download/v1.2.0a/SHA256SUMS.txt">SHA-256 checksums</a> · <a href="https://github.com/ExtraHighEffort-Labs/RenderHaus/releases/tag/v1.2.0a">v1.2.0a beta notes</a></div>
+      </div>
+      <div>
+        <h3>Run it locally</h3>
+        <ol>
+          <li>Install Node.js 24 LTS, npm and FFmpeg with ffprobe. Use Chrome or Edge for automated web recording.</li>
+          <li>Verify the ZIP against the checksum. Extract it and open a terminal in the folder containing <code>package.json</code>.</li>
+          <li>Run <code>npm ci</code>, then <code>npm run studio</code>. Open <a href="http://127.0.0.1:4310/studio">Product Studio on this computer</a> and choose <strong>Walkthrough</strong> to try your first clip.</li>
+        </ol>
+        <p>Keep it on loopback. Back up <code>data/</code> before any update.</p>
+        <div class="links"><a href="https://github.com/ExtraHighEffort-Labs/RenderHaus/blob/v1.2.0a/docs/product-studio.md">Studio guide</a> · <a href="https://github.com/ExtraHighEffort-Labs/RenderHaus/blob/v1.2.0a/README.md#run-from-claude-code-mcp">Connect an agent</a> · <a href="https://github.com/ExtraHighEffort-Labs/RenderHaus/issues/new">Report a bug</a></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="signature" href="../"><strong>ExtraHighEffort Labs.</strong> <em>Effortless development.</em></a>
+    <div class="socials">
+      <a href="https://x.com/ExtraHighEffort" title="ExtraHighEffort on X"><img src="../x.svg" width="34" height="34" alt="ExtraHighEffort on X"></a>
+      <a href="https://www.instagram.com/extrahigheffort/" title="ExtraHighEffort on Instagram"><img src="../instagram.svg" width="34" height="34" alt="ExtraHighEffort on Instagram"></a>
+    </div>
+  <a href="/web-stats/#visitor-privacy">Site privacy</a></footer>
+</body>
+</html>

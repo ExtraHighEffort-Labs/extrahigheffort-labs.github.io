@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 680 456" fill="#fff9e9" stroke="#151412" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><defs>
+            <!-- All poses use the same case and face. Only the gaze and costume change. -->
+            <g id="effort-case" stroke-width="5">
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" stroke="none" fill="#151412"/></pattern>
+  </defs>
+  <path d="M127 105Q127 79 154 77L307 66Q324 64 345 78L383 103L350 288L185 303L136 280Q125 275 125 255Z" fill="#ffda42"/>
+  <path d="M127 105Q127 100 129 95L186 120V301L136 280Q125 275 125 255Z" fill="url(#dots)" stroke="none"/>
+  <path d="M128 96L181 113" stroke-width="3"/>
+  <path d="M141 134v46m12-41v46m12-41v46" stroke-width="6"/>
+  <rect x="177" y="98" width="220" height="205" rx="26"/>
+  <rect x="196" y="116" width="182" height="139" rx="26" fill="#151412"/>
+  <path d="M259 211Q294 251 331 211" stroke="#fff9e9" stroke-width="6" fill="none"/>
+  <path d="M226 203l-6 10m17-10-6 10m124-10-6 10m17-10-6 10" stroke="#ffa8d5" stroke-width="4"/>
+  <circle cx="206" cy="278" r="7" fill="#62dba1"/>
+  <path d="M301 277h69" stroke-width="9"/>
+</g>
+<path id="labs-star" fill="none" stroke="#151412" stroke-linecap="butt" stroke-width="6" d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"/>
+            <g id="effort-eyes" stroke="none" fill="#fff9e9">
+              <ellipse cx="268" cy="173" rx="11" ry="27"/><ellipse cx="322" cy="173" rx="11" ry="27"/>
+            </g>
+            <g id="high-top">
+              <path d="M-24-10Q-21-27-8-24L12-21Q25-53 56-51Q96-48 91 20L-22 23Q-31 16-24-10Z" fill="#ffda42"/>
+              <path d="M43 19Q43-41 67-48Q97-40 91 20Z"/>
+              <rect x="-30" y="15" width="125" height="16" rx="7"/>
+              <path d="M-27-19Q-10-35 8-23L4 6Q-16 10-28 1Z"/>
+              <path d="M19-25l13 9m-4-19 12 8"/>
+            </g>
+            <!-- The tilt reveals the reeded edge underneath the stamped face. -->
+            <g id="effort-coin" stroke-width="4">
+              <path d="M-36-6V6a36 36 0 0 0 72 0V-6Z" fill="#f59a32"/>
+              <path d="M-29 14v12m10-2v11m12-7v12m14-12v12m12-16v11m10-21v12" stroke-width="2.75"/>
+              <ellipse cy="-6" rx="36" ry="31" fill="#ffda42"/>
+              <ellipse cy="-6" rx="27" ry="23" stroke="#d4851b" stroke-width="2.5" fill="none"/>
+              <path d="M-28-15Q-22-29-5-31M3-31l4 1" stroke="#fff9e9" fill="none" stroke-width="4"/>
+              <use xlink:href="#labs-star" transform="translate(0 -6) scale(.84 .73) translate(-20 -20)"/>
+            </g>
+            <path id="glint" d="M0-34Q3-3 25 0Q3 3 0 34Q-4 3-25 0Q-3-3 0-34Z"/>
+          </defs>
+<g id="director" stroke-width="5">
+  <ellipse cx="317" cy="408" rx="203" ry="13" fill="#151412" stroke="none"/>
+  <path d="M246 298Q240 335 199 374M322 290Q343 329 350 370" fill="none" stroke-width="21"/>
+  <use xlink:href="#high-top" transform="translate(201 373) rotate(-3) scale(-.93 .93)"/>
+  <use xlink:href="#high-top" transform="translate(356 373) rotate(4) scale(.96)"/>
+  <path d="M182 198C72 242 129 334 206 302M427 197Q603 187 588 333" fill="none" stroke-width="19"/>
+  <g transform="rotate(-6 286 185) translate(38 3)">
+    <use xlink:href="#effort-case"/>
+    <g class="gaze"><use class="eyes" xlink:href="#effort-eyes"/></g>
+    <path fill="#151412" d="M138 82C107 60 157 41 220 41C247 43 252 23 267 29C294 37 339 31 351 56Q366 88 138 82Z"/>
+    <path fill="#ff846d" d="M139 77C101 52 156 29 205 31Q253 28 277 35C316 44 353 38 362 65Q368 87 316 86L178 95Z"/>
+    <path fill="none" d="M248 31Q232 17 239 10" stroke-width="10"/>
+    <path fill="none" d="M154 56Q165 46 195 45" stroke-width="7" stroke="#fff9e9"/>
+    <use xlink:href="#labs-star" transform="translate(286 47) scale(.78)"/>
+    <path d="M148 84L324 73L324 89L174 102Z" fill="#151412"/>
+  </g>
+  <g transform="translate(380 275) rotate(-5)">
+    <rect x="7" y="7" width="211" height="125" rx="8" fill="#151412"/>
+    <rect width="211" height="125" rx="8" fill="#fff9e9"/>
+    <rect width="211" height="30" rx="4" fill="#151412"/>
+    <path d="M8 2h25l22 26H30ZM63 2h25l22 26H85ZM118 2h25l22 26h-25ZM173 2h25l12 15v11h-15Z" stroke="none"/>
+    <path d="M14 58H197M14 95H197M132 59v35" stroke-width="4" fill="none"/>
+    <rect x="15" y="41" width="68" height="8" rx="4" stroke="none" fill="#ff846d"/>
+    <path d="M22 75H95m55 0h29" stroke-width="9"/>
+    <circle cx="23" cy="109" r="5" stroke="none" fill="#151412"/>
+    <g transform="rotate(-18 8 0)">
+      <rect x="0" y="-28" width="211" height="30" rx="4" fill="#151412"/>
+      <path d="M8 0h25l22-26H30ZM63 0h25l22-26H85ZM118 0h25l22-26h-25ZM173 0h25l12-15v-11h-15Z" stroke="none"/>
+      <circle cx="8" cy="-10" r="6" fill="#ffda42" stroke-width="2"/>
+    </g>
+    <path d="M218 74Q243 55 226 44Q214 39 203 51Q173 61 182 75Q170 88 188 95Q188 110 208 107Q244 110 243 81Q243 71 233 62" />
+    <path d="M181 75l23-3m-17 23 21-4" fill="none" stroke-width="4"/>
+  </g>
+  <g transform="translate(199 290) rotate(-16)">
+    <rect x="-52" y="-17" width="16" height="42" rx="7" fill="#ff846d"/>
+    <path d="M-36 20Q-15 39 15 30Q33 29 31 14Q46 10 37-6Q48-20 32-27L12-27Q14-47 2-47Q-10-46-14-32Q-31-29-36-13Z"/>
+    <path d="M8-8h28M11 12h21" stroke-width="4" fill="none"/>
+  </g>
+</g>
+  <g transform="translate(84 133) scale(.95)"><g class="coin far"><use xlink:href="#effort-coin"/></g></g>
+  <g transform="translate(591 85) scale(1.12)"><g class="coin near"><use xlink:href="#effort-coin"/></g></g>
+  <g transform="translate(60 342) scale(.65)"><g class="coin bright"><use xlink:href="#effort-coin"/></g></g>
+  <use xlink:href="#glint" transform="translate(89 242) scale(.65)"/>
+  <use xlink:href="#glint" transform="translate(455 68) scale(.57)"/>
+  <use xlink:href="#glint" transform="translate(642 332) scale(.76)"/>
+  <path d="M558 146l12-20m2 33 25-11m-14 28 23 1" fill="none"/>
+</svg>

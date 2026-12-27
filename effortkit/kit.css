@@ -16,6 +16,8 @@ article:nth-child(1) {--color:#ffda42}
 article:nth-child(2) {--color:#98e4ff}
 article:nth-child(3) {--color:#88ddb7}
 article:nth-child(4) {--color:#ffa9d6}
+article:nth-child(5) {--color:#b9abff}
+article:nth-child(6) {--color:#ff936e}
 article:has(:not([hidden]):checked) {box-shadow:3px 3px var(--ink)}
 article:has(input:not(:checked)) {background:white}
 label {font-size:clamp(1.3rem,2vw,2.1rem); font-weight:700; line-height:1.15; letter-spacing:-.05em; min-height:44px; gap:.65rem}
@@ -45,11 +47,3 @@ button {font:inherit}
   article {padding-inline:.9rem}
 }
 @media(max-width:37rem){header nav a:not(.github) {display:none}}
-
-.options article:nth-child(5){grid-column:1/-1;--color:#b9abff}
-.options article:nth-child(5) p{max-width:78ch}
-@media(min-width:54rem){
- .options article:nth-child(5){display:grid;grid-template-columns:1fr auto;column-gap:1.3rem;padding-bottom:.8rem}
- .options article:nth-child(5) p{grid-column:1;grid-row:2}
- .options article:nth-child(5) a{grid-column:2;grid-row:1/3;align-self:center;margin:0}
-}

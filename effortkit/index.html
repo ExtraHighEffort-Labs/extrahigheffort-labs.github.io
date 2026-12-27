@@ -6,24 +6,24 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#b9abff">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://downloads.kamol.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>EffortKit — Choose your coding, cost and analytics tools · ExtraHighEffort Labs</title>
-  <meta name="description" content="Choose myBurnRate, CostWire, DeepSeek Harness ACP, ZCode ACP or web/stats to manage agents, track costs and understand website traffic. Get one setup prompt for your picks.">
+  <title>EffortKit — Choose tools to build, measure and show your work · ExtraHighEffort Labs</title>
+  <meta name="description" content="Choose myBurnRate, CostWire, DeepSeek Harness ACP, ZCode ACP, web/stats or RenderHaus to manage agents, track costs and traffic or make a launch video. Get one setup prompt for your picks.">
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/effortkit/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/effortkit/">
-  <meta property="og:title" content="EffortKit — Choose your coding, cost and analytics tools · ExtraHighEffort Labs">
-  <meta property="og:description" content="Choose myBurnRate, CostWire, DeepSeek Harness ACP, ZCode ACP or web/stats to manage agents, track costs and understand website traffic. Get one setup prompt for your picks.">
-  <meta property="og:image" content="https://extrahigheffort-labs.github.io/effortkit/social-preview.png?v=4f20aa41fa48">
+  <meta property="og:title" content="EffortKit — Choose tools to build, measure and show your work · ExtraHighEffort Labs">
+  <meta property="og:description" content="Choose myBurnRate, CostWire, DeepSeek Harness ACP, ZCode ACP, web/stats or RenderHaus to manage agents, track costs and traffic or make a launch video. Get one setup prompt for your picks.">
+  <meta property="og:image" content="https://extrahigheffort-labs.github.io/effortkit/social-preview.png?v=59d40d6c70a7">
   <meta property="og:image:width" content="1500">
   <meta property="og:image:height" content="500">
-  <meta property="og:image:alt" content="Six Efforts share a workbench in the ExtraHighEffort Labs studio.">
+  <meta property="og:image:alt" content="Seven Efforts share a workbench in the ExtraHighEffort Labs studio.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@ExtraHighEffort">
   <link rel="icon" href="../effort.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../site.css">
-  <link rel="stylesheet" href="kit.css">
+  <link rel="stylesheet" href="kit.css?v=rh-120a">
   <script src="kit.js" defer></script>
-  <script src="../agent-setup.js?v=mbr-0645" defer></script>
+  <script src="../agent-setup.js?v=rh-120a" defer></script>
   <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=mbr-0645"></script>
 </head>
 <body>
@@ -40,9 +40,9 @@
     <section class="family" aria-labelledby="title">
       <div>
         <h1 id="title">Effort<em>Kit</em></h1>
-        <p>Five tools. One extremely<br> hardworking little computer.</p>
+        <p>Six tools. One extremely<br> hardworking little computer.</p>
       </div>
-      <img src="family.svg" width="1035" height="260" alt="Effort with his stopwatch, headset, baton, cable plugs, calculator and magnifying glass.">
+      <img src="family.svg?v=rh-120a" width="1275" height="260" alt="Effort with his stopwatch, headset, baton, cable plugs, calculator, magnifying glass and clapperboard.">
     </section>
     <section id="choose" aria-labelledby="heading">
       <div class="row">
@@ -77,12 +77,17 @@
           <p><strong>Did the traffic spike turn into signups?</strong> Compare campaigns, signups and completed downloads. Track uptime and bring in costs from CostWire.</p>
           <a href="../web-stats/#demo">Investigate a launch day →</a>
         </article>
+        <article>
+          <label><input type="checkbox" value="render" checked hidden>RenderHaus</label>
+          <p><strong>Can my agent make the launch video?</strong> Start with a screen recording. Tweak the camera moves, captions and timing, then export a wide cut and a vertical one.</p>
+          <a href="../renderhaus/#demo">Watch both cuts →</a>
+        </article>
       </div>
     </section>
     <section id="setup" aria-labelledby="steps">
       <div class="row">
         <h2 id="steps">Your setup guide</h2>
-        <span id="count" role="status">5 tools selected</span>
+        <span id="count" role="status">6 tools selected</span>
       </div>
       <p id="empty" hidden>Pick a tool above to see its requirements and install link.</p>
       <ol>
@@ -91,6 +96,7 @@
         <li id="deep"><a href="../deepseek-harness-acp/#install">Install DeepSeek Harness ACP →</a><span>Stable v0.0.105 supports Harness 0.4.0-rc.1 and compatible 0.3.x builds. Stop Harness and back up its home before upgrading. Check billing before your first prompt.</span></li>
         <li id="z"><a href="../zcode-acp/#install">Install ZCode ACP →</a><span>Stable v0.1.4 needs Windows x64, T3 Code and ZCode Desktop with a Z.ai Individual Coding Plan. Setup can use Desktop’s runtime. The manual ZIP needs Node.js 24+ x64. Setup is unsigned.</span></li>
         <li id="stats"><a href="../web-stats/#install">Install web/stats →</a><span>v0.2.0 adds campaign links and optional download measurement. Verify signed files and back up before upgrading. Use Docker Compose or Node.js 24.16+ (24.x). Start with sample data and use HTTPS before tracking real sites.</span></li>
+        <li id="render"><a href="../renderhaus/#install">Install RenderHaus →</a><span>Public beta v1.2.0a runs locally with Node.js 24 and FFmpeg. Check the source ZIP against SHA256SUMS.txt. Local editing and export are free. Optional AI providers may charge.</span></li>
       </ol>
       <div data-agent-setup="kit">
         <button type="button" class="button" id="save" hidden>Save setup guide <span aria-hidden="true">↓</span></button>

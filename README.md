@@ -1,6 +1,6 @@
 # ExtraHighEffort Labs website
 
-The [Labs home page](https://extrahigheffort-labs.github.io/), [codeQomposer](codeqomposer/), [myBurnRate](myburnrate/), [DeepSeek Harness ACP](deepseek-harness-acp/), [ZCode ACP](zcode-acp/), [CostWire](costwire/) [web/stats](web-stats/) and [EffortKit](effortkit/) share static HTML, CSS and a small amount of JavaScript. GitHub Pages publishes the root of `main`. There is no build step.
+The [Labs home page](https://extrahigheffort-labs.github.io/), [codeQomposer](codeqomposer/), [myBurnRate](myburnrate/), [DeepSeek Harness ACP](deepseek-harness-acp/), [ZCode ACP](zcode-acp/), [CostWire](costwire/), [web/stats](web-stats/), [RenderHaus](renderhaus/) and [EffortKit](effortkit/) share static HTML, CSS and a small amount of JavaScript. GitHub Pages publishes the root of `main`. There is no build step.
 
 The home page and myBurnRate page check GitHub for the latest stable myBurnRate version. The myBurnRate page links to [GitHub Releases](https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest) by default. When the GitHub API confirms a stable release with the expected filenames and signatures, the links point straight to the installer and wheel. The page does not run downloads. The forecast uses sample data and runs locally.
 
@@ -20,7 +20,7 @@ codeQomposer is a standalone Windows x64 beta. The Setlist ZIP contains a delibe
 
 - Keep the version labels on the project cards and product pages in sync for offline visitors. The DeepSeek label and release notes link follow the version in the install commands.
 - When updating the adapter, compare both install commands with the [published quick start](https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp#quick-start). Check the package name, tag and exact archive filename.
-- Check Effort’s shared case, keyboard focus and reduced motion on all eight pages.
+- Check Effort’s shared case, keyboard focus and reduced motion on all nine pages.
 - Keep the default links usable with scripts disabled. Test direct downloads, an unavailable API and an unexpected asset name.
 - Check the narrow layout, keyboard navigation and the forecast at both ends of the slider.
 - Use only synthetic data in product images. The myBurnRate mark, social preview and mini monitor come from its [documentation assets](https://github.com/ExtraHighEffort-Labs/myBurnRate/tree/prod/docs/images). `native-desktop.png` is made for this site: `products.css` crops two 880 × 1280 windows at (40, 40) and (960, 40).
@@ -32,7 +32,7 @@ Website code is licensed under [Apache 2.0](LICENSE). See [notices](NOTICE) and 
 
 The third project uses the shared case, fonts and coin motion. The homepage and product page share `zcode-acp/release.js`. It validates a GitHub stable tag, repository, filenames, upload status, sizes and SHA-256 metadata before assigning any direct download. Keep the last verified version in the static markup and link to Releases first. Update the exact compatibility language, illustrated setup screen and commands after testing a new version. The budget example uses an in-memory counter only. Test both T3 configurations. With the Desktop runtime, Setup supplies only the executable. With a separate Node.js runtime it also supplies one launcher argument. The manual ZIP still requires Node.js 24+ x64. Check that the EffortKit guide and setup prompt include the ZCode instructions only when selected.
 
-Verify the eight-page layout at phone, tablet and wide desktop widths. Test Tab focus, pointer motion, reduced motion and unavailable or malformed release data. Confirm the manual archive and installer each have their own checksum. This project distributes compiled builds separately from its development repository.
+Verify the nine-page layout at phone, tablet and wide desktop widths. Test Tab focus, pointer motion, reduced motion and unavailable or malformed release data. Confirm the manual archive and installer each have their own checksum. This project distributes compiled builds separately from its development repository.
 
 ## CostWire and EffortKit
 
@@ -49,3 +49,9 @@ The web/stats demo uses three fictional days. The two dashboard images are synth
 The optional web/stats script counts page views, demo interactions, successful setup copies and release clicks on the Labs website. A per-tab code expires after 30 minutes. GPC, DNT and disabled JavaScript keep ordinary GitHub navigation. The tracker reads no prompt or clipboard text. [What is measured](/web-stats/index.html#visitor-privacy).
 
 The download service accepts a versioned allowlist of release files. Check file names, signatures and GitHub digests on each release. Stage and verify the new files before changing the public script. The dynamically selected myBurnRate and ZCode assets continue to use GitHub directly if a newer stable tag is outside the approved set. The Windows codeQomposer beta is pinned separately from its permanent update feed. Restore direct links before withdrawing a route.
+
+## RenderHaus
+
+Link to the [v1.2.0a public beta](https://github.com/ExtraHighEffort-Labs/RenderHaus/releases/tag/v1.2.0a) and its named source ZIP and SHA-256 file directly. Keep the product page, project card, EffortKit guide and agent prompt pinned together. Check the setup prompt with RenderHaus alone and alongside stable tools.
+
+The two silent Side B samples were rendered from a new fictional project with the public beta's motion layers. Both have 288 frames at 60 fps. Keep the posters, accessible text description and playback controls. Avoid preloading the videos. The product page makes no analytics calls.

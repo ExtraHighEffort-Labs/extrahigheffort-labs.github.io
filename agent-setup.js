@@ -12,6 +12,7 @@
     deep: ['DeepSeek Harness ACP', 'deepseek-harness-acp'],
     z: ['ZCode ACP', 'zcode-acp'],
     stats: ['web/stats', 'Web-Stats'],
+    render: ['RenderHaus', 'RenderHaus'],
   };
   const origin = 'https://github.com/ExtraHighEffort-Labs/';
   const kit = mode === 'kit';
@@ -22,9 +23,13 @@
     const first = all
       ? 'Help me set up EffortKit. Ask which tools I want (' + list(ids) + ') and install only those.'
       : 'Set up ' + list(ids) + ' on this computer.';
-    const sources = ids.map(id => origin + tools[id][1] + (id === 'wire' ? '/releases/tag/v0.1.12' : id === 'stats' ? '/releases/tag/v0.2.0' : id === 'deep' ? '/releases/tag/v0.0.105' : '')).join('\n');
+    const fixed = {wire: 'v0.1.12', stats: 'v0.2.0', deep: 'v0.0.105', render: 'v1.2.0a'};
+    const sources = ids.map(id => origin + tools[id][1] +
+      (fixed[id] ? '/releases/tag/' + fixed[id] : '')).join('\n');
     return first + '\n' + sources + '\n\n' +
-      'Check my OS and follow each official README. Use the latest stable GitHub release and verify its checksum. ' +
+      'Check my OS and follow each official README. Verify checksums before installing. ' +
+      (ids.some(id => !fixed[id]) ? 'Use the latest stable GitHub release for tools without a pinned version. ' : '') +
+      (ids.includes('render') ? 'If RenderHaus is selected, use public beta v1.2.0a. Match RenderHaus-1.2.0a.zip to SHA256SUMS.txt or stop. Check Node.js 24, npm, FFmpeg and ffprobe. Extract to a new folder. Run npm ci and npm run studio. Check http://127.0.0.1:4310/studio locally. Keep it on loopback. Ask before updating an existing studio, connecting MCP or recording. ' : '') +
       (ids.includes('stats') ? 'If web/stats is selected, use v0.2.0. Verify the release key against the Labs fingerprint at https://extrahigheffort-labs.github.io/keys/web-stats-0.2.0.txt and check the signed manifest and all five files. Stop on a mismatch. Start with a local sample demo on Node 24.16+ (24.x). Ask before upgrading or connecting real sites. Back up before the schema 6 upgrade. Delivery is optional. Keep codes private. ' : '') +
       (ids.includes('deep') ? 'For DeepSeek Harness ACP use stable v0.0.105. Check existing Harness installations first. Stop and back up the whole Harness home before changing versions. Ask before switching to Harness 0.4.0-rc.1 because it can upgrade saved workspaces. You can keep a compatible 0.3.x installation. Confirm billing and run --print-config and --doctor. ' : '') +
       (ids.includes('burn') ? 'For myBurnRate, use v0.6.45 or later. If I use a myBurnRate hub, remind me to update it first. On Windows, show me Overview → Plan a workload. Linux has a basic view only. ' : '') +
@@ -86,7 +91,10 @@
     if (!ids.length) expand(false);
   }
 
-  preview.addEventListener('click', () => expand(text.hidden));
+  preview.addEventListener('click', () => {
+    if (!text.hidden) reset();
+    expand(text.hidden);
+  });
   copy.addEventListener('click', async () => {
     const request = ++revision;
     clearTimeout(timeout);
