@@ -23,8 +23,8 @@
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="kit.css">
   <script src="kit.js" defer></script>
-  <script src="../agent-setup.js?v=cw-0112" defer></script>
-  <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=cw-0112"></script>
+  <script src="../agent-setup.js?v=mbr-0645" defer></script>
+  <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=mbr-0645"></script>
 </head>
 <body>
   <a class="skip" href="#choose">Skip to the toolkit</a>
@@ -54,8 +54,8 @@
       <div class="options">
         <article>
           <label><input type="checkbox" value="burn" checked hidden>myBurnRate</label>
-          <p><strong>Is my AI plan worth it?</strong> Try a different plan price against the same usage. See which projects drove the change and when you’ll hit a limit.</p>
-          <a href="../myburnrate/#forecast">Try the forecast →</a>
+          <p><strong>Is my AI plan worth it?</strong> Compare your fee with API rates. Check whether the next run fits your remaining allowance.</p>
+          <a href="../myburnrate/#workload">See how to plan a run →</a>
         </article>
         <article>
           <label><input type="checkbox" value="wire" checked hidden>CostWire</label>
@@ -86,7 +86,7 @@
       </div>
       <p id="empty" hidden>Pick a tool above to see its requirements and install link.</p>
       <ol>
-        <li id="burn"><a href="../myburnrate/#install">Install myBurnRate →</a><span>Stable v0.6.44 adds project targets and plan price comparisons on Windows x64. Linux offers a basic view with Python 3.12. If you run a hub, update it first.</span></li>
+        <li id="burn"><a href="../myburnrate/#install">Install myBurnRate →</a><span>Stable v0.6.45 adds a workload planning preview on Windows x64. Linux has a basic view with Python 3.12. If you run your own hub, update it first.</span></li>
         <li id="wire"><a href="../costwire/#install">Install CostWire →</a><span>Stable v0.1.12 runs locally on Windows, macOS and Linux. Choose v0.1.12 explicitly. It follows v0.1.110 and uses the same database format. Back up first.</span></li>
         <li id="deep"><a href="../deepseek-harness-acp/#install">Install DeepSeek Harness ACP →</a><span>Stable v0.0.105 supports Harness 0.4.0-rc.1 and compatible 0.3.x builds. Stop Harness and back up its home before upgrading. Check billing before your first prompt.</span></li>
         <li id="z"><a href="../zcode-acp/#install">Install ZCode ACP →</a><span>Stable v0.1.4 needs Windows x64, T3 Code and ZCode Desktop with a Z.ai Individual Coding Plan. Setup can use Desktop’s runtime. The manual ZIP needs Node.js 24+ x64. Setup is unsigned.</span></li>

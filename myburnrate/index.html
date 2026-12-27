@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Compare AI subscription prices with estimated API costs, forecast limits, set project targets and see what changed across tools and computers.">
+  <meta name="description" content="Compare your AI plan with API rates. On Windows, estimate how much allowance your next run could use and compare it with what your agents actually used.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ffa9d6">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com https://downloads.kamol.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/myburnrate/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="myBurnRate — Is your AI coding plan worth it?">
-  <meta property="og:description" content="Compare AI subscription prices with estimated API costs, forecast limits, set project targets and see what changed across tools and computers.">
+  <meta property="og:description" content="Compare your AI plan with API rates. On Windows, estimate how much allowance your next run could use and compare it with what your agents actually used.">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/myburnrate/">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/myburnrate/social-preview.png">
   <meta property="og:image:width" content="1280">
@@ -25,8 +25,8 @@
   <script src="../effort.js" defer></script>
   <script src="app.js" defer></script>
   <script src="release.js" defer></script>
-  <script src="../agent-setup.js?v=cw-0112" defer></script>
-  <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=cw-0112"></script>
+  <script src="../agent-setup.js?v=mbr-0645" defer></script>
+  <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=mbr-0645"></script>
 </head>
 <body class="product burn">
   <a class="skip" href="#main">Skip to content</a>
@@ -42,9 +42,9 @@
   <main id="main">
     <section class="intro" aria-labelledby="title">
       <div class="copy">
-        <div class="name"><img src="mark.svg" width="32" height="32" alt="">myBurnRate <span class="version" data-burnrate-version>v0.6.44</span></div>
+        <div class="name"><img src="mark.svg" width="32" height="32" alt="">myBurnRate <span class="version" data-burnrate-version>v0.6.45</span></div>
         <h1 id="title">Is your AI plan <br><em>worth it?</em></h1>
-        <p>See whether your $200 plan covered $500 or $5,000 worth of usage at public API rates. Track AI costs across tools and computers, and see when you’re likely to run out.</p>
+        <p>See whether your $200 plan covered $500 or $5,000 worth of usage at public API rates. Track costs across tools and computers. Before you start another run, estimate how much of your allowance it could use.</p>
         <div class="actions" data-agent-setup="burn">
           <a class="button" data-download href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest">Windows installer <span aria-hidden="true">↓</span></a>
           <a href="#install">Linux (basic)</a>
@@ -120,8 +120,8 @@
         <dd>Compare your fee with the estimated API cost of the same work. Try another monthly price without changing your plan or assuming its limits.</dd>
       </div>
       <div>
-        <dt>Stay ahead of limits</dt>
-        <dd>Forecast when you’ll hit a limit at your current pace. Find a backup tool or account that can cover the entire gap until reset.</dd>
+        <dt>Plan your next run</dt>
+        <dd>On Windows, <a href="#workload">check a workload</a> against your remaining allowance or find a backup tool to cover the gap until reset.</dd>
       </div>
       <div>
         <dt>One view across computers</dt>
@@ -132,6 +132,18 @@
       <span>Claude Code</span><span>Codex</span><span>OpenCode</span><span>Grok Build</span><span>ZCode</span>
       <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/providers.md">All sources ↗</a>
     </div>
+    <section class="pair" id="workload" aria-labelledby="workload-title">
+      <div class="text">
+        <h2 id="workload-title">Can I run three agents <em>for 30 minutes?</em></h2>
+        <p>Three agents working in parallel for half an hour add up to 90 minutes of agent time. In the Windows preview, open <strong>Overview → Plan a workload</strong>. Choose a model and reasoning effort, then enter three agents and 30 minutes each.</p>
+        <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.6.45/docs/workloads.md">How workload estimates work ↗</a>
+      </div>
+      <div class="text">
+        <h3>Check before you start</h3>
+        <p>Select <strong>Estimate workload</strong> to see a range based on your recent activity. The planner checks each limit separately. Stale readings or too little history leave the answer unknown.</p>
+        <p>In <strong>All computers</strong>, choose <strong>Track this run</strong>, then start your agents separately. Compare the estimate with measured usage. Only confirm the result if nothing else used that allowance.</p>
+      </div>
+    </section>
     <section class="pair demo" id="forecast" aria-labelledby="try">
       <div class="text">
         <h2 id="try">Will you make it to reset?</h2>
@@ -167,9 +179,11 @@
         <p>On Windows, the mini monitor floats above your editor as a small pill. Hover to see the next reset, a backup agent and which other plans are running low.</p>
         <img class="mini" loading="lazy" src="corner-pill.png" alt="Light and dark mini monitors with sample Claude, Codex and OpenCode Go forecasts." width="1720" height="744">
         <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/native-app.md">Desktop guide ↗</a>
+        <h3>Where did your allowance go?</h3>
+        <p>In <strong>Spend</strong>, compare token use and cache reuse by agent. The heatmap shows peak hours and the weekly report explains what changed. See upcoming dates in <strong>Plans → Renewals &amp; resets</strong>.</p>
         <h3 id="changes">What changed this month?</h3>
-        <p>See which projects, tools and models moved your estimated API cost. Separate changes in usage from changes in provider rates. Open <strong>What’s included?</strong> to check for missing prices, incomplete counts or offline computers.</p>
-        <p>Set a <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/native-app.md#monthly-usage-target">monthly project target</a> and see where you’re headed. Warnings appear on the computer where you set it. Work continues past the target.</p>
+        <p>See whether usage or provider rates drove a change in API value. Check <strong>What’s included?</strong> for missing prices, incomplete counts or offline computers.</p>
+        <p>Set a <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/native-app.md#monthly-usage-target">monthly project target</a> for local warnings. Work continues past the target.</p>
         <p>API value uses historical rates, including cache costs. Reasoning tokens count once. Your subscription fee stays separate.</p>
         <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/pricing.md#methodology">How pricing works ↗</a>
       </div>
@@ -193,7 +207,7 @@
         </div>
         <div class="text">
           <h3>Linux</h3>
-          <p>Python 3.12 gives you a basic window with tokens and estimated API value. Forecasts, plan comparisons, project targets and the mini monitor require Windows.</p>
+          <p>Python 3.12 gives you a basic window with tokens and estimated API value. Workload planning, forecasts, plan comparisons, project targets and the mini monitor require Windows.</p>
           <a class="button" href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/install.md#linux">Python setup guide <span aria-hidden="true">↗</span></a>
           <p class="meta">Already set up Python 3.12? <a data-wheel href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest">Get the wheel</a></p>
         </div>
@@ -201,8 +215,8 @@
       <div class="step">
         <h3>Updating?</h3>
         <div class="text">
-          <p>Update your own hub first so <strong>What changed</strong> can include all your computers. In the installed Windows app on v0.6.41 or newer, open <strong>Settings → General → Check for updates</strong>.</p>
-          <p>On v0.6.40 or earlier, run the installer over your copy once. Update portable copies manually. For Python, install the wheel in your existing environment. <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/tag/v0.6.44">Read the v0.6.44 update guide ↗</a></p>
+          <p>If you run your own hub, update it first. In the installed Windows app on v0.6.41 or newer, choose <strong>Settings → General → Check for updates → Install &amp; restart</strong>.</p>
+          <p>On v0.6.40 or earlier, run the installer over your copy once. Update portable copies manually. For Python, install the wheel in your existing environment. <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/tag/v0.6.45">Read the v0.6.45 update guide ↗</a></p>
         </div>
       </div>
       <p class="next">Already installed? <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/providers.md#connecting-sources">Connect your first tool</a> or <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/troubleshooting.md">diagnose missing usage</a>.</p>
