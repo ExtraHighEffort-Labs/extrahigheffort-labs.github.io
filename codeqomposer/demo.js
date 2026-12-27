@@ -99,15 +99,22 @@
     copy.hidden = false;
     copy.addEventListener('click', async () => {
       hint.textContent = '';
+      const editable = prompt instanceof HTMLTextAreaElement;
+      const text = editable ? prompt.value : prompt.textContent;
       try {
-        await navigator.clipboard.writeText(prompt.textContent);
-        hint.textContent = 'Copied.';
+        await navigator.clipboard.writeText(text);
+        if (!editable || text === prompt.value) hint.textContent = 'Copied.';
       } catch {
-        const selected = window.getSelection();
-        const range = document.createRange();
-        range.selectNodeContents(prompt);
-        selected.removeAllRanges();
-        selected.addRange(range);
+        if (editable) {
+          prompt.focus();
+          prompt.select();
+        } else {
+          const selected = window.getSelection();
+          const range = document.createRange();
+          range.selectNodeContents(prompt);
+          selected.removeAllRanges();
+          selected.addRange(range);
+        }
         hint.textContent = 'Text selected. Copy it manually.';
       }
     });

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffda42">
-  <meta name="description" content="Give Claude and Codex the same prompt in codeQomposer. Compare two websites, pin your favorite details and review the next draft before you send it.">
+  <meta name="description" content="Give Claude and Codex the same brief in codeQomposer. Compare their designs, pin details from both and edit the combined prompt before you send it.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
   <title>codeQomposer — Five agents. As easy as one.</title>
@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/codeqomposer/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="codeQomposer — Five agents. As easy as one.">
-  <meta property="og:description" content="Give Claude and Codex the same prompt in codeQomposer. Compare two websites, pin your favorite details and review the next draft before you send it.">
+  <meta property="og:description" content="Give Claude and Codex the same brief in codeQomposer. Compare their designs, pin details from both and edit the combined prompt before you send it.">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/codeqomposer/">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/codeqomposer/side-b/cover.jpg">
   <meta property="og:image:alt" content="One prompt. Two websites. A split vinyl record pairs Claude’s pool with Codex’s record shop.">
@@ -20,10 +20,10 @@
   <link rel="preload" href="../inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="page.css">
-  <link rel="stylesheet" href="compare.css">
-  <script src="compare.js" defer></script>
+  <link rel="stylesheet" href="compare.css?v=pins-2">
+  <script src="compare.js?v=pins-2" defer></script>
   <script src="conductor.js" defer></script>
-  <script src="demo.js?v=side-b" defer></script>
+  <script src="demo.js?v=pins-2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -36,7 +36,7 @@
       <div class="pitch">
         <div class="product"><img src="mark.svg" width="38" height="38" alt="">codeQomposer <span class="version">0.0.034c beta</span></div>
         <h1 id="title">Five agents.<br>As easy as <em>one.</em></h1>
-        <p>Give Claude and Codex the same brief. Compare their designs side by side, pin the parts you love and review the next draft before you send it.</p>
+        <p>Give Claude and Codex the same brief. Compare their designs side by side, pin the parts you love and edit the combined prompt before you send it.</p>
         <div class="actions"><a href="#compare" class="button">Try Compare <span aria-hidden="true">↓</span></a><a href="#beta">Get the Windows beta</a></div>
         <small>Windows x64 · Bring your own agent account</small>
       </div>
@@ -67,61 +67,107 @@
       <div class="compare-copy">
         <span class="small-label">Interactive demo · Compare</span>
         <h2 id="compare-title">A, B or <em>both?</em></h2>
-        <p>Claude turned a record into a swimming pool. Codex came up with “Fresh wax.” Which parts would you keep?</p>
+        <p>Keep Claude’s pool and Codex’s headline? Try the pins from the video or choose <strong>A</strong> or <strong>B</strong> to pin your own details.</p>
       </div>
       <div class="decks">
         <div class="deck-switch" role="group" aria-label="Choose a preview" hidden>
-          <button type="button" data-split="100" aria-pressed="false"><b>A</b> Claude</button>
-          <button type="button" data-split="50" aria-pressed="true">Slider</button>
-          <button type="button" data-split="0" aria-pressed="false"><b>B</b> Codex</button>
+          <button type="button" data-view="a" aria-pressed="false"><b>A</b> Claude</button>
+          <button type="button" data-view="b" aria-pressed="false"><b>B</b> Codex</button>
+          <button type="button" data-view="split" aria-pressed="false">
+            <svg viewBox="0 0 20 18" aria-hidden="true"><rect x="1" y="2" width="7" height="14" rx="1"/><rect x="12" y="2" width="7" height="14" rx="1"/></svg>
+            Split
+          </button>
+          <button type="button" data-view="slider" aria-pressed="true">
+            <svg viewBox="0 0 20 18" aria-hidden="true"><path d="M10 1v16M6 5 2 9l4 4m8-8 4 4-4 4"/></svg>
+            Slider
+          </button>
         </div>
         <div class="sleeves">
           <figure class="sleeve a">
             <img src="side-b/claude-640.webp" srcset="side-b/claude-640.webp 640w, side-b/claude-1200.webp 1200w" sizes="(max-width: 49rem) 92vw, (max-width: 95rem) 40vw, 600px" alt="Claude’s pink Side B shop with a blue vinyl swimming pool and a Deep End sleeve." width="640" height="640" loading="lazy">
-            <span class="marker" aria-hidden="true" hidden></span>
+            <figcaption hidden>A · Claude</figcaption>
           </figure>
           <figure class="sleeve b">
             <img src="side-b/codex-640.webp" srcset="side-b/codex-640.webp 640w, side-b/codex-1200.webp 1200w" sizes="(max-width: 49rem) 92vw, (max-width: 95rem) 40vw, 600px" alt="Codex’s cream Side B shop with the headline Fresh wax. above the Solar Drift sunset cover." width="640" height="640" loading="lazy">
-            <span class="marker" aria-hidden="true" hidden></span>
+            <figcaption hidden>B · Codex</figcaption>
           </figure>
+          <button type="button" id="place-pin" aria-describedby="mix-help" hidden><span aria-hidden="true">+</span></button>
           <div class="divider" aria-hidden="true" hidden>
             <svg viewBox="0 0 32 24"><path d="m10 5-7 7 7 7m12-14 7 7-7 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </div>
           <input type="range" id="mix" min="0" max="100" value="50" aria-label="Compare Claude and Codex designs" aria-describedby="mix-help" hidden>
         </div>
-        <label for="mix" id="mix-help" hidden>Drag the divider or use the arrow keys.</label>
+        <p id="mix-help" role="status" hidden></p>
       </div>
       <div class="combine">
         <div id="parts" hidden>
-          <h3>Combine parts</h3>
+          <div class="parts-heading">
+            <h3>Combine parts</h3>
+            <small id="pin-count" role="status"></small>
+            <button type="button" id="show-both" hidden>Show both</button>
+          </div>
           <div class="pin-list">
-            <button type="button" data-pin="pool" aria-pressed="false">
+            <ol id="notes" role="list"></ol>
+            <template id="pin-row">
+              <li>
+                <button type="button" class="sample locate"><b></b></button>
+                <div>
+                  <label></label>
+                  <textarea rows="2" required placeholder="What should stay?"></textarea>
+                </div>
+                <button type="button" class="remove-pin">×</button>
+              </li>
+            </template>
+            <button type="button" data-pin="pool">
               <span class="sample pool" aria-hidden="true"></span>
               <span><small>A · Claude</small>Keep the pool</span>
               <span class="pin-action" aria-hidden="true">+ Pin</span>
             </button>
-            <button type="button" data-pin="headline" aria-pressed="false">
+            <button type="button" data-pin="headline">
               <span class="sample headline" aria-hidden="true"></span>
               <span><small>B · Codex</small>Keep the headline</span>
               <span class="pin-action" aria-hidden="true">+ Pin</span>
             </button>
           </div>
+          <details id="extras">
+            <summary>Reply or file <span></span></summary>
+            <fieldset>
+              <legend>Example replies</legend>
+              <label><input type="checkbox" value="a"><span><b>Claude</b> <span>I made the record spin as the swimmer circles the label.</span></span></label>
+              <label><input type="checkbox" value="b"><span><b>Codex</b> <span>I put the price and “Add to bag” on one button.</span></span></label>
+            </fieldset>
+            <fieldset>
+              <legend>Choose a version of each file</legend>
+              <label for="file-page">index.html
+                <select id="file-page" name="index.html">
+                  <option value="">Leave out</option><option value="a">A · Claude</option><option value="b">B · Codex</option>
+                </select>
+              </label>
+              <label for="file-art">hero.svg
+                <select id="file-art" name="hero.svg">
+                  <option value="">Leave out</option><option value="a">A · Claude</option><option value="b">B · Codex</option>
+                </select>
+              </label>
+            </fieldset>
+          </details>
           <div class="mix-actions">
-            <button type="button" id="review" class="button" disabled>Review draft <span aria-hidden="true">→</span></button>
-            <small id="pin-count" role="status">Pin one or both to start.</small>
+            <button type="button" id="review" class="button" disabled>Review prompt <span aria-hidden="true">→</span></button>
+            <small id="note-hint" role="status"></small>
           </div>
         </div>
         <div id="draft" hidden>
           <h3 tabindex="-1">Review draft <span>Unsent</span></h3>
-          <p id="draft-text"></p>
+          <label for="draft-text">Combined prompt</label>
+          <textarea id="draft-text" rows="9"></textarea>
+          <p>In codeQomposer, <strong>Open draft</strong> puts this prompt in a new worktree. Both originals stay intact. The agent starts when you press <strong>Send</strong>.</p>
           <div class="mix-actions">
-            <button type="button" class="button" data-copy="draft-text" hidden>Copy draft</button>
-            <button type="button" id="edit-pins">Edit pins</button>
+            <button type="button" class="button" data-copy="draft-text" hidden>Copy prompt</button>
+            <button type="button" id="edit-pins">Edit parts</button>
             <span role="status"></span>
           </div>
         </div>
         <noscript><p>Claude made the pool. Codex wrote the headline. Turn on JavaScript to slide between them and pin details in a sample draft.</p></noscript>
-        <small class="local-note">Two separately built examples. This demo runs in your browser without calling an agent.</small>
+        <small class="local-note">Two snapshots from the video. This demo stays in your browser. It never sends a prompt or changes any files.</small>
         <a class="to-brief" href="#challenge">Try the same prompt ↓</a>
       </div>
     </section>
@@ -138,7 +184,7 @@
       <ol class="steps">
         <li><h3>Start in Git</h3><p>Open a practice project with at least one commit in codeQomposer. Connect Claude Code and Codex, or use two models you already have. Each uses its own allowance.</p></li>
         <li><h3>Give both the brief</h3><p>In a new chat, open the model picker. Choose <strong>Compare</strong>, pick a second model and select <strong>Use both</strong>. Send the prompt once. Each model starts from the same commit in its own worktree.</p></li>
-        <li><h3>Keep your favorites</h3><p>Use <strong>Slider</strong> to compare snapshots. Choose <strong>Combine parts</strong>, pin a detail from each and add notes. <strong>Review draft</strong> lets you read the next prompt before you send it.</p></li>
+        <li><h3>Keep your favorites</h3><p>Compare snapshots with <strong>Slider</strong> or <strong>Split</strong>. Choose <strong>Combine parts</strong>, pin details and add notes. Use <strong>Review draft</strong> to edit the prompt, then <strong>Open draft</strong> to start a new worktree.</p></li>
       </ol>
       <div class="brief-links"><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/prod/docs/user/thread-sidebar.md#compare-models">Read the Compare guide ↗</a><a href="#start">Only have one agent? Try the timer ↓</a></div>
     </section>

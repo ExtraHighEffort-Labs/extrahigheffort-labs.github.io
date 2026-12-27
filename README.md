@@ -8,7 +8,11 @@ The DeepSeek review example runs entirely in the page. The buttons simulate deci
 
 ## codeQomposer
 
-The chat walkthrough and the Side B comparison run locally with sample data. The B-Side Session video illustrates Compare using two sites made separately from the same prompt. The native video player waits for a click. Keep the transcript, caption track and artwork in sync with the edit. Test slider keys, both pin orders, draft edits and manual copying when clipboard access is blocked. The challenge links to the [Compare guide](https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/prod/docs/user/thread-sidebar.md#compare-models).
+The chat walkthrough and the Side B comparison run locally with sample data. The B-Side Session video illustrates Compare using two sites made separately from the same prompt. The native video player waits for a click. Keep the transcript, caption track and artwork in sync with the edit.
+
+In Compare, choose A or B to add a pin anywhere on a snapshot. Arrow keys move the pin, Shift takes a larger step and Enter places it. The two shortcuts add editable examples from the video. Split shows both designs. Slider remembers its position across view changes and pin edits. Review prompt opens an editable, unsent draft. The demo only references sample replies and file names. It creates no worktree and calls no agent. The challenge links to the [Compare guide](https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/prod/docs/user/thread-sidebar.md#compare-models).
+
+Test both pin orders, custom notes, pin removal, switching views, reply and file choices, prompt edits and manual copying with clipboard access blocked. With scripts disabled, check that both snapshots, the challenge brief and the download links remain available.
 
 codeQomposer is a standalone Windows x64 beta. The Setlist ZIP contains a deliberate failing test. The 0.0.034c page links to the [tagged public beta](https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/tag/v0.0.34-myharness-c). Verify the exact installer against the published checksum and the build team’s digest before changing both version labels. Retest the timer and its ZIP whenever the tester guide changes.
 
