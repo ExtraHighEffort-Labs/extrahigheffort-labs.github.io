@@ -22,13 +22,13 @@
     const first = all
       ? 'Help me set up EffortKit. Ask which tools I want (' + list(ids) + ') and install only those.'
       : 'Set up ' + list(ids) + ' on this computer.';
-    const sources = ids.map(id => origin + tools[id][1] + (id === 'stats' ? '/releases/tag/v0.2.0' : id === 'deep' ? '/releases/tag/v0.0.105' : '')).join('\n');
+    const sources = ids.map(id => origin + tools[id][1] + (id === 'wire' ? '/releases/tag/v0.1.12' : id === 'stats' ? '/releases/tag/v0.2.0' : id === 'deep' ? '/releases/tag/v0.0.105' : '')).join('\n');
     return first + '\n' + sources + '\n\n' +
       'Check my OS and follow each official README. Use the latest stable GitHub release and verify its checksum. ' +
       (ids.includes('stats') ? 'If web/stats is selected, use v0.2.0. Verify the release key against the Labs fingerprint at https://extrahigheffort-labs.github.io/keys/web-stats-0.2.0.txt and check the signed manifest and all five files. Stop on a mismatch. Start with a local sample demo on Node 24.16+ (24.x). Ask before upgrading or connecting real sites. Back up before the schema 6 upgrade. Delivery is optional. Keep codes private. ' : '') +
       (ids.includes('deep') ? 'For DeepSeek Harness ACP use stable v0.0.105. Check existing Harness installations first. Stop and back up the whole Harness home before changing versions. Ask before switching to Harness 0.4.0-rc.1 because it can upgrade saved workspaces. You can keep a compatible 0.3.x installation. Confirm billing and run --print-config and --doctor. ' : '') +
       (ids.includes('burn') ? 'If I use a myBurnRate hub, remind me to update it first. ' : '') +
-      (ids.includes('wire') ? 'Before upgrading CostWire, ask me first and verify a backup. Older versions cannot read a converted database. ' : '') +
+      (ids.includes('wire') ? 'For CostWire use GitHub release v0.1.12 and check SHA256SUMS. It follows v0.1.110 and uses the same database format. Ask before upgrading and verify a backup first. Keep any pre-conversion backup from older versions. ' : '') +
       (ids.includes('z') ? 'For ZCode ACP, prefer Windows x64 Setup. Use the runtime it finds. Add an argument in T3 only if Setup shows one. Check /compatibility locally. ' : '') +
       'Keep my settings. Leave sign-in and API keys to me. Verify locally without paid requests, then show me how to start.';
   }

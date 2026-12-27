@@ -4,9 +4,9 @@ import { ago, count } from '../lib/format.js';
 import { again, ApiError, forget, post, refresh } from '../lib/api.js';
 import { useApp, useTitle } from '../lib/app.js';
 import { useAction } from '../lib/hooks.js';
-import { cx, html, useEffect, useLayoutEffect, useRef } from '../lib/html.js';
+import { cx, html, useEffect, useId, useLayoutEffect, useRef } from '../lib/html.js';
 import { beside, go, href, useRoute } from '../lib/router.js';
-import { Icon, Logo } from './icon.js';
+import { Badge, Icon, Logo } from './icon.js';
 import { say } from './overlay.js';
 import { Notice } from './parts.js';
 
@@ -19,20 +19,72 @@ export const PLACES = [
   ['revenue', 'Revenue', '/revenue'],
   ['budgets', 'Budgets', '/budgets'],
   ['alerts', 'Alerts', '/alerts'],
+  ['sliders', 'Simulator', '/simulate'],
+  ['leaf', 'Savings Center', '/savings'],
+  ['user', 'Customers', '/customers'],
+  ['calendar', 'Calendar', '/calendar'],
+  ['receipt', 'Invoices', '/invoices'],
+  ['chart', 'Financial review', '/brief'],
   ['reports', 'Reports', '/reports'],
+  ['screen', 'Desktop & alerts', '/desktop'],
   ['settings', 'Settings', '/settings'],
 ];
 export const placesFor = (state) => PLACES.filter(([id]) => id !== 'revenue' || state.showRevenue);
 
 const under = (path, root) => (root === '/' ? path === '/' : path === root || path.startsWith(`${root}/`));
 
+const GROUPS = [
+  ['Business', ['projects', 'revenue', 'user']],
+  ['Expenses', ['spend', 'costs', 'receipt', 'calendar']],
+  ['Planning', ['sliders', 'budgets']],
+  ['Optimization', ['leaf', 'alerts']],
+  ['Reporting', ['reports']],
+  ['System', ['accounts', 'settings']],
+];
+
+function Switcher({ close }) {
+  const { workspace: w } = useApp();
+  if (!w.list.length) return null;
+  return html`<div class="switch-project">
+    ${w.selected ? html`<${Badge} project=${w.selected} />` : html`<${Icon} name="projects" size=${16} />`}
+    <span class="cut">${w.selected?.name ?? 'All projects'}</span><${Icon} name="both" size=${14} />
+    <select aria-label="Switch project" value=${w.key} onChange=${(e) => { close?.(); go(href(w.switchTo(e.target.value))); }}>
+      <option value="">All projects</option>
+      ${w.list.filter((p) => p.status !== 'archived' || p.key === w.key).map((p) => html`<option value=${p.key}>${p.name}</option>`)}
+    </select>
+  </div>`;
+}
+
 function Links({ state, onGo }) {
   const { path } = useRoute();
+  const { workspace: w } = useApp();
+  const base = useId();
   const wrong = state.alerts.critical + state.alerts.warning;
-  return html`<ul>${placesFor(state).map(([id, name, to]) => html`<li key=${id} class=${`to-${id}`}>
-    <a href=${href(to)} aria-current=${under(path, to) ? 'page' : undefined} onClick=${onGo}><${Icon} name=${id} /><span>${name}</span>
-      ${id === 'alerts' && wrong > 0 && html`${' '}<span class=${cx('tally', state.alerts.critical && 'bad')}>${wrong}<span class="hear"> need attention</span></span>`}
-    </a></li>`)}</ul>`;
+  const list = placesFor(state);
+  const parent = path === '/brief' ? '/reports' : path === '/desktop' ? '/settings' : path;
+  const active = (route) => w.isDetail ? route === '/' : under(parent, route);
+  const link = (icon) => {
+    const item = list.find(([id]) => icon === id);
+    if (!item) return null;
+    const [id, name, to] = item;
+    return html`<li key=${id} class=${`to-${id}`}>
+      <a href=${href(w.to(to))} aria-current=${active(to) ? 'page' : undefined} onClick=${onGo}><${Icon} name=${id} /><span>${name}</span>
+        ${id === 'alerts' && wrong > 0 && html`${' '}<span class=${cx('tally', state.alerts.critical && 'bad')}>${wrong}<span class="hear"> need attention</span></span>`}
+      </a></li>`;
+  };
+  return html`<div class="nav-groups"><ul>${link('overview')}</ul>
+    ${GROUPS.map(([name, icons]) => {
+      const id = `${base}-${name}`;
+      const closed = w.groups.includes(name);
+      const here = list.find(([k, , route]) => icons.includes(k) && active(route));
+      return html`<div key=${id} class="nav-group">
+        <button type="button" aria-expanded=${!closed} aria-controls=${id} onClick=${() => w.setClosed(closed ? w.groups.filter((k) => k !== name) : [...w.groups, name])}>
+          ${name}<${Icon} name=${closed ? 'right' : 'down'} size=${12} /></button>
+        <ul id=${id} hidden=${closed}>${icons.map(link)}</ul>
+        ${closed && here && html`<ul>${link(here[0])}</ul>`}
+      </div>`;
+    })}
+  </div>`;
 }
 
 /** Whether everything is read, and a way to read it now. */
@@ -58,7 +110,8 @@ export function Side({ onSearch }) {
   const { state } = useApp();
   return html`<nav class="sidebar" aria-label="Pages">
     <a class="brand" href=${href('/')}><${Logo} /><span>CostWire</span>${state.demo && html`${' '}<span class="tag">Demo</span>`}</a>
-    <button type="button" class="jump" aria-keyshortcuts="Control+K Meta+K" onClick=${onSearch}><${Icon} name="search" size=${14} /><span>Go to…</span><${Keys} /></button>
+    <${Switcher} />
+    <button type="button" class="jump" aria-keyshortcuts="Control+K Meta+K" onClick=${onSearch}><${Icon} name="search" size=${14} /><span>Search</span><${Keys} /></button>
     <${Links} state=${state} />
     <${Reading} />
   </nav>`;
@@ -77,19 +130,21 @@ export function TopBar({ onSearch }) {
     <button type="button" class="icon-button push" aria-label="Go to…" onClick=${onSearch}><${Icon} name="search" size=${18} /></button>
     <dialog ref=${drawer} class="drawer" aria-label="Pages" onClick=${(e) => { if (e.target === drawer.current) drawer.current.close(); }}>
       <div><div class="row"><a class="brand" href=${href('/')}><${Logo} /><span>CostWire</span></a><button type="button" class="icon-button push" aria-label="Close" onClick=${() => drawer.current.close()}><${Icon} name="close" /></button></div>
-      <nav aria-label="Pages"><${Links} state=${state} onGo=${() => drawer.current.close()} /></nav><${Reading} /></div>
+      <nav aria-label="Pages"><${Switcher} close=${() => drawer.current.close()} /><${Links} state=${state} onGo=${() => drawer.current.close()} /></nav><${Reading} /></div>
     </dialog>
   </div>`;
 }
 
 /** One line at the top that says what this is, when it is not the real thing. */
 export function Banner() {
-  const { state } = useApp();
+  const { state, theme, chooseTheme } = useApp();
   const [reset, { busy }] = useAction(async () => { await post('/demo/reset'); await forget(); go('/'); say('The demo starts over'); });
   const { leave } = document.documentElement.dataset;
   if (state.demo) {
-    return html`<div class="banner"><span>Every name and amount here is invented.<span class="if-room"> Change what you like.</span></span>
-      <button type="button" class="text-button" disabled=${busy} onClick=${reset}>Start over</button>${leave && html`<a href=${leave}>Leave the demo</a>`}</div>`;
+    return html`<div class="banner demo-strip"><${Icon} name="flask" size=${14} /><span>Demo workspace<span class="if-room"> · Every name and amount here is invented.</span></span>
+      <button type="button" class="text-button" disabled=${busy} onClick=${reset}>Start over</button>${leave && html`<a href=${leave}>Leave the demo</a>`}
+      <div class="theme-pair">${[['light','sun'],['dark','moon']].map(([name, icon]) => html`<button type="button" aria-label=${`Use ${name} theme`} aria-pressed=${theme === name} onClick=${() => chooseTheme(name)}><${Icon} name=${icon} size=${14}/></button>`)}</div>
+    </div>`;
   }
   if (state.readOnly) return html`<div class="banner"><span>This is a read-only copy. You can look at everything and change nothing.</span></div>`;
   return null;
@@ -138,6 +193,7 @@ let first = true;
 export function Head({ title, windowTitle, back, lead, children, tabs }) {
   const box = useRef(null);
   const { path } = useRoute();
+  const { workspace } = useApp();
   useTitle(windowTitle ?? title);
   // After going to another page a screen reader starts at its title, as after loading one. A window
   // that closes gives the focus back to what opened it.
@@ -152,6 +208,6 @@ export function Head({ title, windowTitle, back, lead, children, tabs }) {
       ${back && html`<a class="back" href=${href(back[1], back[2])}><${Icon} name="back" size=${14} /><span>${back[0]}</span></a>`}
       ${lead}<h1 ref=${box} tabindex="-1">${title}</h1>
       ${children && html`<div class="head-end">${children}</div>`}
-    </div>${tabs}
+    </div>${workspace.global && workspace.selected && html`<div class="scope-note"><${Icon} name="globe" size=${13} /> Workspace-wide view · <a href=${href(workspace.to('/'))}>Return to ${workspace.selected.name}</a></div>`}${tabs}
   </header>`;
 }

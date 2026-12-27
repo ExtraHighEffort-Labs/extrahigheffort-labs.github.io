@@ -30,6 +30,7 @@ export function Reports({ kind = 'summary' }) {
   const doc = page.data;
   const kinds = choices.reports.filter((r) => r.id !== 'revenue' || state.showRevenue || kind === 'revenue');
   return html`<${Head} title="Reports" windowTitle=${doc?.title} tabs=${html`<${Tabs} label="Reports" now=${kind} tabs=${kinds.map((r) => [r.id, SHORT[r.id] ?? r.name, href(r.id === 'summary' ? '/reports' : `/reports/${r.id}`, question)])} />`}>
+      <a class="button edge" href=${href('/brief')}><${Icon} name="chart" size=${15}/>Financial review</a>
       ${doc && html`<${Save} doc=${doc} kind=${kind} question=${question} />`}<${PeriodPicker} period=${doc?.period} /></${Head}>
     <div class="page">
       <div class="row wrap report-tools"><${Filters} only=${OFFERED[kind] ?? FILTER} />${kind !== 'budgets' && html`<${Options} kind=${kind} />`}</div>
@@ -69,7 +70,7 @@ function Options({ kind }) {
       <label class="option"><span class="label">Currency</span><${Select} value=${v.currency} onChange=${(x) => set('currency', x, '')} options=${[['', usual.currency ? `${usual.currency}, as in Settings` : 'Every currency by itself'], ...(usual.currency ? [['none', 'Every currency by itself']] : []), ...CURRENCIES.filter((c) => c !== usual.currency).map((c) => [c, `Everything in ${c}`])]} /></label>
       <${Check} form=${form} name="estimates" label="Count estimated amounts" /><${Check} form=${form} name="incomplete" label="Count amounts that are only a minimum" />
     </div>`}</${Menu}>
-    ${other.map(([key, name]) => html`<span key=${key} class="chip"><span class="cut">${name}</span><button type="button" aria-label=${`Undo: ${name}`} onClick=${() => ask({ [key]: null })}><${Icon} name="close" size=${12} /></button></span>`)}</div>`;
+    ${other.map(([key, name]) => html`<span key=${key} class="chip"><span class="cut">${name}</span><button type="button" aria-label=${key === 'currency' ? `Clear currency filter · ${name}` : `Undo: ${name}`} onClick=${() => ask({ [key]: null })}><${Icon} name="close" size=${12} /></button></span>`)}</div>`;
 }
 
 // ---------- The report itself ----------

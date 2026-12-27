@@ -23,8 +23,8 @@
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="kit.css">
   <script src="kit.js" defer></script>
-  <script src="../agent-setup.js?v=020" defer></script>
-  <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=020-delivery"></script>
+  <script src="../agent-setup.js?v=cw-0112" defer></script>
+  <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=cw-0112"></script>
 </head>
 <body>
   <a class="skip" href="#choose">Skip to the toolkit</a>
@@ -59,8 +59,8 @@
         </article>
         <article>
           <label><input type="checkbox" value="wire" checked hidden>CostWire</label>
-          <p><strong>Which apps pay for themselves?</strong> Compare revenue with costs by app. See which project, model or key drove a spending spike.</p>
-          <a href="../costwire/demo/spend/changes/?from=2026-12-15&amp;to=2026-12-15&amp;against=2026-12-14">See why spending rose →</a>
+          <p><strong>What if I raised my price?</strong> See each app’s margin, then model a new subscription price and check when you’d break even.</p>
+          <a href="../costwire/demo/simulate/">Try the pricing simulator →</a>
         </article>
         <article>
           <label><input type="checkbox" value="deep" checked hidden>DeepSeek Harness ACP</label>
@@ -87,7 +87,7 @@
       <p id="empty" hidden>Pick a tool above to see its requirements and install link.</p>
       <ol>
         <li id="burn"><a href="../myburnrate/#install">Install myBurnRate →</a><span>Stable v0.6.44 adds project targets and plan price comparisons on Windows x64. Linux offers a basic view with Python 3.12. If you run a hub, update it first.</span></li>
-        <li id="wire"><a href="../costwire/#install">Install CostWire →</a><span>Stable v0.1.110 runs locally on Windows, macOS and Linux. Upgrading? Keep the automatic backup so you can restore your data in an older version.</span></li>
+        <li id="wire"><a href="../costwire/#install">Install CostWire →</a><span>Stable v0.1.12 runs locally on Windows, macOS and Linux. Choose v0.1.12 explicitly. It follows v0.1.110 and uses the same database format. Back up first.</span></li>
         <li id="deep"><a href="../deepseek-harness-acp/#install">Install DeepSeek Harness ACP →</a><span>Stable v0.0.105 supports Harness 0.4.0-rc.1 and compatible 0.3.x builds. Stop Harness and back up its home before upgrading. Check billing before your first prompt.</span></li>
         <li id="z"><a href="../zcode-acp/#install">Install ZCode ACP →</a><span>Stable v0.1.4 needs Windows x64, T3 Code and ZCode Desktop with a Z.ai Individual Coding Plan. Setup can use Desktop’s runtime. The manual ZIP needs Node.js 24+ x64. Setup is unsigned.</span></li>
         <li id="stats"><a href="../web-stats/#install">Install web/stats →</a><span>v0.2.0 adds campaign links and optional download measurement. Verify signed files and back up before upgrading. Use Docker Compose or Node.js 24.16+ (24.x). Start with sample data and use HTTPS before tracking real sites.</span></li>

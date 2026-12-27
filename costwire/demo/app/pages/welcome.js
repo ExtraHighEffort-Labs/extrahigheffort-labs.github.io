@@ -11,15 +11,21 @@ const Start = ({ icon, title, action, to, main, children, more }) => html`<li>
   <${Icon} name=${icon} size=${18} /><div><h3>${title}</h3><p>${children}</p>${more}</div><a class=${main ? 'button main' : 'button edge'} href=${to}>${action}</a></li>`;
 
 export function Welcome() {
-  const { state, can } = useApp();
+  const { state, can, workspace: { mode, setMode } } = useApp();
   const { data: catalog } = useData('/providers');
   if (!can) return html`<${Empty} title="Nothing here yet">This is a read-only copy of a CostWire that has nothing in it.</${Empty}>`;
   const store = catalog?.stores.find((s) => s.id === catalog.default);
   return html`<div class="board">
     <div class="board-main">
-      <section class="begin"><h2>What does each of your apps cost?</h2>
-        <p>CostWire asks the services you use what they charged and adds it up per app. It has nothing to add up yet, so begin with whatever you have at hand.</p></section>
-      <ul class="starts">
+      <section class="begin"><h2>Know what your software costs. Discover what it could earn.</h2>
+        <p>Pick a starting point. You can change your dashboard view at any time.</p></section>
+      <div class="entry-choices">${[['costs', 'spend', 'Track spending'], ['business', 'sliders', 'Plan pricing'], ['portfolio', 'projects', 'Manage projects']].map(([value, icon, name]) =>
+        html`<button type="button" aria-pressed=${mode === value} onClick=${() => setMode(value)}><${Icon} name=${icon} size=${20} />${name}</button>`)}</div>
+      <div class="launch-note">${mode === 'business' ? 'Start with a price and test what you can include. You can use the simulator before connecting a service.' :
+        mode === 'portfolio' ? html`<a href=${href('/projects', { add: 1 })}>Create your first project</a> to start assigning costs.` :
+        'Connect a billing source, enter a fixed cost or import a file. All three work together.'}</div>
+      <ul class=${`starts start-${mode}`}>
+        <${Start} icon="sliders" title="Try a price" action="Simulate" to=${href('/simulate')}>Explore tiers and break-even with invented numbers. No account needed.</${Start}>
         <${Start} main icon="accounts" title="Connect an account" action="Connect an account" to=${href('/accounts/connect')}
           more=${catalog && html`<ul class="names" aria-label="What can be connected">${catalog.providers.map((p) => html`<li key=${p.id}><a href=${href(`/accounts/connect/${p.id}`)}><${Mark} provider=${p.id} class="small" />${p.name}</a></li>`)}</ul>`}>Paste a key or choose a service. You see what the key can do and where it is kept before anything is saved.</${Start}>
         <${Start} icon="costs" title="Add a fixed cost" action="Add one" to=${href('/costs', { add: 1 })}>A server, a domain, a subscription: what comes back every month or year, and what was paid once.</${Start}>

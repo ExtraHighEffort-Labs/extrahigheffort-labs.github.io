@@ -103,7 +103,7 @@ export function deleteRevenue(app, uid) {
   app.store.write(() => app.store.run('DELETE FROM revenue WHERE id = ?', r.id));
 }
 
-const loadRevenue = (store) =>
+export const loadRevenue = (store) =>
   store.all(`SELECT id, uid, project_id, name, type, unit, every, period, anchor, starts_on, ends_on, note, ${partsSql('amount')} FROM revenue ORDER BY starts_on DESC, id DESC`)
     .map(({ whole, part, ...r }) => {
       const amount = fromParts(whole, part);
@@ -162,6 +162,21 @@ const WHOLE = 1_000_000n;
 const empty = () => ({ income: 0n, refunds: 0n, discounts: 0n, passedOn: 0n, fees: 0n, scheduled: 0n });
 const FIELD = { income: 'income', refund: 'refunds', discount: 'discounts', passed_on: 'passedOn', fee: 'fees' };
 
+// Daily and running chart points have the same sale and fee rules as the ledger.
+export function revenueBucket() {
+  const amounts = empty();
+  let seen = false;
+  return {
+    add(c) {
+      if (!c.expected) {
+        amounts[FIELD[c.type]] += c.amount;
+        if (c.type !== 'fee') seen = true;
+      }
+    },
+    read(cost) { return seen ? contributionOf(amounts, cost) : null; },
+  };
+}
+
 /**
  * Sales, costs and what is left, for one currency. A cost of null is not known, and so is what is
  * left then. While a period runs, break-even is about all of it, with the costs expected by its end.
@@ -194,6 +209,7 @@ export const COUNTS = {
 /** What is left after tracked costs in a period, in total and per project. */
 export function contribution(app, params = {}) {
   const q = ask(app, params);
+  const enabled = hasRevenue(app.store);
   const { book, period, filter } = q;
   const wanted = filter.project ? new Set(filter.project) : null;
   const { cells, unconverted } = revenueCells(app, { from: period.from, to: period.to, today: period.today, projects: book.projects, assignments: book.assignments, currency: q.view.currency, rates: q.view.rates });
@@ -219,8 +235,16 @@ export function contribution(app, params = {}) {
   }
   const [everything, perProject] = [costsOf(q, () => null), costsOf(q, (c) => c.project)];
   // Every currency something came in, was spent or is expected in.
-  const inUnits = (earned = new Map(), { units, costIn, aheadIn }) => [...new Set([...earned.keys(), ...units])].map((unit) => ({ unit, ...contributionOf(earned.get(unit) ?? empty(), costIn(unit), aheadIn(unit)) }));
-  const size = (u) => u.sales + (u.cost ?? u.forecastCost ?? 0n);
+  const inUnits = (earned = new Map(), { units, costIn, aheadIn }) => [...new Set([...earned.keys(), ...units])].map((unit) => {
+    const cost = costIn(unit);
+    const forecastCost = aheadIn(unit);
+    // A cost-only workspace has no sales evidence. A genuine zero (for example,
+    // a sale fully refunded) still uses the usual contribution calculation.
+    if (!enabled) return { unit, income: null, refunds: null, discounts: null, passedOn: null, fees: null,
+      scheduled: null, sales: null, net: null, cost, forecastCost, contribution: null, margin: null, breakEven: null };
+    return { unit, ...contributionOf(earned.get(unit) ?? empty(), cost, forecastCost) };
+  });
+  const size = (u) => enabled ? u.sales + (u.cost ?? u.forecastCost ?? 0n) : u.cost ?? u.forecastCost;
   const units = inUnits(all, everything.of(null)).sort((a, b) => (size(b) > size(a) ? 1 : size(b) < size(a) ? -1 : 0));
   const rows = [...new Set([...money.keys(), ...perProject.keys])].map((project) => {
     const p = project === null ? null : book.projects.get(project);
@@ -242,7 +266,7 @@ export function contribution(app, params = {}) {
   for (const c of unconverted) if (!wanted || wanted.has(c.project)) leave(c.unit, 'amount', c.type === 'income' ? c.amount : -c.amount);
   for (const c of book.unconverted) if (q.matches(c)) leave(c.unit, 'cost', c.amount - c.covered);
   for (const { unit, net } of unconvertedAhead(q)) leave(unit, 'costAhead', net);
-  return { period, view: q.view, enabled: hasRevenue(app.store), units, projects: rows, coverage: coverage(q), unconverted: [...without.values()], counts: COUNTS };
+  return { period, view: q.view, enabled, units, projects: rows, coverage: coverage(q), unconverted: [...without.values()], counts: COUNTS };
 }
 
 /** What each group cost so far and will have cost in the end, per currency. Unknown is null. */
@@ -271,6 +295,7 @@ const WHEN = new Set(['period', 'month', 'from', 'to']);
  * `gap` and `early` mark a month whose costs are not fully known (see markUnknown).
  */
 export function contributionByMonth(app, params = {}) {
+  const enabled = hasRevenue(app.store);
   const rest = Object.fromEntries(Object.entries(params).filter(([key]) => !WHEN.has(key)));
   const q = ask(app, { ...rest, period: '12m' });
   const { book, period, filter } = q;
@@ -290,6 +315,8 @@ export function contributionByMonth(app, params = {}) {
   for (const c of q.cells) if (isMoney(c.unit)) at(c.unit, c.day).cost += spent(c);
   // What is still expected is asked for the running month alone, so its bar ends where its own page does.
   for (const c of ask(app, { ...rest, period: 'month' }).forecast) if (c.expected && isMoney(c.unit)) at(c.unit, c.day).costAhead += spent(c);
-  const size = ({ points }) => points.reduce((sum, p) => sum + p.net + p.cost, 0n);
-  return [...units].map(([unit, points]) => ({ unit, points: [...points.values()] })).sort((a, b) => (size(b) > size(a) ? 1 : -1));
+  const size = ({ points }) => points.reduce((sum, p) => sum + (enabled ? p.net + p.cost : p.cost), 0n);
+  return [...units].map(([unit, points]) => ({
+    unit, points: [...points.values()].map((p) => enabled ? p : { ...p, net: null, netAhead: null }),
+  })).sort((a, b) => (size(b) > size(a) ? 1 : -1));
 }

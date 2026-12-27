@@ -50,11 +50,16 @@ const looseOf = (list) => [...Map.groupBy(list.flatMap((a) => a.unconverted), (r
 
 function List({ live, gone }) {
   const { state } = useApp();
+  const [search, setSearch] = useState('');
+  const matching = live.filter((a) => `${a.name} ${a.providerName}`.toLowerCase().includes(search.trim().toLowerCase()));
   if (!live.length && !gone.length) return html`<${First} />`;
-  return html`${live.length > 0 && html`<div class="table-box"><table class="table roomy accounts"><thead><tr><th scope="col" class="name">Account</th><th scope="col" class="hide-3">What is left</th><th scope="col" class="hide-0">Pays for</th>
+  return html`${live.length > 0 && html`<div class="directory-tools"><div><strong>${matching.length} of ${live.length} accounts</strong><span class="soft"> · ${live.filter((a) => a.state === 'error').length} connection failures</span></div>
+      <label><${Icon} name="search" size=${14}/><input type="search" class="input" aria-label="Find an account" placeholder="Search accounts" value=${search} onInput=${(e) => setSearch(e.target.value)}/></label></div>
+      ${!matching.length && html`<p class="soft" role="status">No matching accounts.</p>`}
+      <div class="table-box"><table class="table roomy accounts"><thead><tr><th scope="col" class="name">Account</th><th scope="col" class="hide-3">What is left</th><th scope="col" class="hide-0">Pays for</th>
       <th scope="col" class="hide-1"><span class="hear">Per day</span></th><th scope="col" class="n">This month</th><th scope="col" class="n hide-2">Expected</th><th scope="col" class="n hide-0">Read</th></tr></thead>
     ${GROUPS.map(([id, name, rank]) => {
-      const rows = live.filter((a) => groupOf(a) === id).sort((a, b) => rank(a) - rank(b));
+      const rows = matching.filter((a) => groupOf(a) === id).sort((a, b) => rank(a) - rank(b));
       return rows.length > 0 && html`<tbody key=${id}><tr class="group"><th scope="rowgroup" colspan="7">${name}</th></tr>${rows.map((a) => html`<${Row} key=${a.uid} a=${a} whose=${whose(a, live)} />`)}</tbody>`;
     })}</table></div>
     <${Gaps} coverage=${live.flatMap((a) => (a.coverage ? [{ account: a.uid, name: a.name, provider: a.provider, ...a.coverage }] : []))} />

@@ -24,7 +24,7 @@ export const ProjectTabs = ({ now }) => html`<${Tabs} label="Projects" now=${now
 export function Projects() {
   const { query } = useRoute();
   const { can } = useApp();
-  const question = periodOf(query);
+  const question = { ...periodOf(query), currency: query.currency };
   const list = useData('/projects', question);
   const [open, setOpen] = useState(null);
   const close = () => setOpen(null);

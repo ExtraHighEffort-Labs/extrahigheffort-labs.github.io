@@ -19,7 +19,9 @@ export function Settings({ section = 'general' }) {
   const { readOnly } = useApp();
   const View = { general: General, counting: Counting, currency: Currency, alerts: AlertSettings, data: Data, about: About }[section];
   const name = PARTS.find(([id]) => id === section)?.[1];
-  return html`<${Head} title="Settings" windowTitle=${name && section !== 'general' ? `${name} settings` : 'Settings'} tabs=${html`<${Tabs} label="Settings" now=${section} tabs=${PARTS.map(([id, text]) => [id, text, href(id === 'general' ? '/settings' : `/settings/${id}`)])} />`} />
+  return html`<${Head} title="Settings" windowTitle=${name && section !== 'general' ? `${name} settings` : 'Settings'} tabs=${html`<${Tabs} label="Settings" now=${section} tabs=${PARTS.map(([id, text]) => [id, text, href(id === 'general' ? '/settings' : `/settings/${id}`)])} />`}>
+    <a class="button edge" href=${href('/desktop')}><${Icon} name="screen" size=${15}/>Desktop & alerts</a>
+  </${Head}>
     <div class="page settings">
       ${readOnly && section !== 'about' && html`<${Notice}>This is a read-only copy. You can look at the settings, not change them.</${Notice}>`}
       ${View ? html`<${View} />` : html`<${Empty} title="There are no settings here" actions=${html`<a class="button edge" href=${href('/settings')}>All settings</a>`} />`}
@@ -72,20 +74,8 @@ function Number_({ value, set, unit, min, max, disabled, error, ...rest }) {
 
 const EVERY = [[0, 'Only when I ask'], [15, 'Every 15 minutes'], [30, 'Every 30 minutes'], [60, 'Every hour'], [180, 'Every 3 hours'], [360, 'Every 6 hours'], [720, 'Twice a day'], [1440, 'Once a day']];
 
-const themeNow = () => { try { return localStorage.getItem('costwire:theme') ?? 'system'; } catch { return 'system'; } };
-
 function Theme() {
-  const [theme, setTheme] = useState(themeNow);
-  const choose = (next) => {
-    setTheme(next);
-    document.querySelector('meta[name="color-scheme"]').content = next === 'system' ? 'light dark' : next;
-    try {
-      if (next === 'system') localStorage.removeItem('costwire:theme');
-      else localStorage.setItem('costwire:theme', next);
-    } catch {
-      // Storage is switched off: it stays like this until the page is closed.
-    }
-  };
+  const { theme, chooseTheme: choose } = useApp();
   return html`<${Setting} name="Appearance" help="Kept in this browser.">${() => html`<${Segments} label="Appearance" value=${theme} options=${[['system', 'Like the system'], ['light', 'Light'], ['dark', 'Dark']]} onChange=${choose} />`}</${Setting}>`;
 }
 
@@ -305,7 +295,7 @@ const HOME = 'https://github.com/ExtraHighEffort-Labs/costwire';
 function About() {
   const { state } = useApp();
   return html`<div class="setting-list">
-    <section class="about"><${Logo} size=${32} /><div><h2>CostWire ${state.version}</h2><p class="soft">What your AI and cloud services cost, per project. Free and open source, under the Apache License 2.0.</p>
+    <section class="about"><${Logo} size=${32} /><div><h2>CostWire ${state.version}</h2><p class="soft">Know what your software costs. Discover what it could earn. Free and open source, under the Apache License 2.0.</p>
       <p class="row wrap links">${[['Source and guide', HOME], ['Report a problem', `${HOME}/issues`], ['Made with', `${HOME}/blob/prod/THIRD-PARTY-NOTICES.md`]].map(([text, to]) => html`<a key=${to} href=${to} target="_blank" rel="noreferrer">${text}</a>`)}</p></div></section>
     <section><h2>What leaves this computer</h2><ul class="bullets">
       <li>Questions to the providers you connected, with the key you gave for each of them.</li>

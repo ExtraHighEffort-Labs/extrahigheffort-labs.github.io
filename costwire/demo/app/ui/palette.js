@@ -9,7 +9,7 @@ import { Badge, Icon, Mark } from './icon.js';
 import { placesFor } from './shell.js';
 
 export function Palette({ onClose }) {
-  const { state, can } = useApp();
+  const { state, can, workspace } = useApp();
   const id = useId();
   const box = useRef(null);
   const [typed, setTyped] = useState('');
@@ -19,7 +19,7 @@ export function Palette({ onClose }) {
   useLayoutEffect(() => { const d = box.current; d.showModal(); return () => { if (d.open) d.close(); }; }, []);
 
   const all = useMemo(() => [
-    ...placesFor(state).map(([icon, name, to]) => ({ group: 'Pages', name, to, icon: html`<${Icon} name=${icon} />` })),
+    ...placesFor(state).map(([icon, name, to]) => ({ group: 'Pages', name, to: workspace.to(to), icon: html`<${Icon} name=${icon} />` })),
     ...(projects?.projects ?? []).filter((p) => p.status === 'active').map((p) => ({ group: 'Projects', name: p.name, to: `/projects/${p.key}`, icon: html`<${Badge} project=${p} />` })),
     ...(accounts ?? []).map((a) => ({ group: 'Accounts', name: a.name, more: a.name === a.providerName ? '' : a.providerName, to: `/accounts/${a.uid}`, icon: html`<${Mark} provider=${a.provider} />` })),
     ...(can ? [
@@ -28,7 +28,7 @@ export function Palette({ onClose }) {
     { group: 'Do', name: 'Assign costs to projects', to: '/projects/assign', icon: html`<${Icon} name="projects" />` },
     { group: 'Do', name: 'What changed since last month', to: '/spend/changes', icon: html`<${Icon} name="spend" />` },
     { group: 'Do', name: 'Every line of this month', to: address('/spend', { view: 'lines' }), icon: html`<${Icon} name="receipt" />` },
-  ], [state.showRevenue, projects, accounts, can]);
+  ], [state.showRevenue, projects, accounts, can, workspace]);
 
   const found = useMemo(() => {
     const rated = all.map((x, i) => ({ ...x, i, rate: fit(`${x.name} ${x.more ?? ''}`, typed) })).filter((x) => x.rate !== null);

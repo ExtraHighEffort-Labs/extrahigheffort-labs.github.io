@@ -18,7 +18,7 @@ import { Big, costOf, Gaps, hasCost, hasGaps, listed, mixed, Unconverted } from 
 export function Revenue({ id = null }) {
   const { query } = useRoute();
   const { can } = useApp();
-  const d = useData('/revenue', { ...periodOf(query), project: query.project });
+  const d = useData('/revenue', { ...periodOf(query), project: query.project, currency: query.currency });
   const open = id && d.data?.entries.find((e) => e.uid === id);
   const close = () => go(href('/revenue', query), { replace: true });
   return html`<${Head} title="Revenue">${d.data?.enabled && html`<${PeriodPicker} period=${d.data.period} />`}${can && d.data?.enabled && html`<a class="button main" href=${href('/revenue', { ...query, add: 1 })}><${Icon} name="plus" size=${14} />Add</a>`}</${Head}>
@@ -39,7 +39,7 @@ const isIdle = (u) => isZero(u.income) && isZero(u.net) && !hasCost(u);
 
 function Board({ d, old, query }) {
   const { state } = useApp();
-  const main = mainUnit(d.units.map((u) => ({ ...u, money: true })), state.settings.view.currency);
+  const main = mainUnit(d.units.map((u) => ({ ...u, money: true })), query.display ?? state.settings.view.currency);
   const months = d.months.find((m) => m.unit === main?.unit);
   // Months before the first amount say nothing.
   const from = months?.points.findIndex((p) => !isZero(p.net) || !isZero(p.cost)) ?? -1;

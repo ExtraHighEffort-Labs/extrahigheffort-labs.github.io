@@ -44,7 +44,7 @@ export function Spend() {
 
 function Cut({ s, old, question }) {
   const { today } = useApp();
-  const main = mainUnit(s.units, s.main);
+  const main = mainUnit(s.units, s.series.unit);
   if (!main) return html`<${NotFound} question=${question} of=${s} currency=${s.main} />`;
   const { unit } = main;
   const credited = !isZero(main.total.credits);

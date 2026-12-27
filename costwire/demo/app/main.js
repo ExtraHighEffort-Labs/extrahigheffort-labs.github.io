@@ -1,8 +1,9 @@
 // The page starts here.
 import { forget, post } from './lib/api.js';
 import { Provided, useLive } from './lib/app.js';
+import { useWorkspace } from './lib/workspace.js';
 import { useAction, useData } from './lib/hooks.js';
-import { html, render, useEffect, useState } from './lib/html.js';
+import { html, render, useEffect, useLayoutEffect, useState } from './lib/html.js';
 import { fits, href, startRouter, useRoute } from './lib/router.js';
 import { Icon, Logo } from './ui/icon.js';
 import { Tips, Toasts } from './ui/overlay.js';
@@ -25,9 +26,19 @@ import { Overview } from './pages/overview.js';
 import { Project } from './pages/project.js';
 import { Projects } from './pages/projects.js';
 import { Spend } from './pages/spend.js';
+import { Customers, Savings, Simulator } from './pages/planning.js';
+import { Brief, Calendar, Desktop } from './pages/visibility.js';
+import { Invoices } from './pages/invoices.js';
 
 const ROUTES = [
   ['/', Overview],
+  ['/simulate', Simulator],
+  ['/savings', Savings],
+  ['/customers', Customers],
+  ['/calendar', Calendar],
+  ['/invoices', Invoices],
+  ['/brief', Brief],
+  ['/desktop', Desktop],
   ['/spend', Spend],
   ['/spend/changes', WhatChanged],
   ['/projects', Projects],
@@ -81,6 +92,21 @@ const Gone = ({ error }) => html`<main class="door"><div class="form"><${Logo} s
 
 function App() {
   const { state, error, updated } = useLive();
+  const workspace = useWorkspace(state);
+  const [appearance, setAppearance] = useState(() => {
+    try { return localStorage.getItem('costwire:theme'); } catch { return null; }
+  });
+  const theme = appearance ?? (state?.demo ? 'dark' : 'system');
+  useLayoutEffect(() => {
+    document.querySelector('meta[name="color-scheme"]').content = theme === 'system' ? 'light dark' : theme;
+  }, [theme]);
+  const chooseTheme = (next) => {
+    setAppearance(next);
+    try {
+      if (next === 'system' && !state.demo) localStorage.removeItem('costwire:theme');
+      else localStorage.setItem('costwire:theme', next);
+    } catch { /* Current window only. */ }
+  };
   const { data: choices } = useData('/choices');
   const [searching, setSearching] = useState(false);
   useEffect(() => {
@@ -95,7 +121,7 @@ function App() {
   if (error?.code === 'token') return html`<${SignIn} />`;
   if (!state && error) return html`<${Gone} error=${error} />`;
   if (!state || !choices) return html`<p class="hear" role="status">Loading</p>`;
-  const app = { state, choices, today: state.today, now: state.now, demo: state.demo, readOnly: state.readOnly, can: !state.readOnly };
+  const app = { state, workspace, theme, chooseTheme, choices, today: state.today, now: state.now, demo: state.demo, readOnly: state.readOnly, can: !state.readOnly };
   const search = () => setSearching(true);
   return html`<${Provided} value=${app}>
     <a class="skip" href="#main" onClick=${(e) => { e.preventDefault(); document.getElementById('main').focus(); }}>Skip to the page</a>
@@ -106,7 +132,7 @@ function App() {
         <${Banner} />
         ${error && html`<div class="banner bad" role="alert"><${Icon} name="critical" size=${14} /><span>${error.message} What you see is from before.</span></div>`}
         ${updated && html`<div class="banner" role="status"><span>CostWire was updated to ${state.version}.</span><button type="button" class="text-button" onClick=${() => location.reload()}>Load the new version</button></div>`}
-        <main id="main" tabindex="-1"><${Page} /></main>
+        <main id="main" tabindex="-1" data-section=${workspace.section}><${Page} /></main>
       </div>
     </div>
     ${searching && html`<${Palette} onClose=${() => setSearching(false)} />`}

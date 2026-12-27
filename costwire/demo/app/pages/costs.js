@@ -40,7 +40,7 @@ export function Costs({ id = null }) {
   const list = useData('/expenses');
   const open = id && list.data?.expenses.find((e) => e.uid === id);
   const close = () => go(href('/costs'), { replace: true });
-  return html`<${Head} title="Fixed costs">${can && list.data?.expenses.length > 0 && html`<a class="button main" href=${href('/costs', { add: 1 })}><${Icon} name="plus" size=${14} />Add</a>`}</${Head}>
+  return html`<${Head} title="Fixed costs"><a class="button edge" href=${href('/calendar')}><${Icon} name="calendar" size=${15}/>Calendar</a>${can && list.data?.expenses.length > 0 && html`<a class="button main" href=${href('/costs', { add: 1 })}><${Icon} name="plus" size=${14} />Add</a>`}</${Head}>
     <div class="page"><${Pending} of=${list}>${() => html`<${Board} d=${list.data} />`}</${Pending}></div>
     ${open && html`<${Sheet} key=${id} cost=${open} onClose=${close} />`}
     ${id && list.data && !open && html`<${Dialog} side title="This cost is gone" onClose=${close}><p class="soft">It was deleted, or the link is incomplete.</p></${Dialog}>`}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Track AI and cloud bills, subscriptions, revenue and margins by app. See why spending changed. Free, open source and local, with no code changes required.">
+  <meta name="description" content="See what each app earns after cloud costs, AI bills and payment fees. Test subscription prices and find your break-even point. Free, open source and local.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ffda42">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://downloads.kamol.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/costwire/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="CostWire — Know what every app costs to run">
-  <meta property="og:description" content="Track AI and cloud bills, subscriptions, revenue and margins by app. See why spending changed. Free, open source and local, with no code changes required.">
+  <meta property="og:description" content="See what each app earns after cloud costs, AI bills and payment fees. Test subscription prices and find your break-even point. Free, open source and local.">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/costwire/">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/costwire/social-preview.png">
   <meta property="og:image:width" content="1280">
@@ -25,8 +25,8 @@
   <link rel="stylesheet" href="costwire.css">
   <script src="../effort.js" defer></script>
   <script src="app.js" defer></script>
-  <script src="../agent-setup.js?v=020" defer></script>
-  <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=020-delivery"></script>
+  <script src="../agent-setup.js?v=cw-0112" defer></script>
+  <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=cw-0112"></script>
 </head>
 <body class="product wire">
   <a class="skip" href="#main">Skip to content</a>
@@ -42,14 +42,14 @@
   <main id="main">
     <section class="intro" aria-labelledby="title">
       <div class="copy">
-        <div class="name"><img src="icon.svg" width="32" height="32" alt="">CostWire <span class="version">v0.1.110</span></div>
+        <div class="name"><img src="icon.svg" width="32" height="32" alt="">CostWire <span class="version">v0.1.12</span></div>
         <h1 id="title">Know what every <br>app costs <em>to run.</em></h1>
-        <p>Bring AI bills, cloud costs, subscriptions and revenue together. See what each app earns, what’s left and why this month costs more.</p>
+        <p>Follow sales through AI bills, cloud costs and payment fees. Try a new subscription price and see how much you’d keep in month one and year one.</p>
         <div class="actions" data-agent-setup="wire">
           <a class="button" href="#demo">Try the demo <span aria-hidden="true">↓</span></a>
           <a href="#install">Install</a>
         </div>
-        <p class="meta">Free · Open source · Runs locally · <span>No code changes required</span> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/tag/v0.1.110">Release notes</a></p>
+        <p class="meta">Free · Open source · Runs locally · <span>No code changes required</span> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/tag/v0.1.12">Release notes</a></p>
       </div>
       <div class="art">
         <svg class="effort" viewBox="-80 0 720 470" aria-hidden="true" stroke-width="5">
@@ -154,17 +154,17 @@
       <div class="pair">
         <h2 id="look">Which apps <em>pay for themselves?</em></h2>
         <div class="text">
-          <p><a href="demo/revenue/">Compare margins by app</a> or <a href="demo/spend/changes/?from=2026-12-15&amp;to=2026-12-15&amp;against=2026-12-14">see what changed between two days</a>. The demo uses sample data. Changes disappear when you close the tab.</p>
+          <p><a href="demo/simulate/">Try a price change</a> in Simulator. Choose <strong>First month</strong> and move Starter from $12 to $15. With 120 subscribers, the example leaves an extra $349.56 after processing fees. The demo uses invented data and resets when you close the tab.</p>
         </div>
       </div>
       <div class="window">
         <div class="bar"><i></i><i></i><i></i><strong>CostWire</strong><a href="demo/">Full page ↗</a></div>
         <div class="view" id="view">
           <picture>
-            <source media="(max-width:43rem) and (prefers-color-scheme:dark)" srcset="demo-small-dark.webp" width="780" height="1160">
-            <source media="(max-width:43rem)" srcset="demo-small.webp" width="780" height="1160">
-            <source media="(prefers-color-scheme:dark)" srcset="demo-dark.webp" width="2004" height="1200">
-            <img src="demo.webp" width="2004" height="1200" loading="lazy" alt="The overview of CostWire with sample data: $477.46 this month after credits, about $1,006 expected by December 31, a chart of the month, the cost of each project and service, what is left of six balances, and four budgets.">
+            <source media="(max-width:43rem) and (prefers-color-scheme:dark)" srcset="demo-small-dark.webp" width="390" height="580">
+            <source media="(max-width:43rem)" srcset="demo-small.webp" width="390" height="580">
+            <source media="(prefers-color-scheme:dark)" srcset="demo-dark.webp" width="1002" height="600">
+            <img src="demo.webp" width="1002" height="600" loading="lazy" alt="Money flow in the demo shows $1,804 in sales, $477.46 in recorded costs and $38.25 in fees. The remaining $1,288.29 is marked partial.">
           </picture>
           <a class="button" href="demo/">Start the demo</a>
         </div>
@@ -270,11 +270,11 @@
       <div class="step">
         <h3>Download CostWire</h3>
         <div class="text">
-          <p><strong>Upgrading?</strong> Keep the backup CostWire makes before it converts your database. You’ll need it to <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/v0.1.110/docs/installation.md#go-back-to-an-older-version">go back to an earlier version</a>.</p>
-          <p>Pick the archive for your operating system. Each includes Node.js. Compare the file with <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/SHA256SUMS">SHA256SUMS</a> before opening it.</p>
-          <a class="button" href="https://github.com/ExtraHighEffort-Labs/costwire/releases/tag/v0.1.110">Get v0.1.110 ↗</a>
+          <p><strong>Upgrading from v0.1.110?</strong> Choose v0.1.12 explicitly. It came next, even though version sorters rank it lower. Both versions use the same database format. <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/v0.1.12/docs/installation.md#update">Back up before upgrading ↗</a></p>
+          <p>Pick the archive for your operating system. Each includes Node.js. Compare the file with <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.12/SHA256SUMS">SHA256SUMS</a> before opening it.</p>
+          <a class="button" href="https://github.com/ExtraHighEffort-Labs/costwire/releases/tag/v0.1.12">Get v0.1.12 ↗</a>
           <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/installation.md">Choose a build and verify it ↗</a>
-          <details><summary>Download by platform</summary><p><a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/costwire-0.1.110-linux-arm64.tar.gz">Linux ARM64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/costwire-0.1.110-linux-x64.tar.gz">Linux x64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/costwire-0.1.110-macos-arm64.tar.gz">macOS ARM64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/costwire-0.1.110-macos-x64.tar.gz">macOS x64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/costwire-0.1.110-windows-arm64.zip">Windows ARM64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/costwire-0.1.110-windows-x64.zip">Windows x64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/costwire-0.1.110.tgz">Node package</a></p></details>
+          <details><summary>Download by platform</summary><p><a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.12/costwire-0.1.12-linux-arm64.tar.gz">Linux ARM64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.12/costwire-0.1.12-linux-x64.tar.gz">Linux x64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.12/costwire-0.1.12-macos-arm64.tar.gz">macOS ARM64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.12/costwire-0.1.12-macos-x64.tar.gz">macOS x64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.12/costwire-0.1.12-windows-arm64.zip">Windows ARM64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.12/costwire-0.1.12-windows-x64.zip">Windows x64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.12/costwire-0.1.12.tgz">Node package</a></p></details>
         </div>
       </div>
       <div class="step">
@@ -296,6 +296,14 @@
       <h2 id="help">Good to know</h2>
       <div>
         <details>
+          <summary>Will the simulator change what customers pay?</summary>
+          <p>No. <a href="demo/simulate/">Price explorer</a> changes a hypothetical model. You can compare tiers and break-even dates without changing subscriptions or recorded sales.</p>
+        </details>
+        <details>
+          <summary>What else can I check?</summary>
+          <p><a href="demo/invoices/">Compare an invoice</a> with recorded costs, <a href="demo/savings/">review potential savings</a> or <a href="demo/calendar/">see when payments are due</a>. A local MCP client can read only the tools and projects you allow. <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/v0.1.12/docs/financial-tools.md">Financial tools guide ↗</a></p>
+        </details>
+        <details>
           <summary>What counts toward my margin?</summary>
           <p>CostWire subtracts fees and recorded costs from revenue and shows the amount left as a share of sales. Expenses you haven’t entered, such as salaries or taxes, won’t be included. <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/using-costwire.md#revenue">How revenue works ↗</a></p>
         </details>
@@ -310,7 +318,7 @@
         <details>
           <summary>Did usage go up, or did the price change?</summary>
           <p>Open <a href="demo/spend/changes/?from=2026-12-15&amp;to=2026-12-15&amp;against=2026-12-14">Spend → What changed</a> and choose two periods. Follow the difference to a project, account, model or key. When the provider reports quantities, CostWire separates usage from unit price. It flags missing data and shows which accounts it could compare.</p>
-          <p>Prefer a terminal? Try <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/v0.1.110/docs/commands.md#why"><code>costwire why --demo</code></a> with sample data.</p>
+          <p>Prefer a terminal? Try <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/v0.1.12/docs/commands.md#why"><code>costwire why --demo</code></a> with sample data.</p>
         </details>
         <details>
           <summary>What does it cost?</summary>

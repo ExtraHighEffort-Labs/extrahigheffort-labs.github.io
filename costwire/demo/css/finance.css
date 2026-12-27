@@ -1,0 +1,64 @@
+@layer pages {
+  .to-sliders, .to-reports { margin-block-start: .4rem; padding-block-start: .4rem; border-top: 1px solid var(--line); }
+  .finance, .fin-stack, .fin-panel { display: grid; min-width: 0; grid-template-columns: minmax(0,1fr); align-content: start; gap: 1rem; }
+  .finance {
+    font-variant-numeric: tabular-nums;
+    & h2 { font-size: var(--t-4); letter-spacing: -.015em; }
+    & summary { cursor: pointer; color: var(--ink-2); font-weight: 650; padding-block: .25rem; }
+    & .button[aria-pressed=true] { color: var(--on-ink); background: var(--ink); }
+    & .text-button { text-align: start; justify-self: start; }
+    & input[type=range] { width: 100%; accent-color: var(--ink); cursor: pointer; margin: .4rem 0; }
+    & textarea { height: auto; min-height: 7rem; font: 13px/1.6 ui-monospace, monospace; resize: vertical; }
+    & [role=status]:empty { position: absolute; }
+  }
+  .fin-panel { margin: 0; border: 1px solid var(--line-2); border-radius: var(--r); padding: 1rem; gap: .7rem; overflow-wrap: anywhere; }
+  .fin-callout { background: var(--wash); padding: .85rem 1rem; border-inline-start: 3px solid var(--field); }
+  .fin-row, .fin-tools { display: flex; align-items: center; gap: .5rem .75rem; flex-wrap: wrap; min-width: 0; & h2 { margin-inline-end: auto; } }
+  .fin-tools { align-items: end; & > .fin-field { flex: 1 1 8rem; max-width: 19rem; } & > p { flex: 2 1 15rem; } }
+  .fin-field { display: grid; align-content: start; gap: .25rem; min-width: 0; & label { color: var(--ink-2); font-size: var(--t-2); font-weight: 600; } & > :is(input,select,textarea) { width: 100%; min-width: 0; } }
+  .fin-fields { display: grid; gap: .55rem .8rem; grid-template-columns: repeat(2,minmax(0,1fr)); border: 0; margin: 0; min-width: 0; padding: 0; & legend { padding-block: .3rem; font-weight: 700; } }
+  .fin-model { display: grid; grid-template-columns: minmax(18rem, 32%) minmax(0,1fr); align-items: start; gap: 1.4rem; }
+  .fin-fields > *, .fin-field > *, .fin-fields input[type=range] { min-width: 0; max-width: 100%; }
+  .fin-field { grid-template-columns: minmax(0,1fr); }
+  .fin-field select.input { appearance: auto; padding-inline-end: .25rem; }
+  .fin-save { margin-inline-start: auto; max-width: 100%; }
+  .fin-row > .fin-field { max-width: min(12rem,100%); }
+  .fin-model .fin-fields .input { min-height: 2rem; }
+  .fin-model > .fin-stack:last-child { position: sticky; top: calc(var(--head-height) + .75rem); }
+  .fin-panel .fin-row > strong:last-child { margin-inline-start: auto; }
+  .fin-tools > .fin-field:has(input[type=file]) { flex-basis: 14rem; }
+  .fin-metrics { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(8rem,100%),1fr)); margin: 0; gap: 1px; background: var(--line); border-block: 1px solid var(--line); }
+  .fin-metrics > div { background: var(--page); padding: .7rem .5rem; overflow-wrap: anywhere; & dt { color: var(--ink-2); font-size: var(--t-2); } & dd { font-size: clamp(1.05rem,1.8cqw,1.5rem); font-weight: 700; letter-spacing: -.025em; margin: .15rem 0 0; } }
+  .fin-limits { margin: 0; & div { display: flex; justify-content: space-between; gap: .75rem; padding: .4rem 0; border-top: 1px solid var(--line); } & dd { margin: 0; font-weight: 700; text-align: end; } }
+  .fin-scroll { overflow-x: auto; max-width: 100%; min-width: 0; & table { border-collapse: collapse; width: 100%; white-space: nowrap; } & caption { font-size: var(--t-3); font-weight: 700; text-align: start; padding-block: .4rem; }
+    & th, & td { text-align: end; font-weight: 500; border-bottom: 1px solid var(--line); padding: .5rem .6rem; }
+    & th:first-child { text-align: start; position: sticky; left: 0; background: var(--page); font-weight: 650; max-width: min(14rem,42vw); white-space: normal; overflow-wrap: anywhere; }
+    & thead th { color: var(--ink-2); font-size: var(--t-2); }
+    & tbody tr:hover, & tbody tr:hover th { background: var(--wash); }
+  }
+  .fin-bars { display: grid; grid-template-columns: repeat(12,1fr); gap: 1px; background: repeating-linear-gradient(to bottom,var(--line) 0 1px, transparent 1px 2.5rem); }
+  .fin-bars button { color: var(--ink-2); font-size: var(--t-2); min-width: 0; padding: 0 0 .2rem; text-align: center; &[aria-pressed=true] { background: var(--wash); color: var(--ink); font-weight: 800; box-shadow: inset 0 -2px var(--brand); } }
+  .fin-bars button span { height: 10rem; display: flex; align-items: end; justify-content: center; gap: 2px; border-bottom: 1px solid var(--field); margin-bottom: .3rem; }
+  .fin-bars i, .fin-key { display: inline-block; background: var(--ink); width: min(32%,1.25rem); border-radius: 2px 2px 0 0; &.income { background: var(--c-blue); } }
+  .fin-key { width: .6rem; height: .6rem; border-radius: .1rem; }
+  .fin-calendar { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line);
+    & strong { font-size: var(--t-2); color: var(--ink-2); background: var(--wash); padding: .45rem; text-align: center; }
+    & button { display: block; text-align: start; background: var(--page); min-height: 5.25rem; padding: .45rem; align-content: start; }
+    & button:hover { background: var(--wash); }
+    & button[aria-current] b { color: var(--bad); text-decoration: underline; }
+    & button[aria-pressed=true] { box-shadow: inset 0 0 0 2px var(--ink); }
+    & small { float: inline-end; font-weight: 700; border-radius: 6px; padding: .1rem .35rem; background: var(--pick); }
+    & span { display: block; font-size: var(--t-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  }
+  @container content (width < 40rem) {
+    .fin-calendar button { text-align: center; padding: .25rem; min-height: 3.5rem; & small { float: none; display: block; } & span { display: none; } }
+    .fin-calendar strong { padding-inline: 0; }
+  }
+  @container content (width < 57rem) {
+    .fin-model { grid-template-columns: minmax(0,1fr); }
+    .fin-model > .fin-stack:last-child { position: static; }
+    .fin-model > :last-child { order: -1; }
+    .fin-fields .input, .fin-field .input { font-size: 1rem; min-height: 2.5rem; }
+  }
+  @media print { .fin-scroll { overflow: visible; } .fin-panel, .fin-metrics { break-inside: avoid; } }
+}

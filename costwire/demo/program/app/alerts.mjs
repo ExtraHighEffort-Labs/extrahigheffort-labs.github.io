@@ -341,14 +341,14 @@ function development({ book, today }) {
 
 const HOURS_PER_MONTH = 730n;
 
-function idle(s) {
+export function idle(s) {
   const out = [];
   for (const a of s.live) {
     for (const r of s.sync.get(a.id)?.state.resources ?? []) {
       if (r.state !== 'stopped' || !r.perHour) continue;
       let perHour;
       try {
-        perHour = BigInt(Math.round(Number(r.perHour) * 1e9));
+        perHour = parseAmount(r.perHour);
       } catch {
         continue;
       }

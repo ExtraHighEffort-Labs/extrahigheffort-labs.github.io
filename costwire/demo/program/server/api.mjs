@@ -14,6 +14,12 @@ import { createCredit, deleteCredit, listCredits, removeAmount, updateCredit } f
 import { comparePeriods } from '../app/change.mjs';
 import { UserError } from '../app/errors.mjs';
 import { METHODS } from '../engine/forecast.mjs';
+import { changePlan, plan, scenario } from '../app/planning.mjs';
+import { calendar, saveEvent } from '../app/calendar.mjs';
+import { reportView, exportBrief } from '../app/brief.mjs';
+import { categories, configureDesktop, preferences } from '../app/desktop.mjs';
+import { compareInvoice, invoiceHistory, saveInvoice } from '../app/invoices.mjs';
+import { extractInvoice } from '../app/invoice-pdf.mjs';
 import { cancelExpense, createExpense, deleteExpense, listExpenses, pauseExpense, removePrice, resumeExpense, upcoming, updateExpense } from '../app/expenses.mjs';
 import { addRate, ratesState, refreshRates, removeRate } from '../app/fx.mjs';
 import { CATEGORY_NAMES, CLASS_ABOUT, CLASS_NAMES, ENVIRONMENT_NAMES, KIND_NAMES, SOURCE_NAMES } from '../app/names.mjs';
@@ -21,6 +27,7 @@ import { importCharges, listImports, planImport, turnImport } from '../app/impor
 import { dropKeys, protectKeys } from '../app/keys.mjs';
 import { investigate } from '../app/investigate.mjs';
 import { overview } from '../app/overview.mjs';
+import { dashboard } from '../app/dashboard.mjs';
 import { listProjects, projectPage } from '../app/project-page.mjs';
 import { answerSuggestion, assign, changes, COLORS, createProject, deleteProject, exportMapping, ICONS, importMapping, mapping, mergeProjects, previewAssign, providersInUse, separateProject, splitProject, undoChange, updateProject } from '../app/projects.mjs';
 import { PERIODS } from '../app/query.mjs';
@@ -72,9 +79,26 @@ const readSoon = (app, accounts) => { runSync(app, { accounts, trigger: 'connect
  *   limit     the most a body may hold
  */
 const ROUTES = [
+  ['GET /invoices', ['id'], ({ app, query }) => invoiceHistory(app, query)],
+  ['POST /invoices/check', { limit: 2 * MB }, ({ app, body }) => compareInvoice(app, body)],
+  ['POST /invoices', { limit: 2 * MB }, ({ app, body }) => saveInvoice(app, body)],
+  ['POST /invoices/pdf', { limit: 6 * MB }, async ({ body }) => ({ text: await extractInvoice(Buffer.from(typeof body.data === 'string' ? body.data : '', 'base64')) })],
+  ['GET /calendar', ['month'], ({ app, query }) => calendar(app, query)],
+  ['POST /calendar', {}, ({ app, body }) => saveEvent(app, body)],
+  ['GET /brief', ['cycle', 'saved'], ({ app, query }) => reportView(app, query)],
+  ['GET /brief/file', ['cycle', 'saved', 'format', 'privacy', 'section'], ({ app, query }) => {
+    const { name, type, body } = exportBrief(reportView(app, query).report, query);
+    return file(name, type, body);
+  }],
+  ['GET /desktop', [], ({ app }) => ({ options: preferences(app), categories, platform: process.platform })],
+  ['POST /desktop', {}, ({ app, body }) => configureDesktop(app, body)],
+  ['GET /planning', ['project', 'month', 'currency'], ({ app, query }) => plan(app, query)],
+  ['POST /planning', { limit: 1024 * KB }, ({ app, body }) => changePlan(app, body)],
+  ['POST /simulate', {}, ({ body }) => scenario(body)],
   // Where things stand
   ['GET /state', [], ({ app }) => state(app)],
   ['GET /overview', [], ({ app }) => overview(app)],
+  ['GET /dashboard', [...PERIOD, 'project', 'currency', 'unit'], ({ app, query }) => dashboard(app, query)],
   ['GET /choices', [], () => choices()],
   ['POST /notices/:id/dismiss', {}, ({ app, id }) => dismissNotice(app, id)],
   ['GET /settings', [], ({ app }) => readSettings(app)],

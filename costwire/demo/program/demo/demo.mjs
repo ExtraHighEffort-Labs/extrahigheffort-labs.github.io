@@ -18,6 +18,8 @@ import { createExpense, pauseExpense, updateExpense } from '../app/expenses.mjs'
 import { addRate } from '../app/fx.mjs';
 import { assign, createProject, matchProjects, updateProject } from '../app/projects.mjs';
 import { createRevenue } from '../app/revenue.mjs';
+import { changePlan } from '../app/planning.mjs';
+import { saveEvent } from '../app/calendar.mjs';
 import { updateSettings } from '../app/settings.mjs';
 import { readResult, waysIn } from '../providers/contract.mjs';
 import { PROVIDERS } from '../providers/index.mjs';
@@ -226,6 +228,17 @@ export function openDemo({ now = new Date(), readOnly = false, log = () => {} } 
     store.run("UPDATE sources SET first_seen = COALESCE((SELECT MIN(day) FROM entries WHERE source_id = sources.id) || 'T09:00:00.000Z', first_seen)");
   });
   clock = opened;
+  // The example cohort is intentionally separate from the provider and project books.
+  const current = dayOf(opened);
+  for (const [offset, cost, team, solo, free] of [[-2, '90', '79', '19', 140], [-1, '82', '89', '19', 90], [0, '80', '99', '19', 80]]) {
+    changePlan(app, { kind: 'usage', month: addMonths(current, offset).slice(0, 7), currency: 'USD',
+      measure: 'document', basis: 'manual', cost,
+      text: `customer,tier,units,revenue,cac,weight\nHarbor,Studio,450,${team},60,\nPine,Starter,270,${solo},24,\nElm,Free,${free},0,,` });
+  }
+  saveEvent(app, { type: 'deadline', name: 'Decide on error tracking', day: addDays(current, 5) });
+  const design = store.get("SELECT uid FROM expenses WHERE name = 'Design tool'");
+  if (design) changePlan(app, { kind: 'review', reason: 'annual', expense: design.uid, quote: '288',
+    evidence: 'Example offer for the same two seats on a twelve-month commitment' });
   // What follows when someone reads a file in it. The names the demo leaves open stay open.
   const leave = store.all('SELECT id FROM sources').map((s) => s.id);
   app.afterSync = () => {

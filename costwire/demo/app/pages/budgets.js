@@ -48,7 +48,7 @@ function List({ list }) {
       A budget can cover everything, one project, one service or one account. CostWire shows how much is used, warns when it is on course to go over, and says what a day may cost to stay inside.</${Empty}>`;
   }
   const running = list.filter((b) => b.state !== 'waiting');
-  return html`${running.length > 0 && html`<p class="soft lede">${summary(running)}</p>`}
+  return html`${running.length > 0 && html`<div class="surface budget-review"><div class="budget-totals">${[['Active',running.length],['Over limit',running.filter((b) => b.state === 'over').length],['Projected over',running.filter((b) => b.state === 'projected').length],['Missing data',running.filter((b) => b.unread || b.unconverted.length || b.unconvertedAhead.length).length]].map(([label, n]) => html`<div><span>${label}</span><strong>${n}</strong></div>`)}</div><p class="soft lede">${summary(running)}</p></div>`}
     ${list.length > 0 && html`<div class="table-box"><table class="table roomy budgets"><thead><tr><th scope="col" class="name">Budget</th><th scope="col">Used</th><th scope="col" class="n hide-2">Expected</th><th scope="col" class="n hide-1">A day may cost</th><th scope="col" class="n hide-1">It costs now</th></tr></thead>
       <tbody>${list.map((b) => html`<${Row} key=${b.uid} b=${b} />`)}</tbody></table></div>`}
     ${!list.length && html`<p class="soft">No budget is active.</p>`}

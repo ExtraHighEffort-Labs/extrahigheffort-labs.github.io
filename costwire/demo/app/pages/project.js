@@ -19,23 +19,31 @@ import { Empty, Facts, Pending, Problem, Segments } from '../ui/parts.js';
 import { PeriodPicker, periodOf } from '../ui/question.js';
 import { Rows } from '../ui/rows.js';
 import { Head } from '../ui/shell.js';
+import { FinancialStrip, NextMoves, ScenarioLink, SpendingSummary, Trends, UnitPicker } from '../ui/insights.js';
 import { Compared, costOf, hasCost, listed, mixed, Nothing, Others, Sureness, Total, Unconverted } from '../ui/spend.js';
 import { Merge, ProjectForm, Suggestions } from './projects.js';
 
 export function Project({ id }) {
   const { query } = useRoute();
-  const { can } = useApp();
-  const question = periodOf(query);
+  const { can, workspace, state } = useApp();
+  const question = { ...periodOf(query), currency: query.currency };
+  const financials = useData('/dashboard', { ...question, project: id, unit: query.display });
+  const money = financials.data;
+  const tabs = [['/', 'Summary'], ['/spend', 'Spend'], ...(state.showRevenue ? [['/revenue', 'Revenue']] : []), ['/customers', 'Customers'], ['/simulate', 'Pricing'], ['/savings', 'Savings'], ['/reports', 'Reports']];
   const page = useData(`/projects/${id}`, question);
   const others = useData('/projects');
   const [open, setOpen] = useState(null);
   const close = () => setOpen(null);
   const { data } = page;
   const p = data?.project;
+  const current = money && !financials.old && !financials.error;
+  const financial = current && state.showRevenue && money.summary.sales != null && workspace.mode !== 'costs';
+  const otherUnit = current && !page.old && data?.series && query.display && money.unit !== data.series.unit;
   useEffect(() => { if (data?.movedTo) go(href(`/projects/${data.movedTo.key}`, question), { replace: true }); }, [data]);
   const [archive, archiving] = useAction(async () => { await patch(`/projects/${id}`, { archived: p.status === 'active' }); await refresh(); say(p.status === 'active' ? `${p.name} is archived` : `${p.name} is back`); });
   const [drop, dropping] = useAction(async () => { await remove(`/projects/${id}`); go('/projects', { replace: true }); await refresh(); say(`${p.name} was deleted`); });
-  return html`<${Head} title=${p?.name ?? 'Project'} back=${['Projects', '/projects']} lead=${p && html`<${Badge} project=${p} />`}><${PeriodPicker} period=${data?.period} />
+  return html`<${Head} title=${p?.name ?? 'Project'} back=${['Projects', '/projects']} lead=${p && html`<${Badge} project=${p} />`} tabs=${html`<nav class="tabs" aria-label="Project views">${tabs.map(([to, label]) => html`<a href=${href(workspace.to(to, id))} aria-current=${to === '/' ? 'page' : undefined}>${label}</a>`)}</nav>`}>
+      <${UnitPicker} data=${money} /><${PeriodPicker} period=${data?.period} /><${ScenarioLink} />
       ${can && p && html`<${More}>${(shut) => html`
         <${Item} icon="edit" close=${shut} onClick=${() => setOpen('edit')}>Edit…</${Item}>
         <${Item} icon="projects" close=${shut} href=${href('/projects/assign', { project: id })}>Change what belongs to it</${Item}><hr />
@@ -44,15 +52,20 @@ export function Project({ id }) {
         <${Item} icon=${p.status === 'active' ? 'archive' : 'restore'} close=${shut} onClick=${archive}>${p.status === 'active' ? 'Archive' : 'Restore'}</${Item}>
         <${Item} icon="remove" close=${shut} danger onClick=${() => setOpen('delete')}>Delete…</${Item}>`}</${More}>`}
     </${Head}>
-    <div class="page"><${Problem} error=${archiving.error} /><${Pending} of=${page}>${() => data.units && html`<${Board} d=${data} question=${question} old=${page.old} />`}</${Pending}></div>
+    <div class="page project-page"><${Problem} error=${archiving.error} />
+      ${financials.error && html`<p role="alert">${financials.error.message}</p>`}
+      ${financial && html`<${FinancialStrip} data=${money} /><${Trends} data=${money} />`}
+      ${otherUnit && !financial && html`<${SpendingSummary} data=${money} />`}
+      ${otherUnit && html`<h2>All currencies · ${data.series.unit} chart</h2>`}
+      <${Pending} of=${page}>${() => data.units && html`<${Board} d=${data} money=${financials.old ? null : money} question=${question} old=${page.old} />`}</${Pending}></div>
     ${open === 'edit' && html`<${ProjectForm} project=${p} onClose=${close} />`}
     ${open === 'merge' && html`<${Merge} projects=${others.data.projects.filter((x) => x.status === 'active' || x.key === id)} from=${id} onClose=${close} />`}
     ${open === 'split' && html`<${Split} d=${data} onClose=${close} />`}
     ${open === 'delete' && html`<${Confirm} title=${`Delete ${p.name}?`} yes="Delete" busy=${dropping.busy} error=${dropping.error} onYes=${drop} onClose=${close}><p>Only a project that nothing belongs to can be deleted. Archive it to keep its history and take it out of the lists.</p></${Confirm}>`}`;
 }
 
-function Board({ d, question, old }) {
-  const { today } = useApp();
+function Board({ d, money: financial, question, old }) {
+  const { today, state } = useApp();
   const main = mainUnit(d.units, d.main);
   const { project: p, period } = d;
   const facts = main && [
@@ -72,7 +85,7 @@ function Board({ d, question, old }) {
         <${Uses} d=${d} unit=${main.unit} question=${{ ...question, project: p.key }} />` : html`<${Quiet} d=${d} />`}
     </div>
     <aside class="board-rail" aria-label="About this project">
-      <${Attention} list=${d.alerts} /><${Budget} d=${d} /><${Revenue} d=${d} /><${Fixed} d=${d} /><${Members} d=${d} question=${question} />
+      ${financial && html`<${NextMoves} data=${financial} />`}<${Attention} list=${d.alerts} /><${Budget} d=${d} />${state.showRevenue && html`<${Revenue} d=${d} />`}<${Fixed} d=${d} /><${Members} d=${d} question=${question} />
     </aside>
   </div>`;
 }

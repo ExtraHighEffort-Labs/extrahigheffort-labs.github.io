@@ -23,7 +23,7 @@ export function Alerts({ id = null }) {
   // An address of one alert opens the list it is in, wherever that is by now.
   const show = SHOWS.find(([s]) => s === query.show)?.[0] ?? (id && d && SHOWS.find(([s]) => d[s].some((a) => String(a.id) === id))?.[0]) ?? 'open';
   return html`<${Head} title="Alerts" tabs=${html`<${Tabs} label="Alerts" now=${show} tabs=${SHOWS.map(([s, name]) => [s, name, at(s), d && s !== 'past' ? d[s].length || null : null])} />`}>
-      <a class="button edge" href=${href('/settings/alerts')}><${Icon} name="sliders" size=${14} />What to look for</a></${Head}>
+      <a class="button edge" href=${href('/desktop')}>Notifications</a><a class="button edge" href=${href('/settings/alerts')}><${Icon} name="sliders" size=${14} />What to look for</a></${Head}>
     <div class="page"><${Pending} of=${alerts}>${() => html`<div class="board alerts"><div class="board-main"><${List} show=${show} list=${d[show]} /></div><${Watching} kinds=${d.kinds} /></div>`}</${Pending}></div>
     ${id && d && html`<${Sheet} key=${id} id=${id} a=${SHOWS.flatMap(([s]) => d[s]).find((a) => String(a.id) === id)} onClose=${() => go(at(query.show ?? 'open'), { replace: true })} />`}`;
 }

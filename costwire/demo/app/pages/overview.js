@@ -5,7 +5,7 @@ import { useApp } from '../lib/app.js';
 import { post, refresh } from '../lib/api.js';
 import { useAction, useData, useRemembered } from '../lib/hooks.js';
 import { cx, html } from '../lib/html.js';
-import { go, href } from '../lib/router.js';
+import { go, href, useRoute } from '../lib/router.js';
 import { alsoCameTo, cameTo, isAny, isMoney, isUnknown, isZero, lasts, mainUnit, money, monthName, plain, rough, shortDay, shortMonth, usedPart } from '../lib/format.js';
 import { AlertsShort } from '../ui/alert.js';
 import { BudgetBar, LEVEL, limitOf, spentOf, standing } from '../ui/budget.js';
@@ -14,6 +14,8 @@ import { Change, Facts, Pending, rowTo, Segments } from '../ui/parts.js';
 import { Head, Notices } from '../ui/shell.js';
 import { Compared, listed, Nothing as Found, Others, Sureness, Total, Unconverted } from '../ui/spend.js';
 import { Welcome } from './welcome.js';
+import { periodOf, PeriodPicker } from '../ui/question.js';
+import { FinancialStrip, ModePicker, NextMoves, Ranked, ScenarioLink, SpendingSummary, Trends, UnitPicker } from '../ui/insights.js';
 
 const of = (list, unit) => list.find((u) => u.unit === unit) ?? null;
 
@@ -23,22 +25,58 @@ export function Overview() {
 }
 
 function Now() {
-  const { today } = useApp();
+  const { query } = useRoute();
+  const { workspace, state } = useApp();
   const overview = useData('/overview');
-  return html`<${Head} title="Overview"><span class="quiet">${monthName(today)}</span></${Head}>
-    <div class="page"><${Notices} /><${Pending} of=${overview}>${() => html`<${Board} o=${overview.data} />`}</${Pending}></div>`;
+  const scope = { ...periodOf(query), unit: query.display, currency: query.currency };
+  const dashboard = useData('/dashboard', scope);
+  const d = dashboard.data;
+  const current = d?.period.id === 'month' && !query.currency && (!query.display || d.unit === overview.data?.main);
+  const financial = state.settings.revenue !== 'off' && workspace.mode !== 'costs' && (workspace.mode === 'portfolio' || workspace.mode === 'business' || state.showRevenue);
+  return html`<${Head} title="Overview">
+      <${ModePicker}/><${UnitPicker} data=${d}/><${PeriodPicker} period=${d?.period}/><${ScenarioLink}/>
+    </${Head}>
+    <div class="page home-page"><${Notices} />
+      <${Pending} of=${dashboard}>${() => dashboard.error ? html`<p role="alert">${dashboard.error.message}</p>` : html`<${Pending} of=${overview}>${() => html`
+        <${Board} o=${overview.data} d=${d} current=${current} financial=${financial} old=${dashboard.old} />
+      `}</${Pending}>`}</${Pending}>
+    </div>`;
 }
 
-function Board({ o }) {
+function Board({ o, d, current, financial, old }) {
+  const { workspace: w } = useApp();
   const main = mainUnit(o.headline.month, o.main);
-  return html`<div class="board">
-    <div class="board-main">
-      ${main && isMoney(main.unit) ? html`<${Month} o=${o} main=${main} /><${Chart} o=${o} main=${main} />` : html`<${Nothing} o=${o} />`}
-      <div class="board-pair"><${Projects} o=${o} unit=${main?.unit} /><${Services} o=${o} unit=${main?.unit} /></div>
+  const ranked = html`<${Ranked} data=${d} spendRows=${current ? o.projects : []} />`;
+  const activity = html`<${Trends} data=${d} />`;
+  const services = main && isMoney(main.unit);
+  const spend = services ? html`<${Month} o=${o} main=${main} /><${Chart} o=${o} main=${main} />` : html`<${Nothing} o=${o} />`;
+  return html`<div class=${cx('insight-stack', old && 'old')}>
+    <${Setup} />
+    ${financial && html`
+      <${FinancialStrip} data=${d} />
+      ${w.mode !== 'portfolio' && activity}
+      <div class="trend-grid">${ranked}<${NextMoves} data=${d} /></div>
+      ${w.mode === 'portfolio' && activity}`}
+    ${!financial && !current && html`
+      <${SpendingSummary} data=${d} />
+      <section class="block"><h2>Expenses by project</h2><ul class="plain-list">
+        ${d.ranking.filter((p) => p.cost !== null).toSorted((a,b) => plain(b.cost) - plain(a.cost)).map((p) => html`<li>
+          <${Badge} project=${p} /><a class="cut" href=${href(p.key === 'none' ? '/projects/assign' : w.to('/', p.key))}>${p.name}</a>
+          <span class="num push">${money(p.cost,d.unit)}</span></li>`)}
+      </ul></section>`}
+    ${!current && html`<div class="split-title"><h2>Current commitments & alerts</h2><a href=${href('/')}>Back to this month</a></div>`}
+    <div class="board home-board">
+      <div class="board-main">
+        ${current && html`${spend}
+          ${!financial && html`<${Projects} o=${o} unit=${main?.unit} />`}
+          <${Services} o=${o} unit=${main?.unit} />`}
+        ${!current && html`<${Coming} o=${o}/><${Budgets} o=${o}/>`}
+      </div>
+      <aside class="board-rail" aria-label="What to look at">
+        <${Attention} o=${o} />${!financial && current && html`<${NextMoves} data=${d} />`}
+        ${current && html`<${Coming} o=${o} /><${Budgets} o=${o} />`}<${Remaining} o=${o} />
+      </aside>
     </div>
-    <aside class="board-rail" aria-label="What to look at">
-      <${Setup} /><${Attention} o=${o} /><${Remaining} o=${o} /><${Budgets} o=${o} /><${Coming} o=${o} />
-    </aside>
   </div>`;
 }
 

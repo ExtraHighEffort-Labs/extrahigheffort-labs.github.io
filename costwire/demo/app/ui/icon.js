@@ -41,7 +41,8 @@ export function Badge({ project, class: extra, tip }) {
 /** The wire: a line that ends where things stand now. */
 export function Logo({ size = 20 }) {
   return html`<svg width=${size} height=${size} viewBox="0 0 256 256" aria-hidden="true">
-    <path d="M183.5 69.5H81.5L59.5 91.5V165.5L82.5 188.5H180" fill="none" stroke="var(--ink)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" />
-    <circle cx="183.5" cy="69.5" r="25" fill="var(--brand)" />
+    <rect x="4" y="4" width="248" height="248" rx="68" fill="var(--brand)" />
+    <path d="M185 64H91L61 94V166L89 194H185" fill="none" stroke="white" stroke-width="24" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="185" cy="64" r="22" fill="#aef6e3" />
   </svg>`;
 }
