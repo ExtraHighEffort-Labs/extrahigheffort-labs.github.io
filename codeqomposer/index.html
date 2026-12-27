@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#ffda42">
   <meta name="description" content="Give Claude and Codex the same brief in codeQomposer. Compare their designs, pin details from both and edit the combined prompt before you send it.">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://downloads.kamol.dev">
   <title>codeQomposer — Five agents. As easy as one.</title>
   <link rel="icon" href="mark.svg">
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/codeqomposer/">
@@ -24,6 +24,7 @@
   <script src="compare.js?v=pins-2" defer></script>
   <script src="conductor.js" defer></script>
   <script src="demo.js?v=pins-2" defer></script>
+  <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=020-analytics"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +35,7 @@
   <main id="main">
     <section class="opening" aria-labelledby="title">
       <div class="pitch">
-        <div class="product"><img src="mark.svg" width="38" height="38" alt="">codeQomposer <span class="version">0.0.034c beta</span></div>
+        <div class="product"><img src="mark.svg" width="38" height="38" alt="">codeQomposer <span class="version">0.1.0 beta</span></div>
         <h1 id="title">Five agents.<br>As easy as <em>one.</em></h1>
         <p>Give Claude and Codex the same brief. Compare their designs side by side, pin the parts you love and edit the combined prompt before you send it.</p>
         <div class="actions"><a href="#compare" class="button">Try Compare <span aria-hidden="true">↓</span></a><a href="#beta">Get the Windows beta</a></div>
@@ -63,7 +64,7 @@
         </figcaption>
       </figure>
     </section>
-    <section id="compare" aria-labelledby="compare-title">
+    <section data-ws-demo id="compare" aria-labelledby="compare-title">
       <div class="compare-copy">
         <span class="small-label">Interactive demo · Compare</span>
         <h2 id="compare-title">A, B or <em>both?</em></h2>
@@ -223,19 +224,19 @@
     <section class="beta" id="beta" aria-labelledby="beta-title">
       <div><div class="product"><img src="mark.svg" alt="" width="35" height="35">codeQomposer</div><h2 id="beta-title">Windows <em>beta.</em></h2>
       <p>You’ll need Windows 10 or 11 (x64), Git and an agent account. Your provider’s fees and usage limits apply.</p>
-      <p>Upgrading? Quit the app and back up your projects and profile first. <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.0.34-myharness-c/docs/user/install.md">Read the install guide</a>.</p></div>
+      <p><strong>Coming from an earlier beta?</strong> Quit the app and back up <code>%USERPROFILE%\.myharness-preview</code> and <code>%APPDATA%\myharness-preview</code> together. Install 0.1.0 manually once. Keep the original folders on disk. Future updates are verified in the app. <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.0/docs/user/install.md">Read the install guide</a>.</p></div>
       <div class="access">
         <!-- RELEASE START -->
-        <h3>0.0.034c · Public beta</h3>
-        <p>Choose the x64 Setup file on GitHub. It’s unsigned, so Windows may warn you about an unknown publisher. Check the SHA-256 before you run it.</p>
-        <a class="button" href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/tag/v0.0.34-myharness-c">Get the Windows beta <span aria-hidden="true">↗</span></a>
-        <p><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/download/v0.0.34-myharness-c/codeQomposer-Setup-0.0.34-myharness-c-x64.exe">Setup.exe · 196 MiB</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.0.34-myharness-c/TESTING.md">Tester guide</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/tree/v0.0.34-myharness-c">Source code</a></p>
+        <h3>0.1.0 · Public beta</h3>
+        <p>Windows may warn you about an unknown publisher. Setup has no Authenticode signature. Verify its SHA-256 before running it.</p>
+        <a class="button" href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/download/v0.1.0/codeQomposer-Setup-0.1.0-x64.exe">Get the Windows beta <span aria-hidden="true">↗</span></a>
+        <p><a data-ws-direct href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/tag/v0.1.0">GitHub release · 196 MiB</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.0/TESTING.md">Tester guide</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/tree/v0.1.0">Source code</a></p>
         <details><summary>Verify the installer</summary>
-          <p>Put the installer and <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/download/v0.0.34-myharness-c/SHA256SUMS.txt">SHA256SUMS.txt</a> in one folder. Open PowerShell there.</p>
-          <pre aria-label="Verify the Windows installer in PowerShell" role="region" tabindex="0"><code>Get-FileHash -Algorithm SHA256 .\codeQomposer-Setup-0.0.34-myharness-c-x64.exe
+          <p>Put the installer and <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/download/v0.1.0/SHA256SUMS.txt">SHA256SUMS.txt</a> in one folder. Open PowerShell there.</p>
+          <pre aria-label="Verify the Windows installer in PowerShell" role="region" tabindex="0"><code>Get-FileHash -Algorithm SHA256 .\codeQomposer-Setup-0.1.0-x64.exe
 Get-Content .\SHA256SUMS.txt</code></pre>
           <p>Compare the installer’s hash with its line in the checksum file and the value below. Stop if they differ.</p>
-          <code class="digest">9a6a46f51f960237307e3218986b343755e5251564987c2b7cf1078177c18b49</code>
+          <code class="digest">a8e93527211ba3dab21bc9429bd4addfbf3a71e6aca1c5944db008ccc5b52ea1</code>
           <p>A match confirms the file contents. Windows still can’t verify the publisher. Follow your organization’s software policy.</p>
         </details>
         <!-- RELEASE END -->
@@ -263,7 +264,7 @@ node --test</code></pre></details></li>
     <section id="questions" class="answers" aria-labelledby="faq-title">
       <h2 id="faq-title">Before <em>you start.</em></h2>
       <div>
-        <details><summary>How do I set up DeepSeek Harness or ZCode?</summary><p id="providers">On the Welcome screen or in <strong>Settings → Providers &amp; models</strong>, choose <strong>Set up</strong> next to the agent you want. You can skip the separate ACP installer.</p><p><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.0.34-myharness-c/docs/user/providers-deepseek.md">DeepSeek Harness</a> uses your DeepSeek account. API key billing is off unless you enable it. Even in <strong>Supervised</strong>, commands can read files and use the network without asking.</p><p>For <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.0.34-myharness-c/docs/user/providers-zcode.md">ZCode</a>, sign in to your Individual Coding Plan in ZCode Desktop. Setup installs it if needed. Z.ai hasn’t confirmed coverage for use through other editors. Check <a href="https://docs.z.ai/legal-agreement/subscription-terms">Z.ai’s plan terms</a> before signing in.</p></details>
+        <details><summary>How do I set up DeepSeek Harness or ZCode?</summary><p id="providers">On the Welcome screen or in <strong>Settings → Providers &amp; models</strong>, choose <strong>Set up</strong> next to the agent you want. You can skip the separate ACP installer.</p><p><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.0/docs/user/providers-deepseek.md">DeepSeek Harness</a> uses your DeepSeek account. API key billing is off unless you enable it. Even in <strong>Supervised</strong>, commands can read files and use the network without asking.</p><p>For <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.0/docs/user/providers-zcode.md">ZCode</a>, sign in to your Individual Coding Plan in ZCode Desktop. Setup installs it if needed. Z.ai hasn’t confirmed coverage for use through other editors. Check <a href="https://docs.z.ai/legal-agreement/subscription-terms">Z.ai’s plan terms</a> before signing in.</p></details>
         <details><summary>Why does Windows say myHarness Preview?</summary><p>The executable still uses the name <code>myHarness Preview.exe</code>. Fresh installs default to <code>%LOCALAPPDATA%\Programs\codeQomposer</code>. Upgrades keep the existing folder. Open <strong>codeQomposer</strong> from Start.</p></details>
         <details><summary>Which download do I need?</summary><p>Use the Windows x64 Setup file to install the app. GitHub’s source archives include the app’s source code. The separate LGPL archive contains library sources. This beta has no Mac, Linux or phone app.</p></details>
         <details><summary>Is this part of EffortKit?</summary><p>codeQomposer is a separate Windows app. You can use it on its own or pair it with any of the <a href="../effortkit/">five EffortKit tools</a>.</p></details>
@@ -275,5 +276,5 @@ node --test</code></pre></details></li>
     </section>
     <div class="credit">An independent, unofficial fork of <a href="https://github.com/pingdotgg/t3code">T3 Code</a>. No affiliation with or endorsement by T3 Tools, Inc.</div>
   </main>
-  <footer><a class="signature" href="../"><strong>ExtraHighEffort Labs.</strong> <em>Effortless development.</em></a><a href="#main">Back to top ↑</a><div class="socials"><a href="https://x.com/ExtraHighEffort" aria-label="ExtraHighEffort on X"><img src="../x.svg" width="34" height="34" alt=""></a><a href="https://www.instagram.com/extrahigheffort/" aria-label="ExtraHighEffort on Instagram"><img src="../instagram.svg" width="34" height="34" alt=""></a></div></footer>
+  <footer><a class="signature" href="../"><strong>ExtraHighEffort Labs.</strong> <em>Effortless development.</em></a><a href="#main">Back to top ↑</a><div class="socials"><a href="https://x.com/ExtraHighEffort" aria-label="ExtraHighEffort on X"><img src="../x.svg" width="34" height="34" alt=""></a><a href="https://www.instagram.com/extrahigheffort/" aria-label="ExtraHighEffort on Instagram"><img src="../instagram.svg" width="34" height="34" alt=""></a></div><a href="/web-stats/#visitor-privacy">Site privacy</a></footer>
 </body></html>

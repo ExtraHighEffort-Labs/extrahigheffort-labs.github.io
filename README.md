@@ -4,7 +4,7 @@ The [Labs home page](https://extrahigheffort-labs.github.io/), [codeQomposer](co
 
 The home page and myBurnRate page check GitHub for the latest stable myBurnRate version. The myBurnRate page links to [GitHub Releases](https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest) by default. When the GitHub API confirms a stable release with the expected filenames and signatures, the links point straight to the installer and wheel. The page does not run downloads. The forecast uses sample data and runs locally.
 
-The DeepSeek review example runs entirely in the page. The buttons simulate decisions and never start a process. The stable commands and agent setup follow v0.0.104. ACP v2 remains a protocol preview. The steering, branching and usage examples depend on client support. The setup page copies commands only on request.
+The DeepSeek review example runs entirely in the page. The buttons simulate decisions and never start a process. The stable commands and agent setup follow v0.0.105. ACP v2 remains a protocol preview. The steering, branching and usage examples depend on client support. The setup page copies commands only on request.
 
 ## codeQomposer
 
@@ -14,7 +14,7 @@ In Compare, choose A or B to add a pin anywhere on a snapshot. Arrow keys move t
 
 Test both pin orders, custom notes, pin removal, switching views, reply and file choices, prompt edits and manual copying with clipboard access blocked. With scripts disabled, check that both snapshots, the challenge brief and the download links remain available.
 
-codeQomposer is a standalone Windows x64 beta. The Setlist ZIP contains a deliberate failing test. The 0.0.034c page links to the [tagged public beta](https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/tag/v0.0.34-myharness-c). Verify the exact installer against the published checksum and the build team’s digest before changing both version labels. Retest the timer and its ZIP whenever the tester guide changes.
+codeQomposer is a standalone Windows x64 beta. The Setlist ZIP contains a deliberate failing test. The 0.1.0 page links to the [tagged public beta](https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/tag/v0.1.0). Verify the exact installer against the published checksum and the build team’s digest before changing both version labels. Retest the timer and its ZIP whenever the tester guide changes.
 
 ## Updating the site
 
@@ -42,4 +42,10 @@ The primary setup action copies a plain-text request for a coding agent. The hom
 
 ## web/stats
 
-The web/stats demo uses three fictional days. The two dashboard images are synthetic examples from the tagged source. Keep the installation URL, the release key fingerprint, the setup prompt and the five-tool picker aligned with the signed artifacts. Check the GitHub links from a signed-out session before deploying this page. Never copy a live analytics dashboard, tracker or site identifiers into this site.
+The web/stats demo uses three fictional days. The two dashboard images are synthetic examples from the tagged source. Keep the installation URL, the release key fingerprint, the setup prompt and the five-tool picker aligned with the signed artifacts. Check the GitHub links from a signed-out session before deploying this page. Keep the private dashboard and its credentials out of the site. The public journey script uses only approved labels and file names.
+
+## Measuring downloads
+
+The optional web/stats script counts page views, demo interactions, successful setup copies and release clicks on the Labs website. A per-tab code expires after 30 minutes. GPC, DNT and disabled JavaScript keep ordinary GitHub navigation. The tracker reads no prompt or clipboard text. [What is measured](/web-stats/index.html#visitor-privacy).
+
+The download service accepts a versioned allowlist of release files. Check file names, signatures and GitHub digests on each release. Stage and verify the new files before changing the public script. The dynamically selected myBurnRate and ZCode assets continue to use GitHub directly if a newer stable tag is outside the approved set. The Windows codeQomposer beta is pinned separately from its permanent update feed. Restore direct links before withdrawing a route.

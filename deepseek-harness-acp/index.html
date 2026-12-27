@@ -18,8 +18,8 @@
   <link rel="stylesheet" href="../products.css">
   <script src="../effort.js" defer></script>
   <script src="app.js" defer></script>
-  <script src="../agent-setup.js" defer></script>
-  <script src="journey-104.js" defer referrerpolicy="no-referrer"></script>
+  <script src="../agent-setup.js?v=020" defer></script>
+  <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=020-analytics"></script>
 </head>
 <body class="product deep">
   <a class="skip" href="#main">Skip to content</a>
@@ -35,14 +35,14 @@
   <main id="main">
     <section class="intro" aria-labelledby="title">
       <div class="copy">
-        <div class="name"><img src="../adapter.svg" width="32" height="32" alt="">DeepSeek Harness ACP <span class="version">v0.0.104 stable</span></div>
+        <div class="name"><img src="../adapter.svg" width="32" height="32" alt="">DeepSeek Harness ACP <span class="version">v0.0.105 stable</span></div>
         <h1 id="title">DeepSeek Harness <br><em>in your editor.</em></h1>
         <p>Run native DeepSeek agents in T3 Code. Coordinate teammates on parallel tasks. Review plans and diffs, approve or stop individual commands, and resume saved sessions.</p>
         <div class="actions" data-agent-setup="deep">
           <a class="button" href="#install">Manual setup <span aria-hidden="true">↓</span></a>
           <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md">User guide ↗</a>
         </div>
-        <p class="meta">Community adapter · MIT · <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.104">Release notes</a> · <a href="#interactive">New in v0.0.104 ↓</a></p>
+        <p class="meta">Community adapter · MIT · <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.105">Release notes</a> · <a href="#interactive">New in v0.0.105 ↓</a></p>
       </div>
       <div class="art">
         <svg class="effort" viewBox="-80 0 720 470" aria-hidden="true" stroke-width="5">
@@ -162,11 +162,11 @@
     </section>
     <section class="pair" id="interactive" aria-labelledby="interactive-title">
       <div class="text">
-        <span class="version" id="beta">New in v0.0.104 · ACP v2</span>
-        <h2 id="interactive-title">Steer a task mid-turn.</h2>
-        <p>Forgot a requirement? Send a correction while the agent works. Branch a completed exchange to try another approach, or see how many tokens a turn used.</p>
-        <p>Controls depend on your ACP v2 client. Some editors queue follow-ups for the next turn. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.104">Release notes ↗</a></p>
-        <a href="#install">Install v0.0.104 →</a>
+        <span class="version" id="beta">New in v0.0.105 · ACP v2</span>
+        <h2 id="interactive-title">Pick up where you left off.</h2>
+        <p>Find an earlier conversation with <code>/search</code>. Recover a tool result after a restart with <code>/result</code>. Save approved folders, follow teammate activity and choose when to summarize a long session.</p>
+        <p>Controls depend on your ACP v2 client. Letting the lead search earlier chats is optional. Automatic summaries can use model tokens. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.105">Release notes ↗</a></p>
+        <a href="#install">Install v0.0.105 →</a>
       </div>
       <div class="panel">
         <div class="choices" role="group" aria-label="Interactive ACP v2 examples" hidden>
@@ -194,22 +194,22 @@
     <section class="setup" id="install" aria-labelledby="get">
       <h2 id="get">Connect to T3 Code</h2>
       <div class="step">
-        <h3>Install stable v0.0.104</h3>
+        <h3>Install stable v0.0.105</h3>
         <div class="text">
-          <p>Use npm with <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/setup.md#compatibility">Node.js 24.22.3 through 24.x or 26.13.1+</a>. Windows and Linux passed verification. macOS is unverified. Back up your Harness home before upgrading.</p>
-          <p>Download the <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.104/deepseek-harness-acp-0.0.104.tgz">adapter archive</a> (<a data-ws-direct href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.104/deepseek-harness-acp-0.0.104.tgz">direct from GitHub</a>) and <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.104/deepseek-harness-acp-0.0.104.tgz.sha256">SHA-256 checksum</a>. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.104">Verify against the stable release notes</a>, then run this command in the download folder.</p>
+          <p>Use npm with <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/setup.md#compatibility">Node.js 24.22.3 through 24.x or 26.13.1+</a>. Windows and Linux passed verification. macOS is unverified. <strong>Stop Harness and back up your entire Harness home first.</strong> The adapter is stable. Harness 0.4.0-rc.1 can upgrade saved data that older versions cannot open. To stay on 0.3, use <code>@deepseek-ai/dsh@0.3.0-rc.4</code> in the command below.</p>
+          <p>Download the <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.105/deepseek-harness-acp-0.0.105.tgz">adapter archive</a> (<a data-ws-direct href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.105/deepseek-harness-acp-0.0.105.tgz">direct from GitHub</a>) and <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/download/v0.0.105/deepseek-harness-acp-0.0.105.tgz.sha256">SHA-256 checksum</a>. <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/releases/tag/v0.0.105">Verify against the stable release notes</a>, then run this command in the download folder.</p>
           <div class="choices" role="group" aria-label="Operating system" hidden>
             <button type="button" aria-controls="windows" aria-pressed="true">Windows</button>
             <button type="button" aria-controls="unix" aria-pressed="false">Linux &amp; macOS</button>
           </div>
           <div class="command" id="windows">
             <strong>PowerShell</strong>
-            <code>npm.cmd install -g @deepseek-ai/dsh@0.3.0-rc.4 ./deepseek-harness-acp-0.0.104.tgz</code>
+            <code>npm.cmd install -g @deepseek-ai/dsh@0.4.0-rc.1 ./deepseek-harness-acp-0.0.105.tgz</code>
             <button type="button" hidden>Copy command</button>
           </div>
           <div class="command" id="unix">
             <strong>Linux &amp; macOS</strong>
-            <code>npm install -g @deepseek-ai/dsh@0.3.0-rc.4 ./deepseek-harness-acp-0.0.104.tgz</code>
+            <code>npm install -g @deepseek-ai/dsh@0.4.0-rc.1 ./deepseek-harness-acp-0.0.105.tgz</code>
             <button type="button" hidden>Copy command</button>
           </div>
           <span role="status" id="copy-status"></span>
@@ -218,7 +218,7 @@
       <div class="step">
         <h3>Check and sign in</h3>
         <div class="text">
-          <p>Run <code>deepseek-harness-acp --version</code> and confirm <strong>v0.0.104</strong>. Run <code>deepseek-harness-acp --print-config</code>. Check that Node runtime and Harness CLI both say <strong>OK</strong>. Save the paths.</p>
+          <p>Run <code>deepseek-harness-acp --version</code> and confirm <strong>v0.0.105</strong>. Run <code>deepseek-harness-acp --print-config</code>. Check that Node runtime and Harness CLI both say <strong>OK</strong>. Save the paths.</p>
           <p>Use the sign-in command shown, usually <code>dsh web</code>. Sign in, then stop the server with <kbd>Ctrl+C</kbd>.</p>
           <p>The adapter runs locally. Model requests go to DeepSeek. Before your first account sign-in, Harness can use a saved API key. Check your <a href="https://github.com/ExtraHighEffort-Labs/deepseek-harness-acp/blob/main/docs/guide.md#account--billing-safeguards">billing settings</a> before sending a prompt.</p>
         </div>
@@ -271,6 +271,6 @@
       <a href="https://x.com/ExtraHighEffort" title="ExtraHighEffort on X"><img src="../x.svg" width="34" height="34" alt="ExtraHighEffort on X"></a>
       <a href="https://www.instagram.com/extrahigheffort/" title="ExtraHighEffort on Instagram"><img src="../instagram.svg" width="34" height="34" alt="ExtraHighEffort on Instagram"></a>
     </div>
-  </footer>
+  <a href="/web-stats/#visitor-privacy">Site privacy</a></footer>
 </body>
 </html>

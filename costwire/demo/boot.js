@@ -32,9 +32,10 @@
   });
 
   const web = window.fetch;
-  window.fetch = async (address, { method = 'GET', body } = {}) => {
+  window.fetch = async (address, options = {}) => {
     const { pathname, search } = new URL(address, location.href);
-    if (!pathname.startsWith(`${base}/api/`)) return web(address);
+    if (!pathname.startsWith(`${base}/api/`)) return web(address, options);
+    const { method = 'GET', body } = options;
     await ready;
     const id = ++last;
     const answer = await new Promise((resolve) => {

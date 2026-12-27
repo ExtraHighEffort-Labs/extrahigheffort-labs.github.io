@@ -6,7 +6,7 @@
   <meta name="description" content="Track AI and cloud bills, subscriptions, revenue and margins by app. See why spending changed. Free, open source and local, with no code changes required.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ffda42">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://downloads.kamol.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>CostWire — Know what every app costs to run</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/costwire/">
@@ -25,7 +25,8 @@
   <link rel="stylesheet" href="costwire.css">
   <script src="../effort.js" defer></script>
   <script src="app.js" defer></script>
-  <script src="../agent-setup.js" defer></script>
+  <script src="../agent-setup.js?v=020" defer></script>
+  <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=020-analytics"></script>
 </head>
 <body class="product wire">
   <a class="skip" href="#main">Skip to content</a>
@@ -270,9 +271,10 @@
         <h3>Download CostWire</h3>
         <div class="text">
           <p><strong>Upgrading?</strong> Keep the backup CostWire makes before it converts your database. You’ll need it to <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/v0.1.110/docs/installation.md#go-back-to-an-older-version">go back to an earlier version</a>.</p>
-          <p>Pick your Windows, macOS or Linux archive on GitHub. Each includes Node.js. Compare the file with <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/SHA256SUMS">SHA256SUMS</a> before opening it.</p>
+          <p>Pick the archive for your operating system. Each includes Node.js. Compare the file with <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/SHA256SUMS">SHA256SUMS</a> before opening it.</p>
           <a class="button" href="https://github.com/ExtraHighEffort-Labs/costwire/releases/tag/v0.1.110">Get v0.1.110 ↗</a>
           <a href="https://github.com/ExtraHighEffort-Labs/costwire/blob/prod/docs/installation.md">Choose a build and verify it ↗</a>
+          <details><summary>Download by platform</summary><p><a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/costwire-0.1.110-linux-arm64.tar.gz">Linux ARM64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/costwire-0.1.110-linux-x64.tar.gz">Linux x64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/costwire-0.1.110-macos-arm64.tar.gz">macOS ARM64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/costwire-0.1.110-macos-x64.tar.gz">macOS x64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/costwire-0.1.110-windows-arm64.zip">Windows ARM64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/costwire-0.1.110-windows-x64.zip">Windows x64</a> · <a href="https://github.com/ExtraHighEffort-Labs/costwire/releases/download/v0.1.110/costwire-0.1.110.tgz">Node package</a></p></details>
         </div>
       </div>
       <div class="step">
@@ -336,6 +338,6 @@
       <a href="https://x.com/ExtraHighEffort" title="ExtraHighEffort on X"><img src="../x.svg" width="34" height="34" alt="ExtraHighEffort on X"></a>
       <a href="https://www.instagram.com/extrahigheffort/" title="ExtraHighEffort on Instagram"><img src="../instagram.svg" width="34" height="34" alt="ExtraHighEffort on Instagram"></a>
     </div>
-  </footer>
+  <a href="/web-stats/#visitor-privacy">Site privacy</a></footer>
 </body>
 </html>
