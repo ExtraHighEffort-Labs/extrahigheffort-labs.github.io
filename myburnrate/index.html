@@ -3,16 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Compare your AI plan with API rates. On Windows, estimate how much allowance your next run could use and compare it with what your agents actually used.">
+  <meta name="description" content="Estimate when Claude Code will hit its limit and whether Codex can cover the gap until reset. Try a sample forecast, then track your own plans on Windows.">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#ffa9d6">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://api.github.com https://downloads.kamol.dev; object-src 'none'; base-uri 'none'; form-action 'none'">
-  <title>myBurnRate — Is your AI coding plan worth it?</title>
+  <title>myBurnRate — Claude Code and Codex usage forecasts for Windows</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/myburnrate/">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="myBurnRate — Is your AI coding plan worth it?">
-  <meta property="og:description" content="Compare your AI plan with API rates. On Windows, estimate how much allowance your next run could use and compare it with what your agents actually used.">
+  <meta property="og:title" content="myBurnRate — Claude Code and Codex usage forecasts for Windows">
+  <meta property="og:description" content="Estimate when Claude Code will hit its limit and whether Codex can cover the gap until reset. Try a sample forecast, then track your own plans on Windows.">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/myburnrate/">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/myburnrate/social-preview.png">
   <meta property="og:image:width" content="1280">
@@ -22,10 +22,11 @@
   <link rel="preload" as="font" href="../inter.woff2" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="../products.css">
+  <link rel="stylesheet" href="forecast.css">
   <script src="../effort.js" defer></script>
-  <script src="app.js" defer></script>
+  <script src="app.js?v=forecast-1" defer></script>
   <script src="release.js" defer></script>
-  <script src="../agent-setup.js?v=mbr-0645" defer></script>
+  <script src="../agent-setup.js?v=rh-120a" defer></script>
   <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=mbr-0645"></script>
 </head>
 <body class="product burn">
@@ -34,137 +35,146 @@
     <a class="brand" href="../"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path id="labs-star" fill="none" stroke="#151412" stroke-linecap="butt" stroke-width="6" d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"/></svg>ExtraHighEffort Labs</a>
     <nav aria-label="Main">
       <a href="#forecast">Forecast</a>
+      <a href="#monitor">Desktop app</a>
       <a href="#install">Install</a>
       <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate#documentation">Docs</a>
       <a class="github" href="https://github.com/ExtraHighEffort-Labs/myBurnRate">GitHub ↗</a>
     </nav>
   </header>
   <main id="main">
-    <section class="intro" aria-labelledby="title">
-      <div class="copy">
-        <div class="name"><img src="mark.svg" width="32" height="32" alt="">myBurnRate <span class="version" data-burnrate-version>v0.6.45</span></div>
-        <h1 id="title">Is your AI plan <br><em>worth it?</em></h1>
-        <p>See whether your $200 plan covered $500 or $5,000 worth of usage at public API rates. Track costs across tools and computers. Before you start another run, estimate how much of your allowance it could use.</p>
+    <section class="opening" aria-labelledby="title">
+      <div class="pitch">
+        <div class="name">
+          <img src="mark.svg" width="32" height="32" alt="">myBurnRate
+          <a class="version" href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest" data-version>
+            <span data-burnrate-version>v0.6.45</span><span class="sr"> release notes</span> <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+        <h1 id="title">Will Claude Code<br>last until <em>reset?<svg viewBox="0 0 217 19" aria-hidden="true" focusable="false"><path d="M4 15Q90 -3 213 7Q159 7 48 17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></svg></em></h1>
+        <p>myBurnRate estimates when you’ll hit your limit and whether Codex can cover the gap. You choose when to switch.</p>
+      </div>
+
+      <section id="forecast" aria-labelledby="try">
+        <div class="forecast">
+          <div class="art">
+            <svg class="effort" viewBox="-66 -18 706 500" aria-hidden="true" stroke-width="5">
+              <defs>
+                <image id="effort-case" x="120" y="60" width="285" height="250" href="../effort-case.svg"/>
+                <g id="effort-eyes" stroke="none" fill="#fff9e9">
+                  <ellipse cx="268" cy="173" rx="11" ry="27"/><ellipse cx="322" cy="173" rx="11" ry="27"/>
+                </g>
+                <!-- The tilt reveals the reeded edge underneath the stamped face. -->
+                <g id="effort-coin" stroke-width="4">
+                  <path d="M-36-6V6a36 36 0 0 0 72 0V-6Z" fill="#f59a32"/>
+                  <path d="M-29 14v12m10-2v11m12-7v12m14-12v12m12-16v11m10-21v12" stroke-width="2.75"/>
+                  <ellipse cy="-6" rx="36" ry="31" fill="#ffda42"/>
+                  <ellipse cy="-6" rx="27" ry="23" stroke="#d4851b" stroke-width="2.5" fill="none"/>
+                  <path d="M-28-15Q-22-29-5-31M3-31l4 1" stroke="#fff9e9" fill="none" stroke-width="4"/>
+                  <use href="#labs-star" transform="translate(0 -6) scale(.84 .73) translate(-20 -20)"/>
+                </g>
+                <path id="glint" d="M0-34Q3-3 25 0Q3 3 0 34Q-4 3-25 0Q-3-3 0-34Z"/>
+              </defs>
+              <g aria-hidden="true">
+                <g transform="translate(16 92)">
+                  <g class="coin far"><use href="#effort-coin" transform="rotate(-32) scale(.82 .73)"/></g>
+                </g>
+                <g transform="translate(23 364)">
+                  <g class="coin near"><use href="#effort-coin" transform="rotate(34) scale(.95 .78)"/></g>
+                </g>
+                <g transform="translate(554 176)">
+                  <g class="coin bright"><use href="#effort-coin" transform="rotate(-24) scale(1.15 1.12)"/></g>
+                </g>
+              </g>
+              <use href="#glint" transform="translate(63 225) scale(.62)" fill="#fff9e9"/>
+              <use href="#glint" transform="translate(337 44) scale(.65)" fill="#ffda42"/>
+              <use href="#glint" transform="translate(506 340) scale(.92)"/>
+              <ellipse cx="280" cy="429" rx="176" ry="12" fill="#151412"/>
+              <g transform="translate(76 26) scale(1.7)" stroke-width="3.6">
+                <g class="head">
+                  <g transform="translate(120 114) rotate(9) scale(.65) translate(-261 -185)" stroke-width="6">
+                    <use href="#effort-case"/>
+                    <g transform="translate(-9 3)"><g class="gaze"><use class="eyes" href="#effort-eyes"/></g></g>
+                    <!-- The band wraps over the upper bezel, leaving the screen clear. -->
+                    <path d="M121 88Q195 49 332 57L399 78Q405 81 404 115L177 115L121 101Z" fill="#ff7d99"/>
+                    <path d="M125 91L177 101H400" stroke="#fff9e9" fill="none" stroke-width="8"/>
+                    <path d="M282 67l-17 24h16l-6 17 27-31h-17l7-10Z" stroke-width="3"/>
+                    <path class="drop" d="M110 144Q78 178 101 186Q126 191 110 144Z" fill="#98e4ff"/>
+                  </g>
+                </g>
+                <path class="rays" d="M199 37l12-18m1 32 17-6M179 29l-1-16"/>
+                <path d="M199 151Q248 221 168 218L116 214" fill="none" stroke-width="15"/>
+                <g class="watch">
+                  <g transform="translate(58 175) rotate(-16)">
+                    <rect x="-10" y="-57" width="20" height="16" rx="4"/>
+                    <circle r="43" fill="#b9abff"/><circle r="33"/>
+                    <path d="M0-27v4M27 0h-4M0 27v-4M-27 0h4" stroke-width="3"/>
+                    <path class="needle" d="M0-21V4" stroke="#e54253"/>
+                    <circle r="4" fill="#151412"/>
+                  </g>
+                  <path d="M108 231Q80 235 76 221Q65 213 73 203Q68 191 80 189Q81 176 95 181Q111 185 116 201L120 222Z"/>
+                  <path d="M80 189l11 5m-18 9 12 4m-9 14 9-1" fill="none"/>
+                  <rect x="111" y="197" width="15" height="34" rx="6" fill="#ff7d99" transform="rotate(-10 118 214)"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="readout">
+            <h2 id="try"><span aria-hidden="true">✳</span> Sample forecast</h2>
+            <p id="prediction">Claude runs out around</p>
+            <p class="cutoff"><span id="clock">3:30</span> <span>PM</span></p>
+          </div>
+
+          <div class="axis between"><span>Now · 2:20 PM</span><span>Reset · 4:34 PM</span></div>
+          <div class="timeline" aria-hidden="true">
+            <div class="segment primary"></div>
+            <div class="segment backup"></div>
+            <div class="segment rest"></div>
+          </div>
+          <div class="key">
+            <span><i class="primary"></i>Claude <b id="left">70 min</b></span>
+            <span id="covered"><i class="backup"></i>Codex <b id="fill">64 min</b></span>
+            <span id="remainder" hidden><i class="rest"></i><span id="uncovered-label">Gap</span> <b id="uncovered"></b></span>
+          </div>
+          <div class="result">
+            <span class="symbol" aria-hidden="true">✓</span>
+            <p id="advice" role="status" aria-atomic="true">Codex covers the 64-minute gap.</p>
+          </div>
+
+          <div id="settings" data-ws-demo hidden>
+            <div class="between adjustable">
+              <label for="pace">Claude Code pace <strong id="factor">1×</strong></label>
+              <button type="button" id="restore"><svg width="16" height="16" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v5h5"/><path d="M3 8a6.4 6.4 0 1 1 1.4 5.3"/></svg>Start over</button>
+            </div>
+            <div class="slider">
+              <span aria-hidden="true">0.5×</span>
+              <input type="range" id="pace" min="50" max="200" step="5" value="100" aria-describedby="advice">
+              <span aria-hidden="true">2×</span>
+            </div>
+            <fieldset>
+              <legend>Codex time left</legend>
+              <div class="options">
+                <label><input type="radio" name="reserve" value="30"><span>30 min</span></label>
+                <label><input type="radio" name="reserve" value="90" checked><span>90 min</span></label>
+                <label><input type="radio" name="reserve" value="unknown"><span>No reading</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <noscript><p>At the usual pace, this example gives Claude Code 70 minutes and Codex 90. Change the pace and backup time with JavaScript enabled.</p></noscript>
+        </div>
+      </section>
+
+      <div class="start">
         <div class="actions" data-agent-setup="burn">
           <a class="button" data-download href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest">Windows installer <span aria-hidden="true">↓</span></a>
-          <a href="#install">Linux (basic)</a>
         </div>
-        <p class="meta">Free · Open source · <span>No account needed</span> · <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest" data-version>Release notes</a></p>
-      </div>
-      <div class="art">
-        <svg class="effort" viewBox="-80 0 720 470" aria-hidden="true" stroke-width="5">
-          <defs>
-            <image id="effort-case" x="120" y="60" width="285" height="250" href="../effort-case.svg"/>
-            <g id="effort-eyes" stroke="none" fill="#fff9e9">
-              <ellipse cx="268" cy="173" rx="11" ry="27"/><ellipse cx="322" cy="173" rx="11" ry="27"/>
-            </g>
-            <!-- The tilt reveals the reeded edge underneath the stamped face. -->
-            <g id="effort-coin" stroke-width="4">
-              <path d="M-36-6V6a36 36 0 0 0 72 0V-6Z" fill="#f59a32"/>
-              <path d="M-29 14v12m10-2v11m12-7v12m14-12v12m12-16v11m10-21v12" stroke-width="2.75"/>
-              <ellipse cy="-6" rx="36" ry="31" fill="#ffda42"/>
-              <ellipse cy="-6" rx="27" ry="23" stroke="#d4851b" stroke-width="2.5" fill="none"/>
-              <path d="M-28-15Q-22-29-5-31M3-31l4 1" stroke="#fff9e9" fill="none" stroke-width="4"/>
-              <use href="#labs-star" transform="translate(0 -6) scale(.84 .73) translate(-20 -20)"/>
-            </g>
-            <path id="glint" d="M0-34Q3-3 25 0Q3 3 0 34Q-4 3-25 0Q-3-3 0-34Z"/>
-          </defs>
-          <g aria-hidden="true">
-            <g transform="translate(16 92)">
-              <g class="coin far"><use href="#effort-coin" transform="rotate(-32) scale(.82 .73)"/></g>
-            </g>
-            <g transform="translate(23 364)">
-              <g class="coin near"><use href="#effort-coin" transform="rotate(34) scale(.95 .78)"/></g>
-            </g>
-            <g transform="translate(554 176)">
-              <g class="coin bright"><use href="#effort-coin" transform="rotate(-24) scale(1.15 1.12)"/></g>
-            </g>
-          </g>
-          <use href="#glint" transform="translate(32 225) scale(.76)" fill="#fff9e9"/>
-          <use href="#glint" transform="translate(337 44) scale(.65)" fill="#ffda42"/>
-          <use href="#glint" transform="translate(506 340) scale(.92)"/>
-          <ellipse cx="280" cy="429" rx="176" ry="12" fill="#151412"/>
-          <g transform="translate(76 26) scale(1.7)" stroke-width="3.6">
-            <g class="head">
-              <g transform="translate(120 114) rotate(9) scale(.65) translate(-261 -185)" stroke-width="6">
-                <use href="#effort-case"/>
-                <g transform="translate(-9 3)"><g class="gaze"><use class="eyes" href="#effort-eyes"/></g></g>
-                <!-- The band wraps over the upper bezel, leaving the screen clear. -->
-                <path d="M121 88Q195 49 332 57L399 78Q405 81 404 115L177 115L121 101Z" fill="#ff7d99"/>
-                <path d="M125 91L177 101H400" stroke="#fff9e9" fill="none" stroke-width="8"/>
-                <path d="M282 67l-17 24h16l-6 17 27-31h-17l7-10Z" stroke-width="3"/>
-                <path class="drop" d="M110 144Q78 178 101 186Q126 191 110 144Z" fill="#98e4ff"/>
-              </g>
-            </g>
-            <path class="rays" d="M199 37l12-18m1 32 17-6M179 29l-1-16"/>
-            <path d="M199 151Q248 221 168 218L116 214" fill="none" stroke-width="15"/>
-            <g class="watch">
-              <g transform="translate(58 175) rotate(-16)">
-                <rect x="-10" y="-57" width="20" height="16" rx="4"/>
-                <circle r="43" fill="#b9abff"/><circle r="33"/>
-                <path d="M0-27v4M27 0h-4M0 27v-4M-27 0h4" stroke-width="3"/>
-                <path class="needle" d="M0-21V4" stroke="#e54253"/>
-                <circle r="4" fill="#151412"/>
-              </g>
-              <path d="M108 231Q80 235 76 221Q65 213 73 203Q68 191 80 189Q81 176 95 181Q111 185 116 201L120 222Z"/>
-              <path d="M80 189l11 5m-18 9 12 4m-9 14 9-1" fill="none"/>
-              <rect x="111" y="197" width="15" height="34" rx="6" fill="#ff7d99" transform="rotate(-10 118 214)"/>
-            </g>
-          </g>
-        </svg>
+        <p class="availability">Free &amp; open source · Windows x64 · <a href="#install">Linux (basic)</a></p>
       </div>
     </section>
-    <dl class="product-highlights">
-      <div>
-        <dt>Compare subscriptions</dt>
-        <dd>Compare your fee with the estimated API cost of the same work. Try another monthly price without changing your plan or assuming its limits.</dd>
-      </div>
-      <div>
-        <dt>Plan your next run</dt>
-        <dd>On Windows, <a href="#workload">check a workload</a> against your remaining allowance or find a backup tool to cover the gap until reset.</dd>
-      </div>
-      <div>
-        <dt>One view across computers</dt>
-        <dd>Keep using your favorite coding tools. Sync your desktop and laptop through <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/self-hosting.md">your own hub</a> to see combined usage by project.</dd>
-      </div>
-    </dl>
     <div class="sources">
       <span>Claude Code</span><span>Codex</span><span>OpenCode</span><span>Grok Build</span><span>ZCode</span>
       <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/providers.md">All sources ↗</a>
     </div>
-    <section class="pair" id="workload" aria-labelledby="workload-title">
-      <div class="text">
-        <h2 id="workload-title">Can I run three agents <em>for 30 minutes?</em></h2>
-        <p>Three agents working in parallel for half an hour add up to 90 minutes of agent time. In the Windows preview, open <strong>Overview → Plan a workload</strong>. Choose a model and reasoning effort, then enter three agents and 30 minutes each.</p>
-        <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.6.45/docs/workloads.md">How workload estimates work ↗</a>
-      </div>
-      <div class="text">
-        <h3>Check before you start</h3>
-        <p>Select <strong>Estimate workload</strong> to see a range based on your recent activity. The planner checks each limit separately. Stale readings or too little history leave the answer unknown.</p>
-        <p>In <strong>All computers</strong>, choose <strong>Track this run</strong>, then start your agents separately. Compare the estimate with measured usage. Only confirm the result if nothing else used that allowance.</p>
-      </div>
-    </section>
-    <section class="pair demo" id="forecast" aria-labelledby="try">
-      <div class="text">
-        <h2 id="try">Will you make it to reset?</h2>
-        <p>At 2:20 PM, you have 70 minutes of Claude Code left at your usual pace. The window resets at 4:34 PM.</p>
-        <p id="prompt" hidden>Change your pace to see if you’ll need Codex to cover the gap.</p>
-        <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/native-app.md#pace-forecasts--desktop-notifications">How the forecast works ↗</a>
-      </div>
-      <div class="panel forecast">
-        <div class="between"><strong>Claude Code</strong><span>Sample · 2:20 PM</span></div>
-        <div class="timer"><output id="left" for="pace">1h 10m</output> left</div>
-        <p id="advice">Switch at 3:30 PM for 64 minutes.</p>
-        <progress aria-hidden="true" max="134" value="70"></progress>
-        <div class="between axis"><span>Now</span><span>Reset · 4:34 PM</span></div>
-        <div id="control" hidden>
-          <div class="between"><label for="pace">Usage pace</label><strong id="factor">1×</strong></div>
-          <input type="range" id="pace" min="50" max="200" step="5" value="100" aria-describedby="prompt advice">
-          <div class="between axis"><span>Half speed</span><span>Double speed</span></div>
-        </div>
-      </div>
-    </section>
-    <section class="pair tour" aria-labelledby="monitor">
+    <section class="pair tour" id="monitor" aria-labelledby="tour-title">
       <figure>
         <div class="frame" id="screen">
           <img src="native-desktop.png" width="1880" height="1360" loading="lazy" alt="Sample Overview predicts Claude Code will run out at 3:30 PM and suggests Codex until 4:34 PM.">
@@ -175,25 +185,67 @@
         </figcaption>
       </figure>
       <div class="text">
-        <h2 id="monitor">Keep limits <em>in sight.</em></h2>
-        <p>On Windows, the mini monitor floats above your editor as a small pill. Hover to see the next reset, a backup agent and which other plans are running low.</p>
+        <h2 id="tour-title">Your limits, <em>at a glance.</em></h2>
+        <p>Keep a small timer above your editor. Hover to see when your plan resets and which other tool could last through the wait.</p>
         <img class="mini" loading="lazy" src="corner-pill.png" alt="Light and dark mini monitors with sample Claude, Codex and OpenCode Go forecasts." width="1720" height="744">
-        <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/native-app.md">Desktop guide ↗</a>
-        <h3>Where did your allowance go?</h3>
-        <p>In <strong>Spend</strong>, compare token use and cache reuse by agent. The heatmap shows peak hours and the weekly report explains what changed. See upcoming dates in <strong>Plans → Renewals &amp; resets</strong>.</p>
-        <h3 id="changes">What changed this month?</h3>
-        <p>See whether usage or provider rates drove a change in API value. Check <strong>What’s included?</strong> for missing prices, incomplete counts or offline computers.</p>
-        <p>Set a <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/native-app.md#monthly-usage-target">monthly project target</a> for local warnings. Work continues past the target.</p>
-        <p>API value uses historical rates, including cache costs. Reasoning tokens count once. Your subscription fee stays separate.</p>
-        <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/pricing.md#methodology">How pricing works ↗</a>
+        <p>Open <strong>Overview</strong> on Windows to see your plans together. <strong>Preview</strong> shows how a backup would cover the gap. If no plan lasts long enough, myBurnRate tells you.</p>
+        <details>
+          <summary>Why don’t I see a forecast yet?</summary>
+          <p>myBurnRate needs at least two readings of a limit, a minute or more apart, and a reset time. A plan with too little history won’t appear as a backup. Estimates change as your pace changes.</p>
+        </details>
+        <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/native-app.md#pace-forecasts--desktop-notifications">How the forecast works ↗</a>
       </div>
     </section>
+
+    <div class="questions">
+      <section class="text" id="workload" aria-labelledby="workload-title">
+        <svg class="stamp" viewBox="0 0 60 48" aria-hidden="true">
+          <path d="M6 8h37v29H6z" fill="#b9abff" transform="rotate(-12 24 22)"/>
+          <rect x="13" y="9" width="37" height="30" fill="#ffda42" rx="3"/>
+          <rect x="20" y="15" width="37" height="30" fill="#fffaf0" rx="3"/>
+          <path d="m27 24 6 5-6 5m10 1h9" fill="none"/>
+        </svg>
+        <h2 id="workload-title">Can I run three agents <em>for 30 minutes?</em></h2>
+        <p>That’s 90 minutes of agent time. In <strong>Overview → Plan a workload</strong> on Windows, pick a model and reasoning effort, then set the agent count and duration.</p>
+        <p><strong>Estimate workload</strong> checks each limit against your recent usage. With stale readings or too little history, the answer stays unknown.</p>
+        <details>
+          <summary>Compare an estimate with a real run</summary>
+          <p>In <strong>All computers</strong>, choose <strong>Track this run</strong>. Start your agents separately, then compare the estimate with measured usage. Only confirm the result if nothing else used that allowance.</p>
+        </details>
+        <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.6.45/docs/workloads.md">How workload estimates work ↗</a>
+      </section>
+      <section class="text" id="changes" aria-labelledby="value-title">
+        <svg class="stamp" viewBox="0 0 60 48" aria-hidden="true">
+          <g transform="translate(22 25) rotate(-18) scale(.5)"><use href="#effort-coin"/></g>
+          <use href="#glint" transform="translate(49 13) scale(.31)" fill="#fffaf0" stroke-width="7"/>
+        </svg>
+        <h2 id="value-title">Is my subscription <em>worth it?</em></h2>
+        <p>Would the work on your $200 plan have cost $500 or $5,000 at API rates? Compare the estimate with your fee in <strong>Plans</strong>. Your actual bill stays separate.</p>
+        <p>In <strong>Spend</strong>, compare agents, see cache reuse and find your busiest hours. Check the weekly report for changes and <strong>Renewals &amp; resets</strong> for upcoming dates.</p>
+        <details>
+          <summary>What goes into the estimate?</summary>
+          <p>myBurnRate uses historical prices and cache rates and counts reasoning tokens once. Open <strong>What’s included?</strong> for missing prices, partial counts or offline computers.</p>
+          <p>Set a <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/native-app.md#monthly-usage-target">monthly project target</a> for local warnings. Work continues past the target.</p>
+        </details>
+        <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/pricing.md#methodology">How pricing works ↗</a>
+      </section>
+    </div>
+
     <section class="pair privacy" aria-labelledby="private">
-      <h2 id="private">Your work stays local.</h2>
       <div class="text">
-        <p>myBurnRate keeps usage records on your computer by default. The app sends no telemetry and stores no prompts, replies or source code.</p>
-        <p>Sync is optional. Prices and updates come from GitHub. With your permission, myBurnRate can check limits through Z.AI, OpenCode or Muse Code using your saved sign-in, or run the Antigravity or Traycer command.</p>
-        <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/privacy.md">What leaves your device ↗</a>
+        <h2 id="private">Your work <em>stays local.</em></h2>
+        <p>No myBurnRate account needed. The app keeps usage records on your computer by default. It has no telemetry of its own and stores no prompts, replies or source code.</p>
+      </div>
+      <div class="text">
+        <details>
+          <summary>Can I track my laptop and desktop together?</summary>
+          <p>Yes. Set up <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/self-hosting.md">your own hub</a> to combine usage by project across computers. Sync is optional.</p>
+        </details>
+        <details>
+          <summary>Which services does the app contact?</summary>
+          <p>Prices and updates come from GitHub. With your permission, myBurnRate can check limits through Z.AI, OpenCode or Muse Code using your saved sign-in, or run the Antigravity or Traycer command.</p>
+          <p><a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/privacy.md">What leaves your device ↗</a></p>
+        </details>
       </div>
     </section>
     <section class="setup" id="install" aria-labelledby="get">
@@ -201,9 +253,9 @@
       <div class="pair platforms">
         <div class="text">
           <h3>Windows 10 or 11</h3>
-          <p>The x64 installer runs under your Windows account without an administrator prompt.</p>
+          <p>Use the x64 installer for forecasts, backup suggestions and the floating monitor. You don’t need administrator access.</p>
           <a class="button" data-download href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest">Get Windows installer <span aria-hidden="true">↓</span></a>
-          <p class="meta">It isn’t code-signed yet, so Windows may warn you. <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/install.md#verify-a-download">Check the download</a> first. If Smart App Control is on, <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/install.md">Windows blocks it</a>.</p>
+          <p class="meta">The installer is unsigned, so Windows may warn you. <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/install.md#verify-a-download">Check the download</a> first. If Smart App Control is on, <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/install.md">Windows may block it</a>.</p>
         </div>
         <div class="text">
           <h3>Linux</h3>
@@ -211,6 +263,10 @@
           <a class="button" href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/install.md#linux">Python setup guide <span aria-hidden="true">↗</span></a>
           <p class="meta">Already set up Python 3.12? <a data-wheel href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest">Get the wheel</a></p>
         </div>
+      </div>
+      <div class="first-run">
+        <h3>First time?</h3>
+        <p>Open <strong>Get started</strong> to see which tools myBurnRate found. Try <strong>See it with sample data</strong> if you’re just looking around. The Windows app can’t read tools running inside WSL. macOS is unsupported.</p>
       </div>
       <div class="step">
         <h3>Updating?</h3>
@@ -225,6 +281,7 @@
   <footer>
     <a href="../effortkit/">← EffortKit</a>
     <nav aria-label="Project links">
+      <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/native-app.md">Desktop guide</a>
       <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate">Source</a>
       <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases">Releases</a>
       <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/LICENSE">Apache 2.0</a>
