@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#ffda42">
-  <meta name="description" content="Give Claude and Codex the same brief in codeQomposer. Compare their designs, pin details from both and edit the combined prompt before you send it.">
+  <meta name="description" content="Compare Claude and Codex side by side in codeQomposer. Give agents project roles, approve handoffs and revise a Swarm plan without redoing verified work.">
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; connect-src https://downloads.kamol.dev">
   <title>codeQomposer — Five agents. As easy as one.</title>
@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/codeqomposer/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="codeQomposer — Five agents. As easy as one.">
-  <meta property="og:description" content="Give Claude and Codex the same brief in codeQomposer. Compare their designs, pin details from both and edit the combined prompt before you send it.">
+  <meta property="og:description" content="Compare Claude and Codex side by side in codeQomposer. Give agents project roles, approve handoffs and revise a Swarm plan without redoing verified work.">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/codeqomposer/">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/codeqomposer/side-b/cover.jpg">
   <meta property="og:image:alt" content="One prompt. Two websites. A split vinyl record pairs Claude’s pool with Codex’s record shop.">
@@ -35,11 +35,11 @@
   <main id="main">
     <section class="opening" aria-labelledby="title">
       <div class="pitch">
-        <div class="product"><img src="mark.svg" width="38" height="38" alt="">codeQomposer <span class="version">0.1.0 beta</span></div>
+        <div class="product"><img src="mark.svg" width="38" height="38" alt="">codeQomposer <a class="version" href="#agents" aria-label="0.1.1 beta, see what’s new">0.1.1 beta ↓</a></div>
         <h1 id="title">Five agents.<br>As easy as <em>one.</em></h1>
-        <p>Give Claude and Codex the same brief. Compare their designs side by side, pin the parts you love and edit the combined prompt before you send it.</p>
+        <p>Give Claude and Codex the same brief. Pin the best parts of both designs, then give your team a plan you can change as you go.</p>
         <div class="actions"><a href="#compare" class="button">Try Compare <span aria-hidden="true">↓</span></a><a href="#beta">Get the Windows beta</a></div>
-        <small>Windows x64 · Bring your own agent account</small>
+        <small>Windows x64 · Bring your own agent account · <a href="#agents">What’s new in 0.1.1</a></small>
       </div>
       <figure class="session" id="film">
         <div class="player">
@@ -187,7 +187,7 @@
         <li><h3>Give both the brief</h3><p>In a new chat, open the model picker. Choose <strong>Compare</strong>, pick a second model and select <strong>Use both</strong>. Send the prompt once. Each model starts from the same commit in its own worktree.</p></li>
         <li><h3>Keep your favorites</h3><p>Compare snapshots with <strong>Slider</strong> or <strong>Split</strong>. Choose <strong>Combine parts</strong>, pin details and add notes. Use <strong>Review draft</strong> to edit the prompt, then <strong>Open draft</strong> to start a new worktree.</p></li>
       </ol>
-      <div class="brief-links"><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/prod/docs/user/thread-sidebar.md#compare-models">Read the Compare guide ↗</a><a href="#start">Only have one agent? Try the timer ↓</a></div>
+      <div class="brief-links"><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.1/docs/user/thread-sidebar.md#compare-models">Read the Compare guide ↗</a><a href="#start">Only have one agent? Try the timer ↓</a></div>
     </section>
     <section id="demo" class="demo" aria-labelledby="demo-title">
       <div class="demo-copy">
@@ -211,32 +211,34 @@
         <div id="state" role="status" aria-live="polite">Example only. Turn on JavaScript to try it.</div>
       </div>
     </section>
-    <section class="tools" id="agents" aria-label="What you can do">
+    <section class="tools" id="agents" aria-label="New in 0.1.1, from team roles to verified changes">
       <div class="stage">
         <img src="effort.png" loading="lazy" width="1680" height="1140" alt="Effort in a pink bow tie, conducting three floating chat windows with a baton.">
         <canvas width="1680" height="1140" data-conductor aria-hidden="true"></canvas>
         <button type="button" data-motion hidden>Pause motion</button>
       </div>
-      <article><span class="mark" aria-hidden="true">&gt;_</span><h3>Choose your agent</h3><p>Use your Codex or Claude Code sign-in. For DeepSeek Harness or ZCode, choose <strong>Set up</strong> on the Welcome screen and sign in. No config files to edit.</p></article>
-      <article><span class="mark" aria-hidden="true">±</span><h3>Keep edits separate</h3><p>Choose <strong>New worktree</strong> for each parallel task to give it its own Git branch and folder. Review each diff before you bring the changes together.</p></article>
-      <article><span class="mark" aria-hidden="true">✓</span><h3>Pick up where you left off</h3><p>Settle finished chats to keep active work in view. To return to one, choose <strong>Show settled</strong> in History, then <strong>Unsettle</strong>.</p></article>
+      <article><span class="mark" aria-hidden="true">@</span><h3>Give each agent a role</h3><p>Set up a designer and a developer in <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.1/docs/user/knowledge-and-tickets.md#give-a-project-its-own-team">Agent Team</a>. Hand the record sleeve to the developer with your notes. Review the handoff before it goes out.</p></article>
+      <article><span class="mark" aria-hidden="true">±</span><h3>Change the plan</h3><p>Taking preorders now? Edit the <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.1/docs/user/knowledge-and-tickets.md#change-a-task-or-the-spec">Swarm spec</a> and choose <strong>Save &amp; reconcile</strong>. Revisit checkout while unrelated tasks keep their verified results.</p></article>
+      <article><span class="mark" aria-hidden="true">✓</span><h3>Check the result</h3><p>Open <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.1/docs/user/knowledge-and-tickets.md#walk-through-changes">Walk through changes</a> to see the diff and the tests behind each verified task. Ask an independent reviewer to check the work before you merge.</p></article>
     </section>
     <section class="beta" id="beta" aria-labelledby="beta-title">
       <div><div class="product"><img src="mark.svg" alt="" width="35" height="35">codeQomposer</div><h2 id="beta-title">Windows <em>beta.</em></h2>
       <p>You’ll need Windows 10 or 11 (x64), Git and an agent account. Your provider’s fees and usage limits apply.</p>
-      <p><strong>Coming from an earlier beta?</strong> Quit the app and back up <code>%USERPROFILE%\.myharness-preview</code> and <code>%APPDATA%\myharness-preview</code> together. Install 0.1.0 manually once. Keep the original folders on disk. Future updates are verified in the app. <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.0/docs/user/install.md">Read the install guide</a>.</p></div>
+        <p><strong>Already on 0.1.0?</strong> Open <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.1/docs/user/updating.md#update-from-the-app">Settings → General → Updates</a>. With <strong>App updates</strong> enabled, choose <strong>Download</strong> if prompted. Finish active work, then choose <strong>Restart to update</strong>.</p>
+        <p><strong>On a beta before 0.1.0?</strong> Quit the old app and back up <code>%USERPROFILE%\.myharness-preview</code> and <code>%APPDATA%\myharness-preview</code> together. Follow the <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.1/docs/user/install.md#upgrade-from-an-earlier-build">manual upgrade guide</a>. Keep the original folders on disk for your projects and worktrees.</p>
+      </div>
       <div class="access">
         <!-- RELEASE START -->
-        <h3>0.1.0 · Public beta</h3>
+        <h3>0.1.1 · Public beta</h3>
         <p>Windows may warn you about an unknown publisher. Setup has no Authenticode signature. Verify its SHA-256 before running it.</p>
-        <a class="button" href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/download/v0.1.0/codeQomposer-Setup-0.1.0-x64.exe">Get the Windows beta <span aria-hidden="true">↗</span></a>
-        <p><a data-ws-direct href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/tag/v0.1.0">GitHub release · 196 MiB</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.0/TESTING.md">Tester guide</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/tree/v0.1.0">Source code</a></p>
+        <a class="button" href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/download/v0.1.1/codeQomposer-Setup-0.1.1-x64.exe">Get the Windows beta <span aria-hidden="true">↗</span></a>
+        <p><a data-ws-direct href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/tag/v0.1.1">GitHub release · 196 MiB</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.1/TESTING.md">Tester guide</a> · <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/tree/v0.1.1">Source code</a></p>
         <details><summary>Verify the installer</summary>
-          <p>Put the installer and <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/download/v0.1.0/SHA256SUMS.txt">SHA256SUMS.txt</a> in one folder. Open PowerShell there.</p>
-          <pre aria-label="Verify the Windows installer in PowerShell" role="region" tabindex="0"><code>Get-FileHash -Algorithm SHA256 .\codeQomposer-Setup-0.1.0-x64.exe
+          <p>Put the installer and <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/download/v0.1.1/SHA256SUMS.txt">SHA256SUMS.txt</a> in one folder. Open PowerShell there.</p>
+          <pre aria-label="Verify the Windows installer in PowerShell" role="region" tabindex="0"><code>Get-FileHash -Algorithm SHA256 .\codeQomposer-Setup-0.1.1-x64.exe
 Get-Content .\SHA256SUMS.txt</code></pre>
           <p>Compare the installer’s hash with its line in the checksum file and the value below. Stop if they differ.</p>
-          <code class="digest">a8e93527211ba3dab21bc9429bd4addfbf3a71e6aca1c5944db008ccc5b52ea1</code>
+          <code class="digest">63c024d13839e4b89bcb856781cc48162fa01fb9268421c46274fe93d4786a39</code>
           <p>A match confirms the file contents. Windows still can’t verify the publisher. Follow your organization’s software policy.</p>
         </details>
         <!-- RELEASE END -->
@@ -264,10 +266,13 @@ node --test</code></pre></details></li>
     <section id="questions" class="answers" aria-labelledby="faq-title">
       <h2 id="faq-title">Before <em>you start.</em></h2>
       <div>
-        <details><summary>How do I set up DeepSeek Harness or ZCode?</summary><p id="providers">On the Welcome screen or in <strong>Settings → Providers &amp; models</strong>, choose <strong>Set up</strong> next to the agent you want. You can skip the separate ACP installer.</p><p><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.0/docs/user/providers-deepseek.md">DeepSeek Harness</a> uses your DeepSeek account. API key billing is off unless you enable it. Even in <strong>Supervised</strong>, commands can read files and use the network without asking.</p><p>For <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.0/docs/user/providers-zcode.md">ZCode</a>, sign in to your Individual Coding Plan in ZCode Desktop. Setup installs it if needed. Z.ai hasn’t confirmed coverage for use through other editors. Check <a href="https://docs.z.ai/legal-agreement/subscription-terms">Z.ai’s plan terms</a> before signing in.</p></details>
-        <details><summary>Why does Windows say myHarness Preview?</summary><p>The executable still uses the name <code>myHarness Preview.exe</code>. Fresh installs default to <code>%LOCALAPPDATA%\Programs\codeQomposer</code>. Upgrades keep the existing folder. Open <strong>codeQomposer</strong> from Start.</p></details>
+        <details><summary>How do I set up DeepSeek Harness or ZCode?</summary><p id="providers">On the Welcome screen or in <strong>Settings → Providers &amp; models</strong>, choose <strong>Set up</strong> next to the agent you want. You can skip the separate ACP installer.</p><p><a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.1/docs/user/providers-deepseek.md">DeepSeek Harness</a> uses your DeepSeek account. API key billing is off unless you enable it. Even in <strong>Supervised</strong>, commands can read files and use the network without asking.</p><p>For <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.1/docs/user/providers-zcode.md">ZCode</a>, sign in to your Individual Coding Plan in ZCode Desktop. Setup installs it if needed. Z.ai hasn’t confirmed coverage for use through other editors. Check <a href="https://docs.z.ai/legal-agreement/subscription-terms">Z.ai’s plan terms</a> before signing in.</p></details>
+        <details><summary>Where are Agent Team and Swarm?</summary><p>On a new setup, turn them on in <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.1/docs/user/getting-started.md#choose-your-features">Settings → Features</a> or find them with <kbd>Ctrl+K</kbd>. Upgrades keep your existing choices.</p><p>In a project, choose <strong>+ Role</strong> to give a teammate instructions. Keep one conversation or start fresh for each task. In Swarm, choose <strong>Pause after spec</strong> to review the plan before agents start using your provider allowance.</p></details>
+        <details><summary>Can I limit how much the team runs at once?</summary><p>Open <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.1/docs/user/knowledge-and-tickets.md#share-machine-resources">Settings → Agents → Resource management</a>. Headroom lets you set separate limits for agents and heavy commands like builds and tests. Commands outside Headroom can still use resources.</p></details>
+        <details><summary>Can agents use my project notes?</summary><p>Link a note with <code>[[Wikilinks]]</code> and open <strong>Sources</strong> to see which notes helped. <a href="https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.1.1/docs/user/knowledge-and-tickets.md#connect-markdown-notes">Knowledge</a> also works with linked Obsidian folders. Turn on <strong>Keep project notes fresh</strong> to have the agent review decisions at handoffs.</p></details>
+        <details><summary>Which copy should I open after upgrading?</summary><p>Open <strong>codeQomposer</strong> from Start. The Windows app is <code>codeQomposer.exe</code>. Check the installed version in <strong>Settings → About</strong>, then open a saved chat and check your connections.</p></details>
         <details><summary>Which download do I need?</summary><p>Use the Windows x64 Setup file to install the app. GitHub’s source archives include the app’s source code. The separate LGPL archive contains library sources. This beta has no Mac, Linux or phone app.</p></details>
-        <details><summary>Is this part of EffortKit?</summary><p>codeQomposer is a separate Windows app. You can use it on its own or pair it with any of the <a href="../effortkit/">five EffortKit tools</a>.</p></details>
+        <details><summary>Is this part of EffortKit?</summary><p>codeQomposer is a separate Windows app. You can use it on its own or pair it with any of the <a href="../effortkit/">six EffortKit tools</a>.</p></details>
         <details><summary>Does it include model access?</summary><p>No. Bring your own agent sign-in or provider account. Model availability, costs and usage limits depend on the provider.</p></details>
         <details><summary>Where do my prompts and files go?</summary><p>Your project stays on your computer. A connected agent may send prompts, file contents and tool output to its provider. Use a disposable project first and keep secrets out of it.</p></details>
         <details><summary>Can I work on two changes at once?</summary><p>Yes. Choose <strong>New worktree</strong> when tasks need separate Git branches and working folders. Chats in a shared checkout can edit the same files. To try one task with two models, choose <strong>Compare → Use both</strong>. Each model gets a separate worktree.</p></details>
