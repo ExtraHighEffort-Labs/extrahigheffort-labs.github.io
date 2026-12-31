@@ -7,11 +7,11 @@
   <meta name="referrer" content="no-referrer">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; connect-src https://downloads.kamol.dev; form-action 'none'">
   <title>web/stats — Traffic spiked. Now what? · ExtraHighEffort Labs</title>
-  <meta name="description" content="Self-hosted website analytics and monitoring. Trace traffic to signups, check errors after releases and estimate operating cost per conversion with CostWire.">
+  <meta name="description" content="Follow campaigns to signups and verified file transfers. Track uptime, compare releases and estimate cost per conversion with CostWire on your own server.">
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/web-stats/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="web/stats — Traffic spiked. Now what?">
-  <meta property="og:description" content="Find out who showed up, where signups dropped and what changed after a deploy. Self-hosted and open source.">
+  <meta property="og:description" content="See which campaigns led to signups and completed downloads. Compare releases and monitor uptime with self-hosted, open-source analytics.">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/web-stats/">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/web-stats/social.png">
   <meta property="og:image:width" content="1200">
@@ -25,8 +25,8 @@
   <link rel="stylesheet" href="page.css">
   <script src="../effort.js" defer></script>
   <script src="demo.js" defer></script>
-  <script src="../agent-setup.js?v=mbr-0645" defer></script>
-  <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=cq-011"></script>
+  <script src="../agent-setup.js?v=labs-021070" defer></script>
+  <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=labs-021070"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -146,7 +146,7 @@
         <span class="version">Interactive example</span>
         <h2 id="story">More visits. <br>Fewer <em>signups?</em></h2>
         <p>A new signup page just went live. Compare three days on the same site to see what changed.</p>
-        <p class="detail">Sample data · No tracking or account needed</p>
+        <p class="detail">Sample data · No account or tracker setup needed</p>
       </div>
       <div class="sheet">
         <div class="top"><span>paperboat.example</span><span>Signup goal</span></div>
@@ -190,7 +190,7 @@
       <div>
         <h2 id="install-title">Run it <em>yourself.</em></h2>
         <p>Ask your agent to start a local demo or follow the guide. Use Docker Compose for a new installation or Node.js 24.16 or newer in the 24.x line.</p>
-        <p><strong>New in 0.2.0.</strong> Build campaign links and compare completed downloads with separate GitHub counts. The optional delivery service verifies files. A download cannot confirm installation.</p>
+        <p><strong>Downloads in 0.2.0.</strong> Create a campaign link and follow visits, clicks and completed transfers. The optional delivery service verifies each file. GitHub counts are shown separately. Neither count proves installation.</p>
         <div data-agent-setup="stats"><a class="button" href="https://github.com/ExtraHighEffort-Labs/Web-Stats/releases/tag/v0.2.0">Get v0.2.0 on GitHub ↗</a></div>
         <p><a href="https://github.com/ExtraHighEffort-Labs/Web-Stats/releases/download/v0.2.0/web-stats-0.2.0-linux-amd64.tar.gz">Linux AMD64 image</a> · <a href="https://github.com/ExtraHighEffort-Labs/Web-Stats/releases/download/v0.2.0/web-stats-0.2.0.zip">Source ZIP</a> · <a href="https://github.com/ExtraHighEffort-Labs/Web-Stats/blob/v0.2.0/docs/DISTRIBUTION.md">Delivery guide</a></p>
       </div>

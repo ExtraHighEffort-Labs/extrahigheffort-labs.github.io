@@ -25,9 +25,9 @@
   <link rel="stylesheet" href="forecast.css">
   <script src="../effort.js" defer></script>
   <script src="app.js?v=forecast-1" defer></script>
-  <script src="release.js" defer></script>
-  <script src="../agent-setup.js?v=rh-120a" defer></script>
-  <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=cq-011"></script>
+  <script src="release.js?v=mbr070" defer></script>
+  <script src="../agent-setup.js?v=labs-021070" defer></script>
+  <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=labs-021070"></script>
 </head>
 <body class="product burn">
   <a class="skip" href="#main">Skip to content</a>
@@ -47,7 +47,7 @@
         <div class="name">
           <img src="mark.svg" width="32" height="32" alt="">myBurnRate
           <a class="version" href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest" data-version>
-            <span data-burnrate-version>v0.6.45</span><span class="sr"> release notes</span> <span aria-hidden="true">↗</span>
+            <span data-burnrate-version>v0.7.0</span><span class="sr"> release notes</span> <span aria-hidden="true">↗</span>
           </a>
         </div>
         <h1 id="title">Will Claude Code<br>last until <em>reset?<svg viewBox="0 0 217 19" aria-hidden="true" focusable="false"><path d="M4 15Q90 -3 213 7Q159 7 48 17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></svg></em></h1>
@@ -186,7 +186,7 @@
       </figure>
       <div class="text">
         <h2 id="tour-title">Your limits, <em>at a glance.</em></h2>
-        <p>Keep a small timer above your editor. Hover to see when your plan resets and which other tool could last through the wait.</p>
+        <p>Keep a small timer above your editor. Hover to see when your plan resets and which tool can cover the wait. With months of history, v0.7.0 can refresh the mini monitor and Overview faster.</p>
         <img class="mini" loading="lazy" src="corner-pill.png" alt="Light and dark mini monitors with sample Claude, Codex and OpenCode Go forecasts." width="1720" height="744">
         <p>Open <strong>Overview</strong> on Windows to see your plans together. <strong>Preview</strong> shows how a backup would cover the gap. If no plan lasts long enough, myBurnRate tells you.</p>
         <details>
@@ -207,12 +207,12 @@
         </svg>
         <h2 id="workload-title">Can I run three agents <em>for 30 minutes?</em></h2>
         <p>That’s 90 minutes of agent time. In <strong>Overview → Plan a workload</strong> on Windows, pick a model and reasoning effort, then set the agent count and duration.</p>
-        <p><strong>Estimate workload</strong> checks each limit against your recent usage. With stale readings or too little history, the answer stays unknown.</p>
+        <p><strong>Estimate workload</strong> checks each limit against your recent usage. Try changing 30 minutes to 60. The planner can reuse its analysis of past runs. Stale readings or too little history still leave the answer unknown.</p>
         <details>
           <summary>Compare an estimate with a real run</summary>
           <p>In <strong>All computers</strong>, choose <strong>Track this run</strong>. Start your agents separately, then compare the estimate with measured usage. Only confirm the result if nothing else used that allowance.</p>
         </details>
-        <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.6.45/docs/workloads.md">How workload estimates work ↗</a>
+        <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.7.0/docs/workloads.md">How workload estimates work ↗</a>
       </section>
       <section class="text" id="changes" aria-labelledby="value-title">
         <svg class="stamp" viewBox="0 0 60 48" aria-hidden="true">
@@ -220,8 +220,13 @@
           <use href="#glint" transform="translate(49 13) scale(.31)" fill="#fffaf0" stroke-width="7"/>
         </svg>
         <h2 id="value-title">Is my subscription <em>worth it?</em></h2>
-        <p>Would the work on your $200 plan have cost $500 or $5,000 at API rates? Compare the estimate with your fee in <strong>Plans</strong>. Your actual bill stays separate.</p>
+        <p>Would the work on your $200 plan have cost $500 or $5,000 at API rates? Compare the estimate with your fee in <strong>Plans</strong>. Review overlapping fees across computers before you count them twice. Your actual bill stays separate.</p>
         <p>In <strong>Spend</strong>, compare agents, see cache reuse and find your busiest hours. Check the weekly report for changes and <strong>Renewals &amp; resets</strong> for upcoming dates.</p>
+        <details>
+          <summary>What if I used a different model?</summary>
+          <p>In <strong>Spend</strong>, choose <strong>What if one model did it all?</strong> to reprice the same tokens request by request. Missing prices or incomplete counts keep their original amounts. Your history and provider bills stay unchanged.</p>
+          <p><a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.7.0/docs/native-app.md">Read the desktop guide ↗</a></p>
+        </details>
         <details>
           <summary>What goes into the estimate?</summary>
           <p>myBurnRate uses historical prices and cache rates and counts reasoning tokens once. Open <strong>What’s included?</strong> for missing prices, partial counts or offline computers.</p>
@@ -271,8 +276,9 @@
       <div class="step">
         <h3>Updating?</h3>
         <div class="text">
-          <p>If you run your own hub, update it first. In the installed Windows app on v0.6.41 or newer, choose <strong>Settings → General → Check for updates → Install &amp; restart</strong>.</p>
-          <p>On v0.6.40 or earlier, run the installer over your copy once. Update portable copies manually. For Python, install the wheel in your existing environment. <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/tag/v0.6.45">Read the v0.6.45 update guide ↗</a></p>
+          <p><a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.7.0/docs/troubleshooting.md#backup-and-restore">Back up your data</a> before upgrading. Stop the background service before copying the data folder. If you run a hub, <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.7.0/docs/self-hosting.md#update-the-hub">update the hub first</a>.</p>
+          <p>On Windows v0.6.41 or later, choose <strong>Settings → General → Check for updates → Install &amp; restart</strong>.</p>
+          <p>On v0.6.40 or earlier, run the installer over your copy once. Update portable copies manually. For Python, stop the app and its service, then <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.7.0/docs/install.md#update-an-existing-installation">upgrade the wheel</a> in your existing environment. <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/tag/v0.7.0">Read the v0.7.0 update guide ↗</a></p>
         </div>
       </div>
       <p class="next">Already installed? <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/providers.md#connecting-sources">Connect your first tool</a> or <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/troubleshooting.md">diagnose missing usage</a>.</p>

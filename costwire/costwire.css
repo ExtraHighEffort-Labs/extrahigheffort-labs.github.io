@@ -96,6 +96,9 @@
   .services,.services dl {grid-template-columns:1fr}
   .services > p,.services > a {grid-column:1}
 }
+@media(max-width:23rem) {
+  .days button {grid-template-columns:2.5em; justify-content:center; white-space:normal}
+}
 @media(forced-colors:active) {
   .wire :is(.lane,progress) {forced-color-adjust:none}
 }
