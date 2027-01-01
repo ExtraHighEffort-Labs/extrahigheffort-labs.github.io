@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>QomposerChat · One group chat for your DeepSeek agents</title>
+  <meta name="description" content="Work with DeepSeek Flash and Pro in one project chat. Open a desk for a private conversation or compare two approaches in separate Git worktrees. Windows source beta.">
+  <meta name="referrer" content="no-referrer">
+  <link rel="canonical" href="https://extrahigheffort-labs.github.io/qomposerchat/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="QomposerChat · Your agents. One group chat.">
+  <meta property="og:description" content="Mention a teammate or open their desk. A local browser workspace for DeepSeek Flash and Pro.">
+  <meta property="og:url" content="https://extrahigheffort-labs.github.io/qomposerchat/">
+  <meta property="og:image" content="https://extrahigheffort-labs.github.io/qomposerchat/room.png">
+  <meta property="og:image:alt" content="QomposerChat Studio Room running with a sample project.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:site" content="@ExtraHighEffort">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="stylesheet" href="chat.css">
+  <script src="../agent-setup.js?v=labs-q011" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to QomposerChat</a>
+  <header>
+    <a class="brand" href="../"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path id="labs-star" fill="none" stroke="#151412" stroke-linecap="butt" stroke-width="6" d="M20 0v40M0 20h40M6 6l28 28M6 34 34 6"/></svg>ExtraHighEffort Labs</a>
+    <nav aria-label="Main">
+      <a href="#studio">Studio Room</a>
+      <a href="#setup">Setup</a>
+      <a class="github" href="https://github.com/ExtraHighEffort-Labs/QomposerChat">GitHub ↗</a>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="opening" aria-labelledby="title">
+      <div class="story">
+        <div class="name"><img src="mark.svg" alt="" width="36" height="36"> QomposerChat
+          <a class="version" href="https://github.com/ExtraHighEffort-Labs/QomposerChat/releases/tag/v0.1.1">v0.1.1 source beta ↗</a>
+        </div>
+        <h1 id="title">Your agents.<br>One <em>group chat.</em></h1>
+        <p>Ask Flash to trace a bug. Mention Pro for a second opinion. Open either agent’s desk to follow the work without losing your place in the group.</p>
+        <div class="links"><a class="button" href="#setup">Get QomposerChat <span aria-hidden="true">↓</span></a><a href="#studio">See Studio Room</a></div>
+        <p class="small">Windows x64 · Runs locally · Bring your own DeepSeek access</p>
+      </div>
+      <div class="artwork"><img src="effort.svg" width="600" height="374" alt="Effort wears a headset between two teammates."></div>
+    </section>
+    <section id="studio" aria-labelledby="room-title">
+      <div class="section-head">
+        <h2 id="room-title">Meet in <em>Studio Room.</em></h2>
+        <p>Each desk opens a conversation. Come back to the room to see who’s busy and who’s waiting for you.</p>
+      </div>
+      <figure>
+        <a class="screen" href="room.png" aria-label="Open the full desktop screenshot"><img src="room.png" width="1710" height="1116" alt="Studio Room with four desks in a sample project on desktop."></a>
+        <a class="phone" href="phone.png" aria-label="Open the full phone screenshot"><img src="phone.png" width="585" height="1266" alt="The same project with desks arranged for a phone screen." loading="lazy"></a>
+        <figcaption>Real app, sample project. Select a screen to enlarge it. The phone view connects to a running desktop.</figcaption>
+      </figure>
+    </section>
+    <section class="uses" aria-label="Working with teammates">
+      <article>
+        <h2>Ask <em>one agent.</em></h2>
+        <p>Choose <strong>Add agent</strong> and give the desk a handle. Type <strong>@</strong> in the group to pick a teammate, or open the desk to continue privately. Earlier private messages stay out of the group.</p>
+      </article>
+      <article>
+        <h2>Try <em>both ways.</em></h2>
+        <p>For a tricky change, turn on <a href="https://github.com/ExtraHighEffort-Labs/QomposerChat/blob/v0.1.1/docs/20-compare-approaches.md">Compare</a>. Two agents can try different solutions in separate Git worktrees. Review their diffs and checks before deciding which work to keep.</p>
+      </article>
+    </section>
+    <section id="setup" aria-labelledby="get">
+      <div>
+        <h2 id="get">Run it on <em>your computer.</em></h2>
+        <p>Start with a project you can experiment on. The MIT source beta builds with Node.js and npm. It works independently of codeQomposer.</p>
+        <div data-agent-setup="qchat"><a href="https://github.com/ExtraHighEffort-Labs/QomposerChat/releases/download/v0.1.1/QomposerChat-0.1.1.zip">Download source ZIP ↓</a></div>
+        <p class="small">A live conversation can use your provider allowance or incur charges. The local check uses scripted replies.</p>
+      </div>
+      <ol>
+        <li><strong>Verify the source.</strong> Match the ZIP against <a href="https://github.com/ExtraHighEffort-Labs/QomposerChat/releases/download/v0.1.1/SHA256SUMS.txt">SHA256SUMS.txt</a> and extract it in a new folder.</li>
+        <li><strong>Build and check.</strong> Use Node 24.22.3 or newer in the 24.x line, or 26.13.1 and up. Follow the <a href="https://github.com/ExtraHighEffort-Labs/QomposerChat/tree/v0.1.1#build-and-verify">PowerShell instructions</a> and check that the doctor reports 0.1.1.</li>
+        <li><strong>Start the group.</strong> Follow <a href="https://github.com/ExtraHighEffort-Labs/QomposerChat/tree/v0.1.1#try-a-project">Try a project</a> to enable project chat with a separate profile. Open the local link in your browser and keep it private.</li>
+      </ol>
+    </section>
+  </main>
+  <footer><div class="signature"><strong>ExtraHighEffort Labs.</strong> <em>Effortless development.</em></div><a href="https://github.com/ExtraHighEffort-Labs/extrahigheffort-labs.github.io">Site source ↗</a>
+    <div class="socials">
+      <a href="https://x.com/ExtraHighEffort" title="ExtraHighEffort on X"><img src="../x.svg" width="34" height="34" alt="ExtraHighEffort on X"></a>
+      <a href="https://www.instagram.com/extrahigheffort/" title="ExtraHighEffort on Instagram"><img src="../instagram.svg" width="34" height="34" alt="ExtraHighEffort on Instagram"></a>
+    </div>
+  <a href="/web-stats/#visitor-privacy">Site privacy</a></footer>
+</body>
+</html>

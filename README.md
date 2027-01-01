@@ -1,10 +1,14 @@
 # ExtraHighEffort Labs website
 
-The [Labs home page](https://extrahigheffort-labs.github.io/), [codeQomposer](codeqomposer/), [myBurnRate](myburnrate/), [DeepSeek Harness ACP](deepseek-harness-acp/), [ZCode ACP](zcode-acp/), [CostWire](costwire/), [web/stats](web-stats/), [RenderHaus](renderhaus/) and [EffortKit](effortkit/) share static HTML, CSS and a small amount of JavaScript. GitHub Pages publishes the root of `main`. There is no build step.
+The [Labs home page](https://extrahigheffort-labs.github.io/), [codeQomposer](codeqomposer/), [QomposerChat](qomposerchat/), [myBurnRate](myburnrate/), [DeepSeek Harness ACP](deepseek-harness-acp/), [ZCode ACP](zcode-acp/), [CostWire](costwire/), [web/stats](web-stats/), [RenderHaus](renderhaus/) and [EffortKit](effortkit/) share static HTML, CSS and a small amount of JavaScript. GitHub Pages publishes the root of `main`. There is no build step.
 
-The home page and myBurnRate page check GitHub for the latest stable myBurnRate version. The myBurnRate page links to [GitHub Releases](https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest) by default. When the GitHub API confirms a stable release with the expected filenames and signatures, the links point straight to the installer and wheel. The page does not run downloads. The forecast uses sample data and runs locally.
+The home page and myBurnRate page check GitHub for the latest stable myBurnRate version. The myBurnRate page links directly to verified installer and wheel files on GitHub, including when scripts are disabled. Keep data-ws-direct in place until a separate verified download rollover. When the GitHub API confirms a stable release with the expected filenames and signatures, the links point straight to the installer and wheel. The page does not run downloads. The forecast uses sample data and runs locally.
 
 The DeepSeek review example runs entirely in the page. The buttons simulate decisions and never start a process. The stable commands and agent setup follow v0.0.105. ACP v2 remains a protocol preview. The steering, branching and usage examples depend on client support. The setup page copies commands only on request.
+
+## QomposerChat
+
+The standalone Windows source beta uses the named ZIP and checksum file from the [v0.1.1 prerelease](https://github.com/ExtraHighEffort-Labs/QomposerChat/releases/tag/v0.1.1). Keep its setup prompt separate from the six EffortKit options. The Studio images are from a disposable project with scripted inputs. No public sign-in or download relay is involved.
 
 ## codeQomposer
 
@@ -24,7 +28,7 @@ codeQomposer is a standalone Windows x64 beta. The Setlist ZIP contains a delibe
 - Keep the default links usable with scripts disabled. Test direct downloads, an unavailable API and an unexpected asset name.
 - Check the narrow layout, keyboard navigation and the forecast at both ends of the slider.
 - Use only synthetic data in product images. The myBurnRate mark, social preview and mini monitor come from its [documentation assets](https://github.com/ExtraHighEffort-Labs/myBurnRate/tree/prod/docs/images). `native-desktop.png` is made for this site: `products.css` crops two 880 × 1280 windows at (40, 40) and (960, 40).
-- Use the Labs myBurnRate release URLs. Check the static version, both signature files and the fallback paths. Keep the backup, hub-first and older Windows update instructions in the setup guide. The verified baseline is [myBurnRate 0.7.0](https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/tag/v0.7.0).
+- Use the Labs myBurnRate release URLs. Check the static version, both signature files and the fallback paths. Keep the backup, hub-first and older Windows update instructions in the setup guide. The verified baseline is [myBurnRate 0.7.1](https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/tag/v0.7.1).
 
 Website code is licensed under [Apache 2.0](LICENSE). See [notices](NOTICE) and the [Inter license](OFL.txt).
 

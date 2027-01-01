@@ -26,7 +26,7 @@
   <script src="../effort.js" defer></script>
   <script src="app.js?v=forecast-1" defer></script>
   <script src="release.js?v=mbr070" defer></script>
-  <script src="../agent-setup.js?v=labs-021070" defer></script>
+  <script src="../agent-setup.js?v=labs-071" defer></script>
   <script defer fetchpriority="low" referrerpolicy="no-referrer" src="/labs-activity.js?v=labs-021070"></script>
 </head>
 <body class="product burn">
@@ -46,8 +46,8 @@
       <div class="pitch">
         <div class="name">
           <img src="mark.svg" width="32" height="32" alt="">myBurnRate
-          <a class="version" href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest" data-version>
-            <span data-burnrate-version>v0.7.0</span><span class="sr"> release notes</span> <span aria-hidden="true">↗</span>
+          <a class="version" href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/tag/v0.7.1" data-version>
+            <span data-burnrate-version>v0.7.1</span><span class="sr"> release notes</span> <span aria-hidden="true">↗</span>
           </a>
         </div>
         <h1 id="title">Will Claude Code<br>last until <em>reset?<svg viewBox="0 0 217 19" aria-hidden="true" focusable="false"><path d="M4 15Q90 -3 213 7Q159 7 48 17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="6"/></svg></em></h1>
@@ -165,7 +165,7 @@
 
       <div class="start">
         <div class="actions" data-agent-setup="burn">
-          <a class="button" data-download href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest">Windows installer <span aria-hidden="true">↓</span></a>
+          <a class="button" data-download data-ws-direct href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/download/v0.7.1/myBurnRate_0.7.1_x64-setup.exe">Windows installer <span aria-hidden="true">↓</span></a>
         </div>
         <p class="availability">Free &amp; open source · Windows x64 · <a href="#install">Linux (basic)</a></p>
       </div>
@@ -186,7 +186,7 @@
       </figure>
       <div class="text">
         <h2 id="tour-title">Your limits, <em>at a glance.</em></h2>
-        <p>Keep a small timer above your editor. Hover to see when your plan resets and which tool can cover the wait. With months of history, v0.7.0 can refresh the mini monitor and Overview faster.</p>
+        <p>Keep a small timer above your editor. Hover to see when your plan resets and which tool can cover the wait. The mini monitor and Overview reuse recent calculations so you can keep months of history.</p>
         <img class="mini" loading="lazy" src="corner-pill.png" alt="Light and dark mini monitors with sample Claude, Codex and OpenCode Go forecasts." width="1720" height="744">
         <p>Open <strong>Overview</strong> on Windows to see your plans together. <strong>Preview</strong> shows how a backup would cover the gap. If no plan lasts long enough, myBurnRate tells you.</p>
         <details>
@@ -212,7 +212,7 @@
           <summary>Compare an estimate with a real run</summary>
           <p>In <strong>All computers</strong>, choose <strong>Track this run</strong>. Start your agents separately, then compare the estimate with measured usage. Only confirm the result if nothing else used that allowance.</p>
         </details>
-        <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.7.0/docs/workloads.md">How workload estimates work ↗</a>
+        <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.7.1/docs/workloads.md">How workload estimates work ↗</a>
       </section>
       <section class="text" id="changes" aria-labelledby="value-title">
         <svg class="stamp" viewBox="0 0 60 48" aria-hidden="true">
@@ -224,8 +224,9 @@
         <p>In <strong>Spend</strong>, compare agents, see cache reuse and find your busiest hours. Check the weekly report for changes and <strong>Renewals &amp; resets</strong> for upcoming dates.</p>
         <details>
           <summary>What if I used a different model?</summary>
-          <p>In <strong>Spend</strong>, choose <strong>What if one model did it all?</strong> to reprice the same tokens request by request. Missing prices or incomplete counts keep their original amounts. Your history and provider bills stay unchanged.</p>
-          <p><a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.7.0/docs/native-app.md">Read the desktop guide ↗</a></p>
+          <p>In <strong>Spend</strong>, open <strong>What if you used another model?</strong> Choose a model, then use <strong>Adjust</strong> to try moving half the work. Compare the <strong>Simulated</strong> amount with the original. Your history and provider bill stay unchanged.</p>
+          <p>The estimate reuses the same token counts. Requests with missing prices or incomplete counts keep their original values.</p>
+          <p><a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.7.1/docs/native-app.md">Read the desktop guide ↗</a></p>
         </details>
         <details>
           <summary>What goes into the estimate?</summary>
@@ -259,14 +260,14 @@
         <div class="text">
           <h3>Windows 10 or 11</h3>
           <p>Use the x64 installer for forecasts, backup suggestions and the floating monitor. You don’t need administrator access.</p>
-          <a class="button" data-download href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest">Get Windows installer <span aria-hidden="true">↓</span></a>
+          <a class="button" data-download data-ws-direct href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/download/v0.7.1/myBurnRate_0.7.1_x64-setup.exe">Get Windows installer <span aria-hidden="true">↓</span></a>
           <p class="meta">The installer is unsigned, so Windows may warn you. <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/install.md#verify-a-download">Check the download</a> first. If Smart App Control is on, <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/install.md">Windows may block it</a>.</p>
         </div>
         <div class="text">
           <h3>Linux</h3>
           <p>Python 3.12 gives you a basic window with tokens and estimated API value. Workload planning, forecasts, plan comparisons, project targets and the mini monitor require Windows.</p>
           <a class="button" href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/install.md#linux">Python setup guide <span aria-hidden="true">↗</span></a>
-          <p class="meta">Already set up Python 3.12? <a data-wheel href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/latest">Get the wheel</a></p>
+          <p class="meta">Already set up Python 3.12? <a data-wheel data-ws-direct href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/download/v0.7.1/burnrate-0.7.1-py3-none-any.whl">Get the wheel</a></p>
         </div>
       </div>
       <div class="first-run">
@@ -276,9 +277,9 @@
       <div class="step">
         <h3>Updating?</h3>
         <div class="text">
-          <p><a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.7.0/docs/troubleshooting.md#backup-and-restore">Back up your data</a> before upgrading. Stop the background service before copying the data folder. If you run a hub, <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.7.0/docs/self-hosting.md#update-the-hub">update the hub first</a>.</p>
+          <p><a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.7.1/docs/troubleshooting.md#backup-and-restore">Back up your data</a> before upgrading. Stop the background service before copying the data folder. If you run a hub, <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.7.1/docs/self-hosting.md#update-the-hub">update the hub first</a>.</p>
           <p>On Windows v0.6.41 or later, choose <strong>Settings → General → Check for updates → Install &amp; restart</strong>.</p>
-          <p>On v0.6.40 or earlier, run the installer over your copy once. Update portable copies manually. For Python, stop the app and its service, then <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.7.0/docs/install.md#update-an-existing-installation">upgrade the wheel</a> in your existing environment. <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/tag/v0.7.0">Read the v0.7.0 update guide ↗</a></p>
+          <p>On v0.6.40 or earlier, run the installer over your copy once. Update portable copies manually. For Python, stop the app and its service, then <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/v0.7.1/docs/install.md#update-an-existing-installation">upgrade the wheel</a> in your existing environment. <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/releases/tag/v0.7.1">Read the v0.7.1 update guide ↗</a></p>
         </div>
       </div>
       <p class="next">Already installed? <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/providers.md#connecting-sources">Connect your first tool</a> or <a href="https://github.com/ExtraHighEffort-Labs/myBurnRate/blob/prod/docs/troubleshooting.md">diagnose missing usage</a>.</p>

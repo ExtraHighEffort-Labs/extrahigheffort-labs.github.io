@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 30 30" width="64" height="64" role="img" aria-label="QomposerChat">
+  <rect width="30" height="30" rx="9" fill="#faf6ec"/>
+  <rect x="0.5" y="0.5" width="29" height="29" rx="8.5" fill="none" stroke="#193732" stroke-opacity="0.18"/>
+  <path d="M16.95 5.3 A9.9 9.9 0 0 1 22.75 11.75" fill="none" stroke="#e09a24" stroke-opacity="0.9" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M19.65 14.5 A6.4 6.4 0 1 0 13.25 20.9 H18.15 Q19.65 20.9 19.65 19.4 Z" fill="none" stroke="#193732" stroke-width="2.55" stroke-linejoin="round"/>
+  <circle cx="20.1" cy="21.1" r="2.95" fill="#e09a24" stroke="#faf6ec" stroke-width="1.45"/>
+</svg>

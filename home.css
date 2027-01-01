@@ -89,6 +89,13 @@ h3 {font-size:clamp(1.25rem,2.1vw,2.25rem); letter-spacing:-.05em; line-height:1
 .feature p{text-wrap:pretty;font-size:clamp(1rem,1.28vw,1.42rem);max-width:48ch;letter-spacing:-.025em}
 .feature strong{display:inline-block;margin-top:1.1rem;text-decoration:underline;text-underline-offset:.2em;font-size:clamp(.95rem,1.1vw,1.1rem)}
 .feature:is(:hover,:focus-visible){box-shadow:5px 5px var(--ink)}
+.chat-feature{background:#9be9cd}
+.chat-feature>img{background:#ffc482}
+.chat-feature .version{background:#fffaf0}
+@media(prefers-reduced-motion:no-preference){
+  .chat-feature>img{transition:background-color .2s ease}
+  .chat-feature:is(:hover,:focus-visible)>img{background-color:#ffda42}
+}
 .toolset{margin-top:clamp(1.4rem,2.4vw,2.6rem)}
 @media(max-width:43rem){.feature{grid-template-columns:1fr}.feature>img{border:0;border-bottom:var(--line);height:auto}.feature h3{font-size:clamp(2.1rem,8vw,3rem)}}
 
