@@ -8,17 +8,17 @@ The DeepSeek review example runs entirely in the page. The buttons simulate deci
 
 ## QomposerChat
 
-The standalone Windows source beta uses the named ZIP and checksum file from the [v0.1.1 prerelease](https://github.com/ExtraHighEffort-Labs/QomposerChat/releases/tag/v0.1.1). Keep its setup prompt separate from the six EffortKit options. The Studio images are from a disposable project with scripted inputs. No public sign-in or download relay is involved.
+The [QomposerChat 0.1.2 Windows release](https://github.com/ExtraHighEffort-Labs/QomposerChat/releases/tag/v0.1.2) is stable. Link to the named Windows ZIP, installer script and checksums on GitHub. Keep its setup prompt and build ID in sync with the tagged Windows guide. The Studio images use a disposable project with scripted inputs. QomposerChat stays separate from the six EffortKit options.
 
 ## codeQomposer
 
 The chat walkthrough and the Side B comparison run locally with sample data. The B-Side Session video illustrates Compare using two sites made separately from the same prompt. The native video player waits for a click. Keep the transcript, caption track and artwork in sync with the edit.
 
-In Compare, choose A or B to add a pin anywhere on a snapshot. Arrow keys move the pin, Shift takes a larger step and Enter places it. The two shortcuts add editable examples from the video. Split shows both designs. Slider remembers its position across view changes and pin edits. Review prompt opens an editable, unsent draft. The demo only references sample replies and file names. It creates no worktree and calls no agent. The challenge links to the [Compare guide](https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.2.1/docs/user/thread-sidebar.md#compare-models).
+In Compare, choose A or B to add a pin anywhere on a snapshot. Arrow keys move the pin, Shift takes a larger step and Enter places it. The two shortcuts add editable examples from the video. Split shows both designs. Slider remembers its position across view changes and pin edits. Review prompt opens an editable, unsent draft. The demo only references sample replies and file names. It creates no worktree and calls no agent. The challenge links to the [Compare guide](https://github.com/ExtraHighEffort-Labs/codeQomposer/blob/v0.2.3/docs/user/thread-sidebar.md#compare-models).
 
 Test both pin orders, custom notes, pin removal, switching views, reply and file choices, prompt edits and manual copying with clipboard access blocked. With scripts disabled, check that both snapshots, the challenge brief and the download links remain available.
 
-codeQomposer is a standalone Windows x64 beta. The Setlist ZIP contains a deliberate failing test. The 0.2.1 page links to the [tagged public beta](https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/tag/v0.2.1). Back up both profile folders before upgrading. The 0.2.0 client can discover the signed offer, and the database change prevents in-app rollback to 0.2.0. Keep pre-0.1.0 migration instructions separate. Verify the exact installer against the published checksum and the build team’s digest before changing both version labels. Retest the timer and its ZIP whenever the tester guide changes.
+codeQomposer is a standalone Windows x64 beta. The Setlist ZIP contains a deliberate failing test. The 0.2.3 page links to the [tagged public beta](https://github.com/ExtraHighEffort-Labs/codeQomposer/releases/tag/v0.2.3). Back up both profile folders before upgrading. The 0.2.2 client can discover the signed offer. The move to 0.2.3 changes the handoff database and prevents in-app rollback to 0.2.2. Keep the new installer on direct GitHub delivery until a new relay route is verified. Keep pre-0.1.0 migration instructions separate. Verify the exact installer against the published checksum and the build team’s digest before changing both version labels. Retest the timer and its ZIP whenever the tester guide changes.
 
 ## Updating the site
 

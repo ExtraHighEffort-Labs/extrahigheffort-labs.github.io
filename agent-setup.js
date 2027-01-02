@@ -20,11 +20,11 @@
 
   function buildPrompt(ids) {
     if (mode === 'qchat') {
-      return 'Set up QomposerChat v0.1.1 on Windows x64 from ' + origin + 'QomposerChat/releases/tag/v0.1.1. ' +
-        'Verify QomposerChat-0.1.1.zip against SHA256SUMS.txt before extracting it into a new folder. ' +
-        'Follow the included README and keep the Harness install inside this folder. Use a fresh DSH_HOME. ' +
-        'Run the local doctor, check appVersion and show me how to start project chat on 127.0.0.1. ' +
-        'Leave accounts and existing tools alone. Do not start a server or send model requests.';
+      return 'Install QomposerChat v0.1.2 for my Windows x64 user from ' + origin + 'QomposerChat/releases/tag/v0.1.2. ' +
+        'Follow the Windows guide at that tag. Verify install.ps1, the Windows ZIP and SHA256SUMS.txt against the guide. Stop on a mismatch. ' +
+        'Ask before changing an existing install or my PATH. Use the checked local files without admin rights or policy changes. ' +
+        'Confirm qomposerchat --version reports v0.1.2 (build 6dcad29ac5f8840f). Show me how to start project chat on 127.0.0.1 with a separate home. ' +
+        'Leave my accounts and profiles alone. Do not start a server or send model requests.';
     }
     const all = mode === 'home';
     const first = all

@@ -4,21 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>QomposerChat · One group chat for your DeepSeek agents</title>
-  <meta name="description" content="Work with DeepSeek Flash and Pro in one project chat. Open a desk for a private conversation or compare two approaches in separate Git worktrees. Windows source beta.">
+  <meta name="description" content="Work with DeepSeek Flash and Pro in one project chat. Open a desk for a private conversation or compare two approaches in separate Git worktrees. Install once on Windows x64.">
   <meta name="referrer" content="no-referrer">
   <link rel="canonical" href="https://extrahigheffort-labs.github.io/qomposerchat/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:title" content="QomposerChat · Your agents. One group chat.">
-  <meta property="og:description" content="Mention a teammate or open their desk. A local browser workspace for DeepSeek Flash and Pro.">
+  <meta property="og:description" content="Install once on Windows x64. Bring Flash and Pro into one local browser workspace from any project folder.">
   <meta property="og:url" content="https://extrahigheffort-labs.github.io/qomposerchat/">
   <meta property="og:image" content="https://extrahigheffort-labs.github.io/qomposerchat/room.png">
   <meta property="og:image:alt" content="QomposerChat Studio Room running with a sample project.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:site" content="@ExtraHighEffort">
+  <meta name="twitter:site" content="@kamoldotdev">
   <link rel="stylesheet" href="../site.css">
   <link rel="stylesheet" href="chat.css">
-  <script src="../agent-setup.js?v=labs-q011" defer></script>
+  <script src="../agent-setup.js?v=labs-q012" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to QomposerChat</a>
@@ -34,7 +34,7 @@
     <section class="opening" aria-labelledby="title">
       <div class="story">
         <div class="name"><img src="mark.svg" alt="" width="36" height="36"> QomposerChat
-          <a class="version" href="https://github.com/ExtraHighEffort-Labs/QomposerChat/releases/tag/v0.1.1">v0.1.1 source beta ↗</a>
+          <a class="version" href="https://github.com/ExtraHighEffort-Labs/QomposerChat/releases/tag/v0.1.2">v0.1.2 stable ↗</a>
         </div>
         <h1 id="title">Your agents.<br>One <em>group chat.</em></h1>
         <p>Ask Flash to trace a bug. Mention Pro for a second opinion. Open either agent’s desk to follow the work without losing your place in the group.</p>
@@ -61,26 +61,26 @@
       </article>
       <article>
         <h2>Try <em>both ways.</em></h2>
-        <p>For a tricky change, turn on <a href="https://github.com/ExtraHighEffort-Labs/QomposerChat/blob/v0.1.1/docs/20-compare-approaches.md">Compare</a>. Two agents can try different solutions in separate Git worktrees. Review their diffs and checks before deciding which work to keep.</p>
+        <p>For a tricky change, turn on <a href="https://github.com/ExtraHighEffort-Labs/QomposerChat/blob/v0.1.2/docs/20-compare-approaches.md">Compare</a>. Two agents can try different solutions in separate Git worktrees. Review their diffs and checks before deciding which work to keep.</p>
       </article>
     </section>
     <section id="setup" aria-labelledby="get">
       <div>
-        <h2 id="get">Run it on <em>your computer.</em></h2>
-        <p>Start with a project you can experiment on. The MIT source beta builds with Node.js and npm. It works independently of codeQomposer.</p>
-        <div data-agent-setup="qchat"><a href="https://github.com/ExtraHighEffort-Labs/QomposerChat/releases/download/v0.1.1/QomposerChat-0.1.1.zip">Download source ZIP ↓</a></div>
-        <p class="small">A live conversation can use your provider allowance or incur charges. The local check uses scripted replies.</p>
+        <h2 id="get">Install once. <em>Pick a project.</em></h2>
+        <p>Open PowerShell in a project folder and run <code>qomposerchat web</code>. The Windows package includes Node.js and pnpm. You don’t need administrator rights or a GitHub login.</p>
+        <div data-agent-setup="qchat"><a data-ws-direct href="https://github.com/ExtraHighEffort-Labs/QomposerChat/releases/download/v0.1.2/qomposerchat-v0.1.2-win-x64.zip">Windows ZIP · 282 MiB ↓</a></div>
+        <p class="small">Keep your source beta profile. The installer leaves it in place. Live chats use your provider allowance or can incur charges. <a href="https://github.com/ExtraHighEffort-Labs/QomposerChat/tree/v0.1.2#build-and-verify">Build from source ↗</a></p>
       </div>
       <ol>
-        <li><strong>Verify the source.</strong> Match the ZIP against <a href="https://github.com/ExtraHighEffort-Labs/QomposerChat/releases/download/v0.1.1/SHA256SUMS.txt">SHA256SUMS.txt</a> and extract it in a new folder.</li>
-        <li><strong>Build and check.</strong> Use Node 24.22.3 or newer in the 24.x line, or 26.13.1 and up. Follow the <a href="https://github.com/ExtraHighEffort-Labs/QomposerChat/tree/v0.1.1#build-and-verify">PowerShell instructions</a> and check that the doctor reports 0.1.1.</li>
-        <li><strong>Start the group.</strong> Follow <a href="https://github.com/ExtraHighEffort-Labs/QomposerChat/tree/v0.1.1#try-a-project">Try a project</a> to enable project chat with a separate profile. Open the local link in your browser and keep it private.</li>
+        <li><strong>Get all three files.</strong> Save the Windows ZIP, <a data-ws-direct href="https://github.com/ExtraHighEffort-Labs/QomposerChat/releases/download/v0.1.2/install.ps1">install.ps1</a> and <a data-ws-direct href="https://github.com/ExtraHighEffort-Labs/QomposerChat/releases/download/v0.1.2/SHA256SUMS.txt">SHA256SUMS.txt</a> in the same folder. Leave the ZIP intact.</li>
+        <li><strong>Check and install.</strong> Follow the <a href="https://github.com/ExtraHighEffort-Labs/QomposerChat/blob/v0.1.2/docs/24-windows-installation.md#check-the-downloads">Windows guide</a> to match the hashes and review the unsigned script. Run it in PowerShell if your policy allows.</li>
+        <li><strong>Start the group.</strong> In a new terminal, check <code>qomposerchat --version</code> for 0.1.2. <a href="https://github.com/ExtraHighEffort-Labs/QomposerChat/tree/v0.1.2#try-a-project">Enable project chat</a> with a separate profile and keep the local sign-in link private.</li>
       </ol>
     </section>
   </main>
   <footer><div class="signature"><strong>ExtraHighEffort Labs.</strong> <em>Effortless development.</em></div><a href="https://github.com/ExtraHighEffort-Labs/extrahigheffort-labs.github.io">Site source ↗</a>
     <div class="socials">
-      <a href="https://x.com/ExtraHighEffort" title="ExtraHighEffort on X"><img src="../x.svg" width="34" height="34" alt="ExtraHighEffort on X"></a>
+      <a href="https://x.com/kamoldotdev" title="Kamol Nazarov on X"><img src="../x.svg" width="34" height="34" alt="Kamol Nazarov on X"></a>
       <a href="https://www.instagram.com/extrahigheffort/" title="ExtraHighEffort on Instagram"><img src="../instagram.svg" width="34" height="34" alt="ExtraHighEffort on Instagram"></a>
     </div>
   <a href="/web-stats/#visitor-privacy">Site privacy</a></footer>
